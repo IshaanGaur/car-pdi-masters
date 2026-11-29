@@ -115,6 +115,12 @@ for (const f of pages) {
     }
     if (u.hostname && !/^(?:www\.)?carmasters\.co\.in$/i.test(u.hostname)) continue;
     const p = u.pathname || '/';
+    // Legacy extensionless service/locality URLs are 301 redirects, not indexable pages.
+    // Never ship an internal link to one; link directly to the .html canonical URL.
+    if (/^\/services\/[a-z0-9-]+\/?$/i.test(p) || /^\/locations\/(?:delhi|gurugram)\/[a-z0-9-]+\/?$/i.test(p)) {
+      problems.push(f + ': internal href points to a redirect URL; use the .html canonical path ' + p);
+      continue;
+    }
     if (!(p.endsWith('/') || p.endsWith('.html'))) continue;
 
     if (p.startsWith('/car-pdi/')) {
