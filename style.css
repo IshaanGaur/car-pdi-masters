@@ -4480,6 +4480,19 @@ body{
   justify-self:end;
 }
 
+/* =========================================================
+   HERO PANEL ALIGNMENT — RIGHT-SIDE REFINEMENT (2026-11-30)
+   Keep desktop hero panels slightly farther right for a cleaner
+   balance with the left-side hero copy. Mobile layout is unchanged.
+   ========================================================= */
+@media (min-width:901px){
+  .service-page .hero-panel,
+  .location-page .loc-panel{
+    transform:translateX(24px);
+  }
+}
+
+
 .location-page .section > .container > .section-head:has(> p + p + p):not(:has(> h3)){
   max-width:none;
   display:grid;
