@@ -1811,6 +1811,36 @@ h4{
 
 
 /* =========================================================
+   HERO PANEL LAYOUT — KEEP REPORT PANEL IN DESKTOP HERO ROW
+   ========================================================= */
+@media (min-width:901px){
+  .service-page .service-hero-grid > .service-hero-copy{
+    grid-column:1;
+    grid-row:1;
+  }
+
+  .service-page .service-hero-grid > .hero-panel{
+    grid-column:2;
+    grid-row:1;
+    justify-self:end;
+  }
+
+  .service-page .service-hero-grid > .service-trust-strip{
+    grid-column:1 / -1;
+    grid-row:2;
+  }
+}
+
+@media (max-width:900px){
+  .service-page .service-hero-grid > .service-hero-copy,
+  .service-page .service-hero-grid > .service-trust-strip,
+  .service-page .service-hero-grid > .hero-panel{
+    grid-column:1;
+    grid-row:auto;
+  }
+}
+
+/* =========================================================
    28. SERVICE CONTENT
    ========================================================= */
 
