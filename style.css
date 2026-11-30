@@ -1841,6 +1841,17 @@ h4{
 }
 
 /* =========================================================
+   HERO REPORT PANEL — TOP ALIGNMENT
+   Keep the sample report panel near the top of the hero on desktop.
+   ========================================================= */
+@media (min-width:901px){
+  .service-page .service-hero-grid > .hero-panel{
+    align-self:start;
+    margin-top:18px;
+  }
+}
+
+/* =========================================================
    28. SERVICE CONTENT
    ========================================================= */
 
