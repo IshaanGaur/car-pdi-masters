@@ -261,29 +261,62 @@
   }
   </script>
 
-  <!-- Video structured data: connect the visible first-hand inspection video to the New Car PDI service page -->
+  <!-- Video structured data: first-hand inspection evidence used on the New Car PDI page -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "@id": "https://www.carmasters.co.in/services/new-car-pdi.html#real-inspection-video",
-    "name": "Real New Car PDI Inspection by Car PDI Masters",
-    "description": "First-hand inspection footage showing Car PDI Masters performing a real new car pre-delivery inspection in Delhi NCR. The inspection video demonstrates the buyer-focused inspection process used alongside the 300+ checkpoint New Car PDI workflow and photo-supported report.",
-    "thumbnailUrl": [
-      "https://www.carmasters.co.in/assets/new-car-pdi.jpg"
-    ],
-    "uploadDate": "2026-11-16",
-    "contentUrl": "https://www.carmasters.co.in/assets/new-car-pdi-inspection-branded.mp4",
-    "mainEntityOfPage": {
-      "@id": "https://www.carmasters.co.in/services/new-car-pdi.html#webpage"
-    },
-    "publisher": {
-      "@id": "https://www.carmasters.co.in/#organization"
-    },
-    "about": {
-      "@id": "https://www.carmasters.co.in/services/new-car-pdi.html#service"
-    },
-    "inLanguage": "en-IN"
+    "@graph": [
+      {
+        "@type": "VideoObject",
+        "@id": "https://www.carmasters.co.in/services/new-car-pdi.html#tata-punch-inspection-video",
+        "name": "Tata Punch New Car PDI | Real Inspection Before Delivery",
+        "description": "First-hand Tata Punch inspection footage showing close-up checks of front-end fasteners, fitment and accessible engine-bay areas during a real new car PDI.",
+        "thumbnailUrl": [
+          "https://www.carmasters.co.in/assets/new-car-pdi.jpg"
+        ],
+        "uploadDate": "2026-11-30",
+        "duration": "PT26.9S",
+        "width": 480,
+        "height": 854,
+        "encodingFormat": "video/mp4",
+        "contentUrl": "https://www.carmasters.co.in/assets/new-tata-punch-pdi.mp4",
+        "mainEntityOfPage": {
+          "@id": "https://www.carmasters.co.in/services/new-car-pdi.html#webpage"
+        },
+        "publisher": {
+          "@id": "https://www.carmasters.co.in/#organization"
+        },
+        "about": {
+          "@id": "https://www.carmasters.co.in/services/new-car-pdi.html#service"
+        },
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://www.carmasters.co.in/services/new-car-pdi.html#tata-harrier-ev-inspection-video",
+        "name": "Tata Harrier EV PDI | Real New Car Inspection Before Delivery",
+        "description": "First-hand Tata Harrier EV inspection footage showing exterior, interior and charging-area checks, including a visible body-surface blemish observed during the inspection.",
+        "thumbnailUrl": [
+          "https://www.carmasters.co.in/assets/new-car-pdi.jpg"
+        ],
+        "uploadDate": "2026-11-30",
+        "duration": "PT23.5S",
+        "width": 1024,
+        "height": 576,
+        "encodingFormat": "video/mp4",
+        "contentUrl": "https://www.carmasters.co.in/assets/tata-harrier-ev-pdi.mp4",
+        "mainEntityOfPage": {
+          "@id": "https://www.carmasters.co.in/services/new-car-pdi.html#webpage"
+        },
+        "publisher": {
+          "@id": "https://www.carmasters.co.in/#organization"
+        },
+        "about": {
+          "@id": "https://www.carmasters.co.in/services/new-car-pdi.html#service"
+        },
+        "inLanguage": "en-IN"
+      }
+    ]
   }
   </script>
 
@@ -859,16 +892,21 @@
   <div class="container">
     <div class="service-head">
       <div class="eyebrow dark">REAL INSPECTION FOOTAGE</div>
-      <h2>See a Real New Car Inspection by Car PDI Masters</h2>
+      <h2>Real New Car PDI Evidence from Tata Punch and Tata Harrier EV Inspections</h2>
       <p>
-        This short inspection video shows Car PDI Masters performing a real vehicle
-        inspection. It is provided as first-hand evidence of the inspection work,
-        alongside the 300+ checkpoint workflow and photo-supported inspection report.
+        These short videos show first-hand vehicle inspection work on a Tata Punch
+        and Tata Harrier EV. They are provided as evidence of the actual inspection
+        process alongside the 300+ checkpoint workflow and photo-supported report.
       </p>
     </div>
 
     <div class="coverage-grid">
-      <article class="coverage-card" style="grid-column:1/-1;">
+      <article class="coverage-card">
+        <h3>Tata Punch — Front-End &amp; Fitment Inspection</h3>
+        <p>
+          Close-up footage of front-end fasteners, fitment and accessible engine-bay
+          areas being checked during a real new car PDI.
+        </p>
         <video
           controls
           playsinline
@@ -877,20 +915,45 @@
           width="480"
           height="854"
           style="display:block;width:min(100%,420px);height:auto;max-height:760px;margin:0 auto;border-radius:16px;background:#111;"
-          aria-label="Real new car inspection video by Car PDI Masters"
+          aria-label="Tata Punch real new car PDI inspection video"
         >
-          <source src="/assets/new-car-pdi-inspection-branded.mp4" type="video/mp4">
+          <source src="/assets/new-tata-punch-pdi.mp4" type="video/mp4">
           Your browser does not support embedded video. Please use the page content to review the New Car PDI service.
         </video>
-        <p style="text-align:center;margin:14px 0 0;">
-          <strong>Car PDI Masters</strong> · Real inspection footage · Delhi NCR
-        </p>
       </article>
+
+      <article class="coverage-card">
+        <h3>Tata Harrier EV — Real EV Inspection</h3>
+        <p>
+          First-hand Tata Harrier EV inspection footage covering exterior, interior
+          and charging-area checks, with a visible body-surface blemish observed
+          during the inspection.
+        </p>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="/assets/new-car-pdi.jpg"
+          width="1024"
+          height="576"
+          style="display:block;width:100%;height:auto;max-height:760px;margin:0 auto;border-radius:16px;background:#111;"
+          aria-label="Tata Harrier EV real new car PDI inspection video"
+        >
+          <source src="/assets/tata-harrier-ev-pdi.mp4" type="video/mp4">
+          Your browser does not support embedded video. Please use the page content to review the New Car PDI service.
+        </video>
+      </article>
+    </div>
+
+    <div class="service-callout">
+      <strong>Real vehicle evidence, not generic stock footage.</strong>
+      <span>
+        The videos show inspection work on specific vehicles. Findings are documented
+        according to what is observable and accessible during the inspection.
+      </span>
     </div>
   </div>
 </section>
-
-<!-- Real inspection video is visible by default; the referenced MP4 asset is present. -->
 
 <!-- CONSOLIDATED COMMERCIAL ANSWERS -->
 <section class="service-section" id="pdi-details">
