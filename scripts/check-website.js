@@ -160,6 +160,9 @@ for (const f of pages) {
 
   if (!/<h1\b[^>]*>/i.test(html)) problems.push(`${f}: indexable page is missing an H1`);
 
+  // Every indexable public page should expose the anonymised sample report as trust evidence.
+  if (!/href=["']\/sample-report\.html["']/i.test(html)) problems.push(`${f}: indexable page must link to /sample-report.html`);
+
   for (const m of html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)) {
     try { JSON.parse(m[1]); } catch (_) { problems.push(`${f}: broken structured data (JSON-LD)`); }
   }
