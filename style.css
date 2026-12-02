@@ -6170,6 +6170,52 @@ body.location-page .noida-service-grid .service-card a{
 }
 
 
+/* ---------------------------------------------------------
+   NEW CAR PDI LINK VISIBILITY
+   The build-time location CTA is injected as .new-car-pdi-link.
+   Keep it explicitly readable on the light page background.
+   --------------------------------------------------------- */
+.location-page .new-car-pdi-link{
+  width:100% !important;
+  max-width:none !important;
+  box-sizing:border-box !important;
+  margin:0 !important;
+  padding:64px max(4%, calc((100% - 1160px) / 2)) !important;
+  background:#f7f9fc !important;
+  color:#102039 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  display:block !important;
+}
+
+.location-page .new-car-pdi-link h2{
+  margin:0 0 18px !important;
+  color:#102039 !important;
+  font-size:clamp(30px,4vw,48px) !important;
+  font-weight:900 !important;
+  line-height:1.12 !important;
+  letter-spacing:-.035em !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+
+.location-page .new-car-pdi-link p{
+  margin:0 !important;
+  color:#4f5f74 !important;
+  font-size:16px !important;
+  line-height:1.7 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+
+.location-page .new-car-pdi-link a{
+  color:#1d6fe0 !important;
+  font-weight:800 !important;
+  text-decoration:underline !important;
+}
+
 /* LOCATION HERO STACKING FIX — keep hero background behind all hero content
    and prevent the heading/lead from visually splitting into the following section. */
 .location-page main > .hero{
