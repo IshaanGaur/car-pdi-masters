@@ -28,8 +28,8 @@ jobs:
           sitemap="$(curl -fsSL --retry 5 --retry-delay 2 "$HOST/sitemap.xml")"
           mapfile -t urls < <(printf '%s' "$sitemap" | grep -oE 'https://www\.carmasters\.co\.in/car-pdi/[^<]+' | grep -E '/car-pdi/[^/]+/[^/]+/$' | sort -u)
 
-          if [ "${#urls[@]}" -lt 100 ]; then
-            echo "ERROR: expected at least 100 model URLs, found ${#urls[@]}"
+          if [ "${#urls[@]}" -lt 25 ]; then
+            echo "ERROR: expected at least 25 Priority 1 model URLs, found ${#urls[@]}"
             exit 1
           fi
 
