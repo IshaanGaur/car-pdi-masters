@@ -115,6 +115,10 @@ jobs:
               echo "ERROR: SEO-intent section missing on $path"
               exit 1
             fi
+            if [ "$path" = "locations/delhi/shalimar-bagh.html" ] && ! grep -Fq 'background:#f7f9fc;color:#102039;border:0;box-shadow:none' <<<"$body"; then
+              echo "ERROR: Shalimar Bagh SEO-intent inline visibility guard is not live"
+              exit 1
+            fi
             if grep -Fq 'class="container seo-intent"' <<<"$body" && [ "$(grep -o 'class="container seo-intent"' <<<"$body" | wc -l)" -gt 1 ]; then
               echo "ERROR: duplicate SEO-intent sections on $path"
               exit 1
