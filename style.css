@@ -6191,3 +6191,45 @@ body.location-page .noida-service-grid .service-card a{
   position:relative;
   z-index:2;
 }
+
+
+/* ---------------------------------------------------------
+   LOCATION SEO INTENT VISIBILITY
+   Bare .seo-intent sections must use the inner-page theme;
+   otherwise the global white h2 rule can create white text
+   on the default light page background.
+   --------------------------------------------------------- */
+.location-page .seo-intent{
+  padding:72px 0 !important;
+  background:#091d35 !important;
+  color:#ffffff !important;
+}
+
+.location-page .seo-intent h2{
+  margin:8px 0 16px !important;
+  color:#ffffff !important;
+  font-size:clamp(30px,4vw,48px) !important;
+  font-weight:900 !important;
+  line-height:1.12 !important;
+  letter-spacing:-.035em !important;
+}
+
+.location-page .seo-intent p{
+  margin:0 0 16px !important;
+  color:#b9cce0 !important;
+  font-size:16px !important;
+  line-height:1.7 !important;
+}
+
+.location-page .seo-intent p:last-child{
+  margin-bottom:0 !important;
+}
+
+.location-page .seo-intent a{
+  color:#58c7ff !important;
+  font-weight:800;
+}
+
+.location-page .seo-intent strong{
+  color:#ffffff !important;
+}
