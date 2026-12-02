@@ -104,9 +104,9 @@ jobs:
             for bad in '₹—' 'No locations currently accepting orders'; do
               if grep -Fq "$bad" <<<"$home"; then echo "ERROR: fallback UI text '$bad' is live on $host/"; exit 1; fi
             done
-            total_urls="$(grep -oE '<loc>https://www\.carmasters\\.co\\.in/[^<]+</loc>' <<<"$sitemap" | sort -u | wc -l | tr -d ' ')"
-            model_urls="$(grep -oE '<loc>https://www\.carmasters\\.co\\.in/car-pdi/[^/]+/[^/]+/</loc>' <<<"$sitemap" | sort -u | wc -l | tr -d ' ')"
-            brand_hubs="$(grep -oE '<loc>https://www\.carmasters\\.co\\.in/car-pdi/[^/]+/</loc>' <<<"$sitemap" | sort -u | wc -l | tr -d ' ')"
+            total_urls="$(grep -oE '<loc>[^<]+</loc>' <<<"$sitemap" | sort -u | wc -l | tr -d ' ')"
+            model_urls="$(grep -oE '<loc>https:\/\/www\.carmasters\.co\.in\/car-pdi\/[^\/]+\/[^\/]+\/</loc>' <<<"$sitemap" | sort -u | wc -l | tr -d ' ')"
+            brand_hubs="$(grep -oE '<loc>https:\/\/www\.carmasters\.co\.in\/car-pdi\/[^\/]+\/</loc>' <<<"$sitemap" | sort -u | wc -l | tr -d ' ')"
             echo "LIVE SITEMAP COUNT: total=$total_urls model-pages=$model_urls brand-hubs=$brand_hubs"
             echo "OK: brand-model pages and sitemap are live on $host"
           done
