@@ -91,7 +91,13 @@ jobs:
               if grep -Eiq 'CarParakh|carparakh\.com' <<<"$body"; then echo "ERROR: stale CarParakh reference still live on $host/$path"; exit 1; fi
             done
             echo "Checking $host/sitemap.xml"
-            sitemap="$(curl -fsSL --retry 5 --retry-delay 2 "$host/sitemap.xml")"
+            sitemap=""
+            for attempt in $(seq 1 10); do
+              if sitemap="$(curl -fsSL --retry 3 --retry-delay 2 "$host/sitemap.xml")"; then break; fi
+              echo "Sitemap not ready on $host (attempt $attempt/10); waiting..."
+              sleep 5
+            done
+            if [ -z "$sitemap" ]; then echo "ERROR: sitemap could not be fetched from $host after retries"; exit 1; fi
             if ! grep -Fq 'https://www.carmasters.co.in/car-pdi/' <<<"$sitemap"; then echo "ERROR: model SEO root missing from sitemap on $host"; exit 1; fi
             if ! grep -Fq 'https://www.carmasters.co.in/car-pdi/maruti-suzuki/swift/' <<<"$sitemap"; then echo "ERROR: Swift model URL missing from sitemap on $host"; exit 1; fi
             home="$(curl -fsSL --retry 5 --retry-delay 2 "$host/")"
