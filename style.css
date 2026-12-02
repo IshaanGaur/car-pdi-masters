@@ -6267,3 +6267,108 @@ body.location-page .noida-service-grid .service-card a{
     gap:14px;
   }
 }
+
+
+/* =========================================================
+   REAL INSPECTION VIDEO PROOF — PREMIUM TWO-CARD LAYOUT
+   Shared by service/location pages that use .proof-grid.
+   No content, URL or media changes.
+   ========================================================= */
+.proof-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  width:100%;
+  max-width:1120px;
+  margin:0 auto;
+  align-items:stretch;
+}
+
+.proof-grid > div{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  padding:14px;
+  border:1px solid rgba(53,156,255,.22);
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 10px 28px rgba(16,32,57,.08);
+  overflow:hidden;
+}
+
+.proof-grid video{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  max-height:330px;
+  object-fit:cover;
+  border-radius:12px;
+  background:#071528;
+}
+
+.proof-grid p{
+  margin:11px 2px 2px;
+  color:#5c6b7e;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.proof-grid p strong{
+  color:#142033;
+}
+
+@media(max-width:760px){
+  .proof-grid{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  .proof-grid > div{
+    padding:11px;
+    border-radius:16px;
+  }
+
+  .proof-grid video{
+    max-height:none;
+  }
+}
+
+
+/* New Car PDI real-footage cards — same premium visual standard */
+.service-page #real-inspection-video .coverage-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  align-items:stretch;
+}
+
+.service-page #real-inspection-video .coverage-grid .coverage-card{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.service-page #real-inspection-video .inspection-proof-video{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  max-height:330px;
+  margin:0;
+  border-radius:12px;
+  background:#071528;
+  object-fit:cover;
+}
+
+@media(max-width:760px){
+  .service-page #real-inspection-video .coverage-grid{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  .service-page #real-inspection-video .inspection-proof-video{
+    max-height:none;
+  }
+}
