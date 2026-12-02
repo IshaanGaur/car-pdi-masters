@@ -6267,3 +6267,49 @@ body.location-page .noida-service-grid .service-card a{
     gap:14px;
   }
 }
+
+
+/* =========================================================
+   COMPACT LOCATION HUBS — PREMIUM DENSITY (2026-12-02)
+   Scoped only to the current NCR location-hub cleanup.
+   Keeps cards aligned while removing forced empty card height and excess section spacing.
+   ========================================================= */
+.compact-location-page .section{
+  padding:64px 0;
+}
+
+.compact-location-page .section-head{
+  margin-bottom:26px;
+}
+
+.compact-location-page .grid3{
+  gap:18px;
+}
+
+.compact-location-page .grid3 .service-card{
+  min-height:0 !important;
+  padding:22px !important;
+}
+
+.compact-location-page .grid3 .service-card p{
+  min-height:0 !important;
+}
+
+.compact-location-page .grid3 .service-card a{
+  margin-top:14px !important;
+}
+
+@media(max-width:900px){
+  .compact-location-page .section{
+    padding:52px 0;
+  }
+}
+
+@media(max-width:640px){
+  .compact-location-page .section{
+    padding:44px 0;
+  }
+  .compact-location-page .grid3 .service-card{
+    padding:20px !important;
+  }
+}
