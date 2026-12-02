@@ -4,7 +4,8 @@ const meta=s=>{const x=String(s??'').trim();if(x.length<=160)return x;const y=x.
 const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').replace(/[\s_]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
 const data=JSON.parse(fs.readFileSync(CAT,'utf8'));if(!Array.isArray(data.models))throw Error('catalog models must be an array');
 const PUBLISH_THROUGH_PRIORITY_TIER=3;
-const PRIORITY3_BATCH_A=new Set(["bmw/3-series","bmw/x1","bmw/x3","mercedes-benz/c-class","mercedes-benz/e-class","mercedes-benz/glc","audi/a4","audi/q3","audi/q5","volvo/xc60","land-rover/defender","land-rover/range-rover-evoque","porsche/macan","lexus/nx"]);\nconst PRIORITY3_BATCH_B=new Set(["bmw/5-series","bmw/7-series","bmw/x5","bmw/x7","mercedes-benz/s-class","mercedes-benz/gla","mercedes-benz/gle","mercedes-benz/gls","audi/a6","audi/a8","audi/q7","audi/q8"]);
+const PRIORITY3_BATCH_A=new Set(["bmw/3-series","bmw/x1","bmw/x3","mercedes-benz/c-class","mercedes-benz/e-class","mercedes-benz/glc","audi/a4","audi/q3","audi/q5","volvo/xc60","land-rover/defender","land-rover/range-rover-evoque","porsche/macan","lexus/nx"]);
+const PRIORITY3_BATCH_B=new Set(["bmw/5-series","bmw/7-series","bmw/x5","bmw/x7","mercedes-benz/s-class","mercedes-benz/gla","mercedes-benz/gle","mercedes-benz/gls","audi/a6","audi/a8","audi/q7","audi/q8"]);
 const approved=data.models.filter(m=>m.status==='approved'&&m.researchStatus==='approved'&&m.seoStatus!=='blocked'&&m.approvedForPublication===true&&(Number(m.priorityTier)<PUBLISH_THROUGH_PRIORITY_TIER || PRIORITY3_BATCH_A.has((m.brandSlug||slug(m.brand))+'/'+(m.modelSlug||slug(m.model)))));
 const url=m=>`${SITE}/car-pdi/${m.brandSlug||slug(m.brand)}/${m.modelSlug||slug(m.model)}/`;
 const write=(f,s)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,s)};
