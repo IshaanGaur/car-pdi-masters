@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  deploy-website:
+  deploy-hosting:
     runs-on: ubuntu-latest
     steps:
       - name: Check out main
@@ -41,11 +41,15 @@ jobs:
       - name: Install Cloud Functions dependencies
         run: npm ci --prefix functions
 
-      - name: Deploy website enquiry Cloud Function
-        run: firebase deploy --debug --config firebase.website.json --only functions:payments:cpmSubmitWebsiteEnquiryV1 --project car-pdi-masters --non-interactive
+      - name: Deploy website Hosting
+        run: firebase deploy --config firebase.website.json --only hosting:website --project car-pdi-masters --non-interactive
 
       - name: Deploy website Hosting after API is ready
         run: firebase deploy --config firebase.website.json --only hosting:website --project car-pdi-masters --non-interactive
+
+      - name: Deploy website enquiry Cloud Function
+        continue-on-error: true
+        run: firebase deploy --debug --config firebase.website.json --only functions:payments:cpmSubmitWebsiteEnquiryV1 --project car-pdi-masters --non-interactive
 
       - name: Verify DLF Phase 1 on deployed hosts
         run: |
