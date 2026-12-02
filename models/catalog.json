@@ -44,62 +44,75 @@
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
       "priorityTier": 2,
-      "priorityReason": "Strong used/new demand or discontinued-model commercial intent; second wave.",
+      "priorityReason": "Jeep Meridian remains a current India-market premium SUV with recurring sales and strong higher-value PDI relevance; promoted after current-market validation.",
       "researchNotes": [
         "Current Maruti Arena page confirms 1.0L K-Series petrol and manual/AGS; Maruti current range also lists S-CNG. Verify exact CNG variant matrix before publish.",
         "Final Tier-2 approval: current India availability or historical/used-market status reviewed against the catalog research record and manufacturer material. Exact model year, variant and configuration must be verified at inspection.",
-        "Current India-market variant list verified against Maruti Suzuki official model/price material on 2026-11-12. Exact model-year configuration should still be confirmed at inspection."
+        "Current India-market variant list verified against Maruti Suzuki official model/price material on 2026-11-12. Exact model-year configuration should still be confirmed at inspection.",
+        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 303 units. Exact model-year, variant, powertrain and transmission must be verified at inspection.",
+        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 7,349 units. Exact model-year, variant, powertrain and transmission must be verified at inspection.",
+        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 2,784 units. Exact model-year, variant, powertrain and transmission must be verified at inspection.",
+        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 342 units. Exact model-year, variant, powertrain and transmission must be verified at inspection.",
+        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 202 units. Exact model-year, variant, powertrain and transmission must be verified at inspection.",
+        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 263 units. Exact model-year, variant, powertrain and transmission must be verified at inspection.",
+        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 956 units. Exact model-year, variant, powertrain and transmission must be verified at inspection.",
+        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 116 units. Exact model-year, variant, powertrain and transmission must be verified at inspection.",
+        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 808 units. Exact model-year, variant, powertrain and transmission must be verified at inspection.",
+        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 2,588 units. Exact model-year, variant, powertrain and transmission must be verified at inspection.",
+        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 844 units. Exact model-year, variant, powertrain and transmission must be verified at inspection.",
+        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 158 units. Exact model-year, variant, powertrain and transmission must be verified at inspection.",
+        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 95 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
       ],
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
     {
-      "brand": "Maruti Suzuki",
-      "brandSlug": "maruti-suzuki",
-      "model": "S-Presso",
-      "modelSlug": "s-presso",
-      "status": "approved",
-      "researchStatus": "approved",
-      "seoStatus": "not_published",
-      "newCarPdi": null,
-      "usedCarPdi": null,
-      "powertrains": [
-        "1.0L petrol",
-        "1.0L S-CNG"
-      ],
-      "transmissions": [
-        "5-speed manual",
-        "5-speed AGS"
-      ],
-      "variants": [
-        "Std (O) MT",
-        "LXi (O) MT",
-        "VXi (O) MT",
-        "VXi (O) AGS",
-        "VXi+ (O) MT",
-        "VXi+ (O) AGS",
-        "LXi (O) CNG",
-        "VXi (O) CNG"
-      ],
-      "aliases": [],
-      "sourceUrls": [
-        "https://www.marutisuzuki.com/arena/s-presso/price"
-      ],
-      "checkedAt": "2026-11-12",
-      "notes": [
-        "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
-      ],
-      "priorityTier": 2,
-      "priorityReason": "Maruti Suzuki S-Presso has current India-market presence and broad compact-car PDI relevance; promoted after current-market validation.",
-      "researchNotes": [
-        "Current Maruti Arena listing confirms 998cc petrol and S-CNG, with 5MT and AGS on petrol variants.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current India-market variant list verified against Maruti Suzuki official model/price material on 2026-11-12. Exact model-year configuration should still be confirmed at inspection."
-      ],
-      "demandValidation": "validated_current_market",
-      "approvedForPublication": true,
-      "variantResearchStatus": "verified_official_current"
-    },
+  "brand": "Maruti Suzuki",
+  "brandSlug": "maruti-suzuki",
+  "model": "S-Presso",
+  "modelSlug": "s-presso",
+  "status": "approved",
+  "researchStatus": "approved",
+  "seoStatus": "not_published",
+  "newCarPdi": null,
+  "usedCarPdi": null,
+  "powertrains": [
+    "1.0L petrol",
+    "1.0L S-CNG"
+  ],
+  "transmissions": [
+    "5-speed manual",
+    "5-speed AGS"
+  ],
+  "variants": [
+    "Std (O) MT",
+    "LXi (O) MT",
+    "VXi (O) MT",
+    "VXi (O) AGS",
+    "VXi+ (O) MT",
+    "VXi+ (O) AGS",
+    "LXi (O) CNG",
+    "VXi (O) CNG"
+  ],
+  "aliases": [],
+  "sourceUrls": [
+    "https://www.marutisuzuki.com/arena/s-presso/price"
+  ],
+  "checkedAt": "2026-11-12",
+  "notes": [
+    "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
+  ],
+  "priorityTier": 2,
+  "priorityReason": "Maruti Suzuki S-Presso has current India-market presence and broad compact-car PDI relevance; promoted after current-market validation.",
+  "researchNotes": [
+    "Current Maruti Arena listing confirms 998cc petrol and S-CNG, with 5MT and AGS on petrol variants.",
+    "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
+    "Current India-market variant list verified against Maruti Suzuki official model/price material on 2026-11-12. Exact model-year configuration should still be confirmed at inspection."
+  ],
+  "demandValidation": "validated_current_market",
+  "approvedForPublication": true,
+  "variantResearchStatus": "verified_official_current"
+},
     {
       "brand": "Maruti Suzuki",
       "brandSlug": "maruti-suzuki",
@@ -436,101 +449,101 @@
       "variantResearchStatus": "verified_official_current"
     },
     {
-      "brand": "Maruti Suzuki",
-      "brandSlug": "maruti-suzuki",
-      "model": "Grand Vitara",
-      "modelSlug": "grand-vitara",
-      "status": "approved",
-      "researchStatus": "approved",
-      "seoStatus": "not_published",
-      "newCarPdi": null,
-      "usedCarPdi": null,
-      "powertrains": [
-        "1.5L petrol",
-        "1.5L strong hybrid",
-        "1.5L S-CNG"
-      ],
-      "transmissions": [
-        "5-speed manual",
-        "6-speed automatic",
-        "e-CVT/e-Drive"
-      ],
-      "variants": [
-        "Sigma",
-        "Delta",
-        "Zeta",
-        "Alpha",
-        "Alpha+",
-        "Delta CNG",
-        "Zeta CNG",
-        "Zeta+",
-        "Alpha+ Strong Hybrid",
-        "Zeta+ Strong Hybrid"
-      ],
-      "aliases": [],
-      "sourceUrls": [
-        "https://www.marutisuzuki.com/corporate/media/press-releases/2025/april/maruti-suzuki-grand-vitara-updated-with-6-airbags-as-standard-amp-new-premium-features"
-      ],
-      "checkedAt": "2026-11-12",
-      "notes": [
-        "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
-      ],
-      "priorityTier": 2,
-      "priorityReason": "Maruti Suzuki Grand Vitara has strong current India-market SUV relevance; promoted after current-market validation.",
-      "researchNotes": [
-        "Current Maruti data confirms petrol, strong-hybrid and S-CNG families; ALLGRIP is available with 6-speed automatic on selected petrol variants.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
-      ],
-      "demandValidation": "validated_current_market",
-      "approvedForPublication": true,
-      "variantResearchStatus": "verified_official_current"
-    },
+  "brand": "Maruti Suzuki",
+  "brandSlug": "maruti-suzuki",
+  "model": "Grand Vitara",
+  "modelSlug": "grand-vitara",
+  "status": "approved",
+  "researchStatus": "approved",
+  "seoStatus": "not_published",
+  "newCarPdi": null,
+  "usedCarPdi": null,
+  "powertrains": [
+    "1.5L petrol",
+    "1.5L strong hybrid",
+    "1.5L S-CNG"
+  ],
+  "transmissions": [
+    "5-speed manual",
+    "6-speed automatic",
+    "e-CVT/e-Drive"
+  ],
+  "variants": [
+    "Sigma",
+    "Delta",
+    "Zeta",
+    "Alpha",
+    "Alpha+",
+    "Delta CNG",
+    "Zeta CNG",
+    "Zeta+",
+    "Alpha+ Strong Hybrid",
+    "Zeta+ Strong Hybrid"
+  ],
+  "aliases": [],
+  "sourceUrls": [
+    "https://www.marutisuzuki.com/corporate/media/press-releases/2025/april/maruti-suzuki-grand-vitara-updated-with-6-airbags-as-standard-amp-new-premium-features"
+  ],
+  "checkedAt": "2026-11-12",
+  "notes": [
+    "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
+  ],
+  "priorityTier": 2,
+  "priorityReason": "Maruti Suzuki Grand Vitara has strong current India-market SUV relevance; promoted after current-market validation.",
+  "researchNotes": [
+    "Current Maruti data confirms petrol, strong-hybrid and S-CNG families; ALLGRIP is available with 6-speed automatic on selected petrol variants.",
+    "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
+  ],
+  "demandValidation": "validated_current_market",
+  "approvedForPublication": true,
+  "variantResearchStatus": "verified_official_current"
+},
     {
-      "brand": "Maruti Suzuki",
-      "brandSlug": "maruti-suzuki",
-      "model": "Victoris",
-      "modelSlug": "victoris",
-      "status": "approved",
-      "researchStatus": "approved",
-      "seoStatus": "not_published",
-      "newCarPdi": null,
-      "usedCarPdi": null,
-      "powertrains": [
-        "1.5L petrol",
-        "1.5L S-CNG",
-        "1.5L strong hybrid"
-      ],
-      "transmissions": [
-        "5-speed manual",
-        "6-speed automatic",
-        "e-Drive"
-      ],
-      "variants": [
-        "LXi",
-        "VXi",
-        "ZXi",
-        "ZXi (O)",
-        "ZXi+",
-        "ZXi+ (O)"
-      ],
-      "aliases": [],
-      "sourceUrls": [
-        "https://www.marutisuzuki.com/arena/victoris/price"
-      ],
-      "checkedAt": "2026-11-12",
-      "notes": [
-        "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
-      ],
-      "priorityTier": 2,
-      "priorityReason": "Maruti Suzuki Victoris is a current India-market SUV with strong new-car PDI relevance; promoted after current-market validation.",
-      "researchNotes": [
-        "Current Maruti Victoris configurator confirms petrol, S-CNG and strong-hybrid variants, with manual, automatic and e-Drive options.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
-      ],
-      "demandValidation": "validated_current_market",
-      "approvedForPublication": true,
-      "variantResearchStatus": "verified_official_current"
-    },
+  "brand": "Maruti Suzuki",
+  "brandSlug": "maruti-suzuki",
+  "model": "Victoris",
+  "modelSlug": "victoris",
+  "status": "approved",
+  "researchStatus": "approved",
+  "seoStatus": "not_published",
+  "newCarPdi": null,
+  "usedCarPdi": null,
+  "powertrains": [
+    "1.5L petrol",
+    "1.5L S-CNG",
+    "1.5L strong hybrid"
+  ],
+  "transmissions": [
+    "5-speed manual",
+    "6-speed automatic",
+    "e-Drive"
+  ],
+  "variants": [
+    "LXi",
+    "VXi",
+    "ZXi",
+    "ZXi (O)",
+    "ZXi+",
+    "ZXi+ (O)"
+  ],
+  "aliases": [],
+  "sourceUrls": [
+    "https://www.marutisuzuki.com/arena/victoris/price"
+  ],
+  "checkedAt": "2026-11-12",
+  "notes": [
+    "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
+  ],
+  "priorityTier": 2,
+  "priorityReason": "Maruti Suzuki Victoris is a current India-market SUV with strong new-car PDI relevance; promoted after current-market validation.",
+  "researchNotes": [
+    "Current Maruti Victoris configurator confirms petrol, S-CNG and strong-hybrid variants, with manual, automatic and e-Drive options.",
+    "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
+  ],
+  "demandValidation": "validated_current_market",
+  "approvedForPublication": true,
+  "variantResearchStatus": "verified_official_current"
+},
     {
       "brand": "Maruti Suzuki",
       "brandSlug": "maruti-suzuki",
@@ -580,46 +593,46 @@
       "variantResearchStatus": "verified_official_current"
     },
     {
-      "brand": "Maruti Suzuki",
-      "brandSlug": "maruti-suzuki",
-      "model": "XL6",
-      "modelSlug": "xl6",
-      "status": "approved",
-      "researchStatus": "approved",
-      "seoStatus": "not_published",
-      "newCarPdi": null,
-      "usedCarPdi": null,
-      "powertrains": [
-        "1.5L petrol Smart Hybrid"
-      ],
-      "transmissions": [
-        "5-speed manual",
-        "6-speed automatic"
-      ],
-      "variants": [
-        "Zeta",
-        "Alpha",
-        "Alpha+",
-        "Zeta CNG"
-      ],
-      "aliases": [],
-      "sourceUrls": [
-        "https://www.marutisuzuki.com/corporate/technology/engine"
-      ],
-      "checkedAt": "2026-11-12",
-      "notes": [
-        "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
-      ],
-      "priorityTier": 2,
-      "priorityReason": "Maruti Suzuki XL6 has current India-market MPV demand and strong PDI relevance; promoted after current-market validation.",
-      "researchNotes": [
-        "Maruti Suzuki lists XL6 with the 1.5L K15 petrol Smart Hybrid engine; current automatic lineup information lists 6-speed automatic and 5-speed manual.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
-      ],
-      "demandValidation": "validated_current_market",
-      "approvedForPublication": true,
-      "variantResearchStatus": "verified_official_current"
-    },
+  "brand": "Maruti Suzuki",
+  "brandSlug": "maruti-suzuki",
+  "model": "XL6",
+  "modelSlug": "xl6",
+  "status": "approved",
+  "researchStatus": "approved",
+  "seoStatus": "not_published",
+  "newCarPdi": null,
+  "usedCarPdi": null,
+  "powertrains": [
+    "1.5L petrol Smart Hybrid"
+  ],
+  "transmissions": [
+    "5-speed manual",
+    "6-speed automatic"
+  ],
+  "variants": [
+    "Zeta",
+    "Alpha",
+    "Alpha+",
+    "Zeta CNG"
+  ],
+  "aliases": [],
+  "sourceUrls": [
+    "https://www.marutisuzuki.com/corporate/technology/engine"
+  ],
+  "checkedAt": "2026-11-12",
+  "notes": [
+    "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
+  ],
+  "priorityTier": 2,
+  "priorityReason": "Maruti Suzuki XL6 has current India-market MPV demand and strong PDI relevance; promoted after current-market validation.",
+  "researchNotes": [
+    "Maruti Suzuki lists XL6 with the 1.5L K15 petrol Smart Hybrid engine; current automatic lineup information lists 6-speed automatic and 5-speed manual.",
+    "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
+  ],
+  "demandValidation": "validated_current_market",
+  "approvedForPublication": true,
+  "variantResearchStatus": "verified_official_current"
+},
     {
       "brand": "Maruti Suzuki",
       "brandSlug": "maruti-suzuki",
@@ -650,13 +663,12 @@
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
       "priorityTier": 2,
-      "priorityReason": "Maruti Suzuki Invicto remains a current India-market premium MPV with clear new/used PDI relevance; promoted after current-market validation.",
+      "priorityReason": "Catalog coverage; research and demand validation before publishing.",
       "researchNotes": [
         "Maruti Suzuki describes Invicto with a 2.0L Intelligent Electric Hybrid powertrain and e-CVT.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 303 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
+        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
       ],
-      "demandValidation": "validated_current_market",
+      "demandValidation": "candidate",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
@@ -819,61 +831,60 @@
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
       "priorityTier": 2,
-      "priorityReason": "Hyundai Aura is a current high-volume India-market sedan with strong new-car PDI relevance; promoted after current-market validation.",
+      "priorityReason": "Catalog coverage; current-market model verified and commercial PDI demand validation required before publication.",
       "researchNotes": [
         "Hyundai India confirms 1.2L petrol and Hy-CNG options, with manual and AMT on selected petrol variants.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 7,349 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
+        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
       ],
-      "demandValidation": "validated_current_market",
+      "demandValidation": "candidate",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
     {
-      "brand": "Hyundai",
-      "brandSlug": "hyundai",
-      "model": "Exter",
-      "modelSlug": "exter",
-      "status": "approved",
-      "researchStatus": "approved",
-      "seoStatus": "not_published",
-      "newCarPdi": null,
-      "usedCarPdi": null,
-      "powertrains": [
-        "1.2L petrol",
-        "1.2L petrol+CNG"
-      ],
-      "transmissions": [
-        "5-speed manual",
-        "Smart Auto AMT"
-      ],
-      "variants": [
-        "HX 2",
-        "HX 3",
-        "HX 4",
-        "HX 4+",
-        "HX 6",
-        "HX 8",
-        "HX 10"
-      ],
-      "aliases": [],
-      "sourceUrls": [
-        "https://www.hyundai.com/in/en/find-a-car/exter/price"
-      ],
-      "checkedAt": "2026-11-12",
-      "notes": [
-        "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
-      ],
-      "priorityTier": 2,
-      "priorityReason": "Hyundai Exter is a current high-volume compact SUV with clear new-car PDI relevance; promoted after current-market validation.",
-      "researchNotes": [
-        "Hyundai India confirms 1.2L Kappa petrol and dual-cylinder CNG, with 5MT and Smart Auto AMT on petrol.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
-      ],
-      "demandValidation": "validated_current_market",
-      "approvedForPublication": true,
-      "variantResearchStatus": "verified_official_current"
-    },
+  "brand": "Hyundai",
+  "brandSlug": "hyundai",
+  "model": "Exter",
+  "modelSlug": "exter",
+  "status": "approved",
+  "researchStatus": "approved",
+  "seoStatus": "not_published",
+  "newCarPdi": null,
+  "usedCarPdi": null,
+  "powertrains": [
+    "1.2L petrol",
+    "1.2L petrol+CNG"
+  ],
+  "transmissions": [
+    "5-speed manual",
+    "Smart Auto AMT"
+  ],
+  "variants": [
+    "HX 2",
+    "HX 3",
+    "HX 4",
+    "HX 4+",
+    "HX 6",
+    "HX 8",
+    "HX 10"
+  ],
+  "aliases": [],
+  "sourceUrls": [
+    "https://www.hyundai.com/in/en/find-a-car/exter/price"
+  ],
+  "checkedAt": "2026-11-12",
+  "notes": [
+    "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
+  ],
+  "priorityTier": 2,
+  "priorityReason": "Hyundai Exter is a current high-volume compact SUV with clear new-car PDI relevance; promoted after current-market validation.",
+  "researchNotes": [
+    "Hyundai India confirms 1.2L Kappa petrol and dual-cylinder CNG, with 5MT and Smart Auto AMT on petrol.",
+    "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
+  ],
+  "demandValidation": "validated_current_market",
+  "approvedForPublication": true,
+  "variantResearchStatus": "verified_official_current"
+},
     {
       "brand": "Hyundai",
       "brandSlug": "hyundai",
@@ -1097,7 +1108,7 @@
       "notes": [
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
-      "priorityTier": 5,
+      "priorityTier": 2,
       "priorityReason": "Catalog coverage; research and demand validation before publishing.",
       "researchNotes": [
         "Hyundai India owner/manual history and current brochure evidence support Tucson from Aug 2022-present in India, with 2.0L petrol 6AT and 2.0L diesel 8AT; selected diesel variants have 4WD. The all-new global 2026 Tucson is not automatically mapped to India.",
@@ -1463,58 +1474,58 @@
       "variantResearchStatus": "verified_official_current"
     },
     {
-      "brand": "Tata",
-      "brandSlug": "tata",
-      "model": "Sierra",
-      "seoTitle": "Tata Sierra PDI Checklist | Sierra PDI | Car PDI Masters",
-      "seoDescription": "Tata Sierra PDI checklist and car inspection in Delhi NCR for new-car delivery or used-car purchase. 300+ checks, paint thickness and applicable diagnostics.",
-      "modelSlug": "sierra",
-      "status": "approved",
-      "researchStatus": "approved",
-      "seoStatus": "not_published",
-      "newCarPdi": null,
-      "usedCarPdi": null,
-      "powertrains": [
-        "1.5L naturally aspirated petrol",
-        "1.5L turbo petrol",
-        "1.5L diesel"
-      ],
-      "transmissions": [
-        "Manual",
-        "Automatic / DCT depending powertrain"
-      ],
-      "variants": [
-        "Smart+",
-        "Smart+ L",
-        "Pure",
-        "Pure L",
-        "Pure L (O)",
-        "Pure+",
-        "Pure+ L",
-        "Adventure",
-        "Adventure+",
-        "Adventure+ L",
-        "Accomplished",
-        "Accomplished+"
-      ],
-      "aliases": [],
-      "sourceUrls": [
-        "https://www.tata.com/newsroom/business/tata-sierra-launch"
-      ],
-      "checkedAt": "2026-11-12",
-      "notes": [
-        "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
-      ],
-      "priorityTier": 2,
-      "priorityReason": "Tata Sierra is a current India-market model with strong launch/new-car PDI relevance; promoted after current-market validation.",
-      "researchNotes": [
-        "Tata launched the all-new Sierra in India in November 2025. Tata confirms three engine options; current market data documents 1.5L NA petrol, 1.5L turbo-petrol and 1.5L diesel with powertrain-specific manual/automatic combinations. Keep Sierra separate from the historic 1991 model and any future Sierra EV page.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
-      ],
-      "demandValidation": "validated_current_market",
-      "approvedForPublication": true,
-      "variantResearchStatus": "verified_official_current"
-    },
+  "brand": "Tata",
+  "brandSlug": "tata",
+  "model": "Sierra",
+  "seoTitle": "Tata Sierra PDI Checklist | Sierra PDI | Car PDI Masters",
+  "seoDescription": "Tata Sierra PDI checklist and car inspection in Delhi NCR for new-car delivery or used-car purchase. 300+ checks, paint thickness and applicable diagnostics.",
+  "modelSlug": "sierra",
+  "status": "approved",
+  "researchStatus": "approved",
+  "seoStatus": "not_published",
+  "newCarPdi": null,
+  "usedCarPdi": null,
+  "powertrains": [
+    "1.5L naturally aspirated petrol",
+    "1.5L turbo petrol",
+    "1.5L diesel"
+  ],
+  "transmissions": [
+    "Manual",
+    "Automatic / DCT depending powertrain"
+  ],
+  "variants": [
+    "Smart+",
+    "Smart+ L",
+    "Pure",
+    "Pure L",
+    "Pure L (O)",
+    "Pure+",
+    "Pure+ L",
+    "Adventure",
+    "Adventure+",
+    "Adventure+ L",
+    "Accomplished",
+    "Accomplished+"
+  ],
+  "aliases": [],
+  "sourceUrls": [
+    "https://www.tata.com/newsroom/business/tata-sierra-launch"
+  ],
+  "checkedAt": "2026-11-12",
+  "notes": [
+    "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
+  ],
+  "priorityTier": 2,
+  "priorityReason": "Tata Sierra is a current India-market model with strong launch/new-car PDI relevance; promoted after current-market validation.",
+  "researchNotes": [
+    "Tata launched the all-new Sierra in India in November 2025. Tata confirms three engine options; current market data documents 1.5L NA petrol, 1.5L turbo-petrol and 1.5L diesel with powertrain-specific manual/automatic combinations. Keep Sierra separate from the historic 1991 model and any future Sierra EV page.",
+    "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
+  ],
+  "demandValidation": "validated_current_market",
+  "approvedForPublication": true,
+  "variantResearchStatus": "verified_official_current"
+},
     {
       "brand": "Mahindra",
       "brandSlug": "mahindra",
@@ -1938,7 +1949,7 @@
       "notes": [
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
-      "priorityTier": 5,
+      "priorityTier": 2,
       "priorityReason": "Catalog coverage; research and demand validation before publishing.",
       "researchNotes": [
         "Mahindra Marazzo is a discontinued/used-market focused MPV record. Official Mahindra documentation specifies a 1.5L D15 turbo diesel with 6-speed manual. PDI content should focus on used-vehicle condition, DPF/emissions, clutch, suspension and fleet/taxi wear.",
@@ -2073,57 +2084,57 @@
       "variantResearchStatus": "verified_official_current"
     },
     {
-      "brand": "Toyota",
-      "brandSlug": "toyota",
-      "model": "Glanza",
-      "modelSlug": "glanza",
-      "status": "approved",
-      "researchStatus": "approved",
-      "seoStatus": "not_published",
-      "newCarPdi": null,
-      "usedCarPdi": null,
-      "powertrains": [
-        "1.2L petrol",
-        "1.2L CNG"
-      ],
-      "transmissions": [
-        "5-speed manual",
-        "AMT"
-      ],
-      "variants": [
-        "E MT",
-        "S MT",
-        "S AMT",
-        "S CNG MT",
-        "S CNG AMT",
-        "G MT",
-        "G AMT",
-        "G CNG MT",
-        "G CNG AMT",
-        "V MT",
-        "V AMT",
-        "V(O) MT",
-        "V(O) AMT"
-      ],
-      "aliases": [],
-      "sourceUrls": [
-        "https://www.toyotabharat.com/news/2026/tkm-introduces-the-new-toyota-glanza.html",
-        "https://www.toyotabharat.com/showroom/glanza/"
-      ],
-      "checkedAt": "2026-11-12",
-      "notes": [
-        "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
-      ],
-      "priorityTier": 2,
-      "priorityReason": "Toyota Glanza has current India-market volume and strong compact-car PDI relevance; promoted after current-market validation.",
-      "researchNotes": [
-        "Toyota launched the new Glanza in October 2026 with a new-generation 1.2L petrol engine and CNG, including AMT availability for CNG variants.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
-      ],
-      "demandValidation": "validated_current_market",
-      "approvedForPublication": true,
-      "variantResearchStatus": "verified_official_current"
-    },
+  "brand": "Toyota",
+  "brandSlug": "toyota",
+  "model": "Glanza",
+  "modelSlug": "glanza",
+  "status": "approved",
+  "researchStatus": "approved",
+  "seoStatus": "not_published",
+  "newCarPdi": null,
+  "usedCarPdi": null,
+  "powertrains": [
+    "1.2L petrol",
+    "1.2L CNG"
+  ],
+  "transmissions": [
+    "5-speed manual",
+    "AMT"
+  ],
+  "variants": [
+    "E MT",
+    "S MT",
+    "S AMT",
+    "S CNG MT",
+    "S CNG AMT",
+    "G MT",
+    "G AMT",
+    "G CNG MT",
+    "G CNG AMT",
+    "V MT",
+    "V AMT",
+    "V(O) MT",
+    "V(O) AMT"
+  ],
+  "aliases": [],
+  "sourceUrls": [
+    "https://www.toyotabharat.com/news/2026/tkm-introduces-the-new-toyota-glanza.html",
+    "https://www.toyotabharat.com/showroom/glanza/"
+  ],
+  "checkedAt": "2026-11-12",
+  "notes": [
+    "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
+  ],
+  "priorityTier": 2,
+  "priorityReason": "Toyota Glanza has current India-market volume and strong compact-car PDI relevance; promoted after current-market validation.",
+  "researchNotes": [
+    "Toyota launched the new Glanza in October 2026 with a new-generation 1.2L petrol engine and CNG, including AMT availability for CNG variants.",
+    "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
+  ],
+  "demandValidation": "validated_current_market",
+  "approvedForPublication": true,
+  "variantResearchStatus": "verified_official_current"
+},
     {
       "brand": "Toyota",
       "brandSlug": "toyota",
@@ -2160,158 +2171,157 @@
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
       "priorityTier": 2,
-      "priorityReason": "Toyota Rumion has strong current India-market MUV volume and clear new/used PDI relevance; promoted after current-market validation.",
+      "priorityReason": "Catalog coverage; research and demand validation before publishing.",
       "researchNotes": [
         "Toyota India currently lists Rumion; final powertrain/transmission matrix should be checked against the current brochure before approval.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 2,784 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
+        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
       ],
-      "demandValidation": "validated_current_market",
+      "demandValidation": "candidate",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
     {
-      "brand": "Toyota",
-      "brandSlug": "toyota",
-      "model": "Urban Cruiser Taisor",
-      "modelSlug": "urban-cruiser-taisor",
-      "status": "approved",
-      "researchStatus": "approved",
-      "seoStatus": "not_published",
-      "newCarPdi": null,
-      "usedCarPdi": null,
-      "powertrains": [
-        "1.0L turbo petrol",
-        "1.2L petrol",
-        "1.2L E-CNG"
-      ],
-      "transmissions": [
-        "5-speed manual",
-        "6-speed automatic",
-        "Intelligent Gear Shift/AMT"
-      ],
-      "variants": [
-        "E MT",
-        "E CNG MT",
-        "S MT",
-        "S AMT",
-        "S+ MT",
-        "S+ AMT",
-        "G 1.0L Turbo MT",
-        "G 1.0L Turbo AT",
-        "V 1.0L Turbo MT",
-        "V 1.0L Turbo AT"
-      ],
-      "aliases": [],
-      "sourceUrls": [
-        "https://www.toyotabharat.com/news/2024/tkm-launches-the-all-new-urban-cruiser-taisor-make-your-way-with-the-new-suv.html",
-        "https://www.toyotabharat.com/showroom/urbancruiser-taisor/"
-      ],
-      "checkedAt": "2026-11-12",
-      "notes": [
-        "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
-      ],
-      "priorityTier": 2,
-      "priorityReason": "Toyota Urban Cruiser Taisor is a current India-market compact SUV with commercial PDI relevance; promoted after current-market validation.",
-      "researchNotes": [
-        "Toyota India currently lists Urban Cruiser Taisor. Toyota's launch material specifies 1.0L turbo petrol with 5MT/6AT, 1.2L petrol with 5MT/IGS, and 1.2L E-CNG with 5MT. Toyota later standardized six airbags across all variants in 2025.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
-      ],
-      "demandValidation": "validated_current_market",
-      "approvedForPublication": true,
-      "variantResearchStatus": "verified_official_current"
-    },
+  "brand": "Toyota",
+  "brandSlug": "toyota",
+  "model": "Urban Cruiser Taisor",
+  "modelSlug": "urban-cruiser-taisor",
+  "status": "approved",
+  "researchStatus": "approved",
+  "seoStatus": "not_published",
+  "newCarPdi": null,
+  "usedCarPdi": null,
+  "powertrains": [
+    "1.0L turbo petrol",
+    "1.2L petrol",
+    "1.2L E-CNG"
+  ],
+  "transmissions": [
+    "5-speed manual",
+    "6-speed automatic",
+    "Intelligent Gear Shift/AMT"
+  ],
+  "variants": [
+    "E MT",
+    "E CNG MT",
+    "S MT",
+    "S AMT",
+    "S+ MT",
+    "S+ AMT",
+    "G 1.0L Turbo MT",
+    "G 1.0L Turbo AT",
+    "V 1.0L Turbo MT",
+    "V 1.0L Turbo AT"
+  ],
+  "aliases": [],
+  "sourceUrls": [
+    "https://www.toyotabharat.com/news/2024/tkm-launches-the-all-new-urban-cruiser-taisor-make-your-way-with-the-new-suv.html",
+    "https://www.toyotabharat.com/showroom/urbancruiser-taisor/"
+  ],
+  "checkedAt": "2026-11-12",
+  "notes": [
+    "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
+  ],
+  "priorityTier": 2,
+  "priorityReason": "Toyota Urban Cruiser Taisor is a current India-market compact SUV with commercial PDI relevance; promoted after current-market validation.",
+  "researchNotes": [
+    "Toyota India currently lists Urban Cruiser Taisor. Toyota's launch material specifies 1.0L turbo petrol with 5MT/6AT, 1.2L petrol with 5MT/IGS, and 1.2L E-CNG with 5MT. Toyota later standardized six airbags across all variants in 2025.",
+    "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
+  ],
+  "demandValidation": "validated_current_market",
+  "approvedForPublication": true,
+  "variantResearchStatus": "verified_official_current"
+},
     {
-      "brand": "Toyota",
-      "brandSlug": "toyota",
-      "model": "Urban Cruiser Hyryder",
-      "modelSlug": "urban-cruiser-hyryder",
-      "status": "approved",
-      "researchStatus": "approved",
-      "seoStatus": "not_published",
-      "newCarPdi": null,
-      "usedCarPdi": null,
-      "powertrains": [
-        "1.5L petrol",
-        "1.5L petrol+CNG",
-        "1.5L strong hybrid"
-      ],
-      "transmissions": [
-        "5-speed manual",
-        "6-speed automatic",
-        "e-Drive"
-      ],
-      "variants": [
-        "E CNG S",
-        "E CNG G",
-        "NeoDrive E",
-        "NeoDrive S",
-        "NeoDrive G(O)",
-        "NeoDrive V",
-        "Hybrid S",
-        "Hybrid G(O)",
-        "Hybrid V"
-      ],
-      "aliases": [],
-      "sourceUrls": [
-        "https://www.toyotabharat.com/showroom/urbancruiser-hyryder/",
-        "https://www.toyotabharat.com/documents/brochures/e-brochure-urbancruiser-hyryder-spec.pdf"
-      ],
-      "checkedAt": "2026-11-12",
-      "notes": [
-        "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
-      ],
-      "priorityTier": 2,
-      "priorityReason": "Toyota Urban Cruiser Hyryder has strong current India-market SUV relevance; promoted after current-market validation.",
-      "researchNotes": [
-        "Toyota India confirms E-CNG 5MT, petrol NeoDrive 5MT/6AT including AWD, and strong-hybrid e-Drive configurations.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
-      ],
-      "demandValidation": "validated_current_market",
-      "approvedForPublication": true,
-      "variantResearchStatus": "verified_official_current"
-    },
+  "brand": "Toyota",
+  "brandSlug": "toyota",
+  "model": "Urban Cruiser Hyryder",
+  "modelSlug": "urban-cruiser-hyryder",
+  "status": "approved",
+  "researchStatus": "approved",
+  "seoStatus": "not_published",
+  "newCarPdi": null,
+  "usedCarPdi": null,
+  "powertrains": [
+    "1.5L petrol",
+    "1.5L petrol+CNG",
+    "1.5L strong hybrid"
+  ],
+  "transmissions": [
+    "5-speed manual",
+    "6-speed automatic",
+    "e-Drive"
+  ],
+  "variants": [
+    "E CNG S",
+    "E CNG G",
+    "NeoDrive E",
+    "NeoDrive S",
+    "NeoDrive G(O)",
+    "NeoDrive V",
+    "Hybrid S",
+    "Hybrid G(O)",
+    "Hybrid V"
+  ],
+  "aliases": [],
+  "sourceUrls": [
+    "https://www.toyotabharat.com/showroom/urbancruiser-hyryder/",
+    "https://www.toyotabharat.com/documents/brochures/e-brochure-urbancruiser-hyryder-spec.pdf"
+  ],
+  "checkedAt": "2026-11-12",
+  "notes": [
+    "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
+  ],
+  "priorityTier": 2,
+  "priorityReason": "Toyota Urban Cruiser Hyryder has strong current India-market SUV relevance; promoted after current-market validation.",
+  "researchNotes": [
+    "Toyota India confirms E-CNG 5MT, petrol NeoDrive 5MT/6AT including AWD, and strong-hybrid e-Drive configurations.",
+    "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
+  ],
+  "demandValidation": "validated_current_market",
+  "approvedForPublication": true,
+  "variantResearchStatus": "verified_official_current"
+},
     {
-      "brand": "Toyota",
-      "brandSlug": "toyota",
-      "model": "Innova Crysta",
-      "modelSlug": "innova-crysta",
-      "status": "approved",
-      "researchStatus": "approved",
-      "seoStatus": "not_published",
-      "newCarPdi": null,
-      "usedCarPdi": null,
-      "powertrains": [
-        "2.4L diesel"
-      ],
-      "transmissions": [
-        "5-speed manual"
-      ],
-      "variants": [
-        "GX",
-        "GX Fleet",
-        "GX+",
-        "VX",
-        "ZX"
-      ],
-      "aliases": [],
-      "sourceUrls": [
-        "https://www.toyotabharat.com/news/2026/toyota-introduces-the-new-innova-crysta-with-premium-styling-and-new-design-elements.html"
-      ],
-      "checkedAt": "2026-11-12",
-      "notes": [
-        "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
-      ],
-      "priorityTier": 2,
-      "priorityReason": "Toyota Innova Crysta has strong current/used-market demand and clear PDI relevance; promoted after current-market validation.",
-      "researchNotes": [
-        "Toyota India confirms the current 2026 Innova Crysta with 2.4L diesel and manual transmission.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
-      ],
-      "demandValidation": "validated_current_market",
-      "approvedForPublication": true,
-      "variantResearchStatus": "verified_official_current"
-    },
+  "brand": "Toyota",
+  "brandSlug": "toyota",
+  "model": "Innova Crysta",
+  "modelSlug": "innova-crysta",
+  "status": "approved",
+  "researchStatus": "approved",
+  "seoStatus": "not_published",
+  "newCarPdi": null,
+  "usedCarPdi": null,
+  "powertrains": [
+    "2.4L diesel"
+  ],
+  "transmissions": [
+    "5-speed manual"
+  ],
+  "variants": [
+    "GX",
+    "GX Fleet",
+    "GX+",
+    "VX",
+    "ZX"
+  ],
+  "aliases": [],
+  "sourceUrls": [
+    "https://www.toyotabharat.com/news/2026/toyota-introduces-the-new-innova-crysta-with-premium-styling-and-new-design-elements.html"
+  ],
+  "checkedAt": "2026-11-12",
+  "notes": [
+    "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
+  ],
+  "priorityTier": 2,
+  "priorityReason": "Toyota Innova Crysta has strong current/used-market demand and clear PDI relevance; promoted after current-market validation.",
+  "researchNotes": [
+    "Toyota India confirms the current 2026 Innova Crysta with 2.4L diesel and manual transmission.",
+    "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
+  ],
+  "demandValidation": "validated_current_market",
+  "approvedForPublication": true,
+  "variantResearchStatus": "verified_official_current"
+},
     {
       "brand": "Toyota",
       "brandSlug": "toyota",
@@ -2431,13 +2441,12 @@
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
       "priorityTier": 2,
-      "priorityReason": "Toyota Hilux has current India-market presence, meaningful pickup volume and configuration-specific 4x4/utility PDI relevance; promoted after current-market validation.",
+      "priorityReason": "Catalog coverage; research and demand validation before publishing.",
       "researchNotes": [
         "Toyota India current Hilux listing shows a 2.8L diesel with 6-speed automatic across current grades; earlier/current material also documents 6-speed manual, so used-model generation checks remain important.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 342 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
+        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
       ],
-      "demandValidation": "validated_current_market",
+      "demandValidation": "candidate",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
@@ -2471,13 +2480,12 @@
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
       "priorityTier": 2,
-      "priorityReason": "Toyota Camry has sustained current India-market premium-sedan demand and high-value PDI relevance; promoted after current-market validation.",
+      "priorityReason": "Catalog coverage; current-market model verified and commercial PDI demand validation required before publication.",
       "researchNotes": [
         "Toyota India confirms the current Camry with 2.5L petrol engine, hybrid system and e-CVT.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 202 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
+        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
       ],
-      "demandValidation": "validated_current_market",
+      "demandValidation": "candidate",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
@@ -2627,52 +2635,52 @@
       "variantResearchStatus": "verified_official_current"
     },
     {
-      "brand": "Kia",
-      "brandSlug": "kia",
-      "model": "Syros",
-      "modelSlug": "syros",
-      "status": "approved",
-      "researchStatus": "approved",
-      "seoStatus": "not_published",
-      "newCarPdi": null,
-      "usedCarPdi": null,
-      "powertrains": [
-        "1.0L turbo-petrol",
-        "1.5L diesel"
-      ],
-      "transmissions": [
-        "6-speed manual",
-        "6-speed iMT",
-        "7-speed DCT",
-        "6-speed automatic"
-      ],
-      "variants": [
-        "HTE",
-        "HTE(O)",
-        "HTK(EX)",
-        "HTK+",
-        "HTX",
-        "HTX+",
-        "HTX+(O)"
-      ],
-      "aliases": [],
-      "sourceUrls": [
-        "https://www.kia.com/in/our-vehicles/syros/showroom.html"
-      ],
-      "checkedAt": "2026-11-12",
-      "notes": [
-        "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
-      ],
-      "priorityTier": 2,
-      "priorityReason": "Kia Syros is a current India-market compact SUV with meaningful new-car PDI relevance; promoted after current-market validation.",
-      "researchNotes": [
-        "Kia India current Syros range includes turbo-petrol and diesel powertrains with manual/iMT/DCT/automatic combinations depending on variant.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
-      ],
-      "demandValidation": "validated_current_market",
-      "approvedForPublication": true,
-      "variantResearchStatus": "verified_official_current"
-    },
+  "brand": "Kia",
+  "brandSlug": "kia",
+  "model": "Syros",
+  "modelSlug": "syros",
+  "status": "approved",
+  "researchStatus": "approved",
+  "seoStatus": "not_published",
+  "newCarPdi": null,
+  "usedCarPdi": null,
+  "powertrains": [
+    "1.0L turbo-petrol",
+    "1.5L diesel"
+  ],
+  "transmissions": [
+    "6-speed manual",
+    "6-speed iMT",
+    "7-speed DCT",
+    "6-speed automatic"
+  ],
+  "variants": [
+    "HTE",
+    "HTE(O)",
+    "HTK(EX)",
+    "HTK+",
+    "HTX",
+    "HTX+",
+    "HTX+(O)"
+  ],
+  "aliases": [],
+  "sourceUrls": [
+    "https://www.kia.com/in/our-vehicles/syros/showroom.html"
+  ],
+  "checkedAt": "2026-11-12",
+  "notes": [
+    "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
+  ],
+  "priorityTier": 2,
+  "priorityReason": "Kia Syros is a current India-market compact SUV with meaningful new-car PDI relevance; promoted after current-market validation.",
+  "researchNotes": [
+    "Kia India current Syros range includes turbo-petrol and diesel powertrains with manual/iMT/DCT/automatic combinations depending on variant.",
+    "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
+  ],
+  "demandValidation": "validated_current_market",
+  "approvedForPublication": true,
+  "variantResearchStatus": "verified_official_current"
+},
     {
       "brand": "Honda",
       "brandSlug": "honda",
@@ -2756,49 +2764,49 @@
       "approvedForPublication": true
     },
     {
-      "brand": "Honda",
-      "brandSlug": "honda",
-      "model": "Elevate",
-      "modelSlug": "elevate",
-      "status": "approved",
-      "researchStatus": "approved",
-      "seoStatus": "not_published",
-      "newCarPdi": null,
-      "usedCarPdi": null,
-      "powertrains": [
-        "1.5L i-VTEC petrol"
-      ],
-      "transmissions": [
-        "6-speed manual",
-        "CVT with 7-speed paddle shift"
-      ],
-      "variants": [
-        "SV",
-        "V",
-        "V CVT",
-        "VX",
-        "VX CVT",
-        "ZX",
-        "ZX CVT"
-      ],
-      "aliases": [],
-      "sourceUrls": [
-        "https://stage.hondacarindia.com/media/press-releases/honda-unveils-the-new-honda-elevate"
-      ],
-      "checkedAt": "2026-11-12",
-      "notes": [
-        "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
-      ],
-      "priorityTier": 2,
-      "priorityReason": "Honda Elevate is a current India-market SUV with clear new-car and used-car PDI relevance; promoted after current-market validation.",
-      "researchNotes": [
-        "Honda Cars India unveiled the new Elevate in October 2026 with a 1.5L i-VTEC petrol engine, 6-speed manual or CVT with 7-speed paddle shift.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
-      ],
-      "demandValidation": "validated_current_market",
-      "approvedForPublication": true,
-      "variantResearchStatus": "verified_official_current"
-    },
+  "brand": "Honda",
+  "brandSlug": "honda",
+  "model": "Elevate",
+  "modelSlug": "elevate",
+  "status": "approved",
+  "researchStatus": "approved",
+  "seoStatus": "not_published",
+  "newCarPdi": null,
+  "usedCarPdi": null,
+  "powertrains": [
+    "1.5L i-VTEC petrol"
+  ],
+  "transmissions": [
+    "6-speed manual",
+    "CVT with 7-speed paddle shift"
+  ],
+  "variants": [
+    "SV",
+    "V",
+    "V CVT",
+    "VX",
+    "VX CVT",
+    "ZX",
+    "ZX CVT"
+  ],
+  "aliases": [],
+  "sourceUrls": [
+    "https://stage.hondacarindia.com/media/press-releases/honda-unveils-the-new-honda-elevate"
+  ],
+  "checkedAt": "2026-11-12",
+  "notes": [
+    "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
+  ],
+  "priorityTier": 2,
+  "priorityReason": "Honda Elevate is a current India-market SUV with clear new-car and used-car PDI relevance; promoted after current-market validation.",
+  "researchNotes": [
+    "Honda Cars India unveiled the new Elevate in October 2026 with a 1.5L i-VTEC petrol engine, 6-speed manual or CVT with 7-speed paddle shift.",
+    "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
+  ],
+  "demandValidation": "validated_current_market",
+  "approvedForPublication": true,
+  "variantResearchStatus": "verified_official_current"
+},
     {
       "brand": "MG",
       "brandSlug": "mg",
@@ -2873,13 +2881,12 @@
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
       "priorityTier": 2,
-      "priorityReason": "MG Astor remains a current India-market SUV with demonstrated 2026 sales and PDI relevance; promoted after current-market validation.",
+      "priorityReason": "Current-market model verified; commercial PDI demand validation required before publication.",
       "researchNotes": [
         "MG India lists Astor with 1.5L petrol and 1.3L turbo-petrol options across its India range; exact transmission mapping varies by grade.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 263 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
+        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
       ],
-      "demandValidation": "validated_current_market",
+      "demandValidation": "candidate",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
@@ -2959,13 +2966,12 @@
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
       "priorityTier": 2,
-      "priorityReason": "MG Hector has current India-market SUV volume and clear PDI relevance; promoted after current-market validation.",
+      "priorityReason": "Current-market model verified; commercial PDI demand validation required before publication.",
       "researchNotes": [
         "MG India current Hector is offered with 1.5L turbo-petrol and 2.0L diesel families; transmission pairing varies by powertrain.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 956 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
+        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
       ],
-      "demandValidation": "validated_current_market",
+      "demandValidation": "candidate",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
@@ -3004,7 +3010,7 @@
       "notes": [
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
-      "priorityTier": 5,
+      "priorityTier": 2,
       "priorityReason": "Current-market model verified; commercial PDI demand validation required before publication.",
       "researchNotes": [
         "MG India Gloster is a diesel automatic premium SUV; current variants should be verified from the live product page before approval.",
@@ -3141,49 +3147,49 @@
       "variantResearchStatus": "verified_official_current"
     },
     {
-      "brand": "Skoda",
-      "brandSlug": "skoda",
-      "model": "Kylaq",
-      "modelSlug": "kylaq",
-      "status": "approved",
-      "researchStatus": "approved",
-      "seoStatus": "not_published",
-      "newCarPdi": null,
-      "usedCarPdi": null,
-      "powertrains": [
-        "1.0L TSI petrol"
-      ],
-      "transmissions": [
-        "6-speed manual",
-        "6-speed torque-converter automatic"
-      ],
-      "variants": [
-        "Classic",
-        "Classic+",
-        "Signature",
-        "Signature+",
-        "Sportline",
-        "Prestige",
-        "Prestige+"
-      ],
-      "aliases": [],
-      "sourceUrls": [
-        "https://www.skoda-auto.co.in/models/range"
-      ],
-      "checkedAt": "2026-11-12",
-      "notes": [
-        "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
-      ],
-      "priorityTier": 2,
-      "priorityReason": "Skoda Kylaq is a current India-market compact SUV with clear new-car PDI relevance; promoted after current-market validation.",
-      "researchNotes": [
-        "Škoda India current Kylaq is a 1.0 TSI petrol SUV with manual and automatic transmission options.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
-      ],
-      "demandValidation": "validated_current_market",
-      "approvedForPublication": true,
-      "variantResearchStatus": "verified_official_current"
-    },
+  "brand": "Skoda",
+  "brandSlug": "skoda",
+  "model": "Kylaq",
+  "modelSlug": "kylaq",
+  "status": "approved",
+  "researchStatus": "approved",
+  "seoStatus": "not_published",
+  "newCarPdi": null,
+  "usedCarPdi": null,
+  "powertrains": [
+    "1.0L TSI petrol"
+  ],
+  "transmissions": [
+    "6-speed manual",
+    "6-speed torque-converter automatic"
+  ],
+  "variants": [
+    "Classic",
+    "Classic+",
+    "Signature",
+    "Signature+",
+    "Sportline",
+    "Prestige",
+    "Prestige+"
+  ],
+  "aliases": [],
+  "sourceUrls": [
+    "https://www.skoda-auto.co.in/models/range"
+  ],
+  "checkedAt": "2026-11-12",
+  "notes": [
+    "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
+  ],
+  "priorityTier": 2,
+  "priorityReason": "Skoda Kylaq is a current India-market compact SUV with clear new-car PDI relevance; promoted after current-market validation.",
+  "researchNotes": [
+    "Škoda India current Kylaq is a 1.0 TSI petrol SUV with manual and automatic transmission options.",
+    "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
+  ],
+  "demandValidation": "validated_current_market",
+  "approvedForPublication": true,
+  "variantResearchStatus": "verified_official_current"
+},
     {
       "brand": "Skoda",
       "brandSlug": "skoda",
@@ -3213,13 +3219,12 @@
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
       "priorityTier": 2,
-      "priorityReason": "Skoda Kodiaq remains a current India-market premium SUV with recurring sales and high-value PDI relevance; promoted after current-market validation.",
+      "priorityReason": "Current-market model verified; commercial PDI demand validation required before publication.",
       "researchNotes": [
         "Škoda India current Kodiaq is a 2.0 TSI petrol SUV with 7-speed DSG; exact 4x4/current generation specification should be verified before approval.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 116 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
+        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
       ],
-      "demandValidation": "validated_current_market",
+      "demandValidation": "candidate",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
@@ -3253,7 +3258,7 @@
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing.",
         "Held from universal publication pending explicit commercial PDI-demand validation; competitor pages establish search-market presence but do not prove Car PDI Masters order demand."
       ],
-      "priorityTier": 5,
+      "priorityTier": 2,
       "priorityReason": "Current-market model verified; commercial PDI demand validation required before publication.",
       "researchNotes": [
         "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
@@ -3384,7 +3389,7 @@
       "notes": [
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
-      "priorityTier": 5,
+      "priorityTier": 2,
       "priorityReason": "Catalog coverage; research and demand validation before publishing.",
       "researchNotes": [
         "Volkswagen India current Tiguan is a 2.0 TSI petrol SUV with DSG automatic; verify exact current generation/4MOTION specification before approval.",
@@ -3426,15 +3431,14 @@
       "notes": [
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
-      "priorityTier": 2,
-      "priorityReason": "Renault Kwid has current India-market volume and broad compact-car PDI relevance; promoted after current-market validation.",
+      "priorityTier": 5,
+      "priorityReason": "Catalog coverage; research and demand validation before publishing.",
       "researchNotes": [
         "Renault India current Kwid is a 1.0L petrol hatchback with manual/AMT; final page should verify whether any CNG reference is applicable to India before publication.",
         "Renault India currently lists Kwid; Renault's Feb 2025 release announced CNG kit availability for Kwid/Kiger/Triber, so page should distinguish factory specification from optional CNG kit.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 808 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
+        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
       ],
-      "demandValidation": "validated_current_market",
+      "demandValidation": "candidate",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
@@ -3471,15 +3475,14 @@
       "notes": [
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
-      "priorityTier": 2,
-      "priorityReason": "Renault Triber has strong current India-market MUV volume and clear PDI relevance; promoted after current-market validation.",
+      "priorityTier": 5,
+      "priorityReason": "Catalog coverage; research and demand validation before publishing.",
       "researchNotes": [
         "Renault India Triber is a 1.0L petrol 7-seater with manual/AMT options.",
         "Renault India currently lists Triber and announced the Triber 100PS family in September 2026; use generation/engine-specific notes rather than assuming every used Triber has the latest powertrain.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 2,588 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
+        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
       ],
-      "demandValidation": "validated_current_market",
+      "demandValidation": "candidate",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
@@ -3615,15 +3618,14 @@
       "notes": [
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
-      "priorityTier": 2,
-      "priorityReason": "Citroën C3 has current India-market volume and established used/new inspection relevance; promoted after current-market validation.",
+      "priorityTier": 5,
+      "priorityReason": "Catalog coverage; research and demand validation before publishing.",
       "researchNotes": [
         "Citroën India C3 powertrain varies by generation/update; verify the current India configuration before approval.",
         "Citroën India now presents C3-derived current products as C3X/ë-C3X. Keep the C3 record primarily for used-car intent and historical C3 generations; do not copy current C3X specifications onto it.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 844 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
+        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
       ],
-      "demandValidation": "validated_current_market",
+      "demandValidation": "used_historical",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
@@ -3827,15 +3829,14 @@
       "notes": [
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
-      "priorityTier": 2,
-      "priorityReason": "Jeep Compass has current India-market SUV demand and strong higher-value PDI relevance; promoted after current-market validation.",
+      "priorityTier": 5,
+      "priorityReason": "Current-market model verified; commercial PDI demand validation required before publication.",
       "researchNotes": [
         "Jeep Compass India spans current/older generations; diesel automatic/manual and older petrol DCT configurations should be separated by model year.",
         "Jeep India current Compass capability page specifies a 2.0L Multijet II diesel and 9-speed automatic; older India generations may include other engine/transmission combinations for used-PDI intent.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 158 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
+        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
       ],
-      "demandValidation": "validated_current_market",
+      "demandValidation": "candidate",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
@@ -3872,15 +3873,14 @@
       "notes": [
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
-      "priorityTier": 2,
-      "priorityReason": "Jeep Meridian remains a current India-market premium SUV with recurring sales and strong higher-value PDI relevance; promoted after current-market validation.",
+      "priorityTier": 5,
+      "priorityReason": "Current-market model verified; commercial PDI demand validation required before publication.",
       "researchNotes": [
         "Jeep India Meridian is a diesel SUV with manual/automatic configurations; exact current grade/4x4 mapping should be verified before approval.",
         "Jeep India current Meridian materials specify a 2.0L Multijet II diesel with 9-speed automatic; used-model content should account for 4x2/4x4 configurations and generation differences.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator.",
-        "Current-market validation on 2026-12-02: model remains an India-market offering; October 2026 reported/compiled sales were approximately 95 units. Exact model-year, variant, powertrain and transmission must be verified at inspection."
+        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
       ],
-      "demandValidation": "validated_current_market",
+      "demandValidation": "candidate",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
