@@ -93,6 +93,43 @@ jobs:
             echo "OK: brand-model pages and sitemap are live on $host"
           done
 
+
+      - name: Verify Delhi locality SEO-intent content and shared CSS on deployed hosts
+        run: |
+          set -euo pipefail
+          css='https://www.carmasters.co.in/style.css'
+          css_body="$(curl -fsSL --retry 5 --retry-delay 2 "$css")"
+          grep -Fq 'LOCATION SEO INTENT VISIBILITY' <<<"$css_body" || { echo "ERROR: latest SEO-intent visibility CSS is not live"; exit 1; }
+          grep -Fq 'background:#f7f9fc !important;' <<<"$css_body" || { echo "ERROR: readable SEO-intent background CSS is not live"; exit 1; }
+          grep -Fq 'color:#102039 !important;' <<<"$css_body" || { echo "ERROR: readable SEO-intent text CSS is not live"; exit 1; }
+          for path in \
+            'locations/delhi/shalimar-bagh.html' \
+            'locations/delhi/sarita-vihar.html' \
+            'locations/delhi/shahdara.html' \
+            'locations/delhi/tilak-nagar.html' \
+            'locations/delhi/vasant-vihar.html' \
+            'locations/delhi/vivek-vihar.html'; do
+            echo "Checking $path"
+            body="$(curl -fsSL --retry 5 --retry-delay 2 "https://www.carmasters.co.in/$path")"
+            if ! grep -Fq 'class="container seo-intent"' <<<"$body"; then
+              echo "ERROR: SEO-intent section missing on $path"
+              exit 1
+            fi
+            if grep -Fq 'class="container seo-intent"' <<<"$body" && [ "$(grep -o 'class="container seo-intent"' <<<"$body" | wc -l)" -gt 1 ]; then
+              echo "ERROR: duplicate SEO-intent sections on $path"
+              exit 1
+            fi
+            if grep -Eiq 'display:[[:space:]]*none|visibility:[[:space:]]*hidden|opacity:[[:space:]]*0|font-size:[[:space:]]*0' <<<"$body"; then
+              echo "ERROR: hidden/invisible CSS found inline on $path"
+              exit 1
+            fi
+            if grep -Eiq 'watermark|hidden[[:space:]]+seo|invisible[[:space:]]+text' <<<"$body"; then
+              echo "ERROR: watermark/hidden SEO pattern found on $path"
+              exit 1
+            fi
+          done
+          echo "OK: Delhi locality SEO-intent content and shared CSS verified live"
+
       - name: Verify AI access and legacy booking cleanup on deployed hosts
         run: |
           set -euo pipefail
