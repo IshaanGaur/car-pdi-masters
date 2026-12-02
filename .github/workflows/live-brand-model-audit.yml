@@ -1,4 +1,4 @@
-name: Live Brand-Model SEO Audit — Priority 1
+name: Live Brand-Model SEO Audit — Priority 1-2
 
 on:
   workflow_dispatch:
@@ -35,9 +35,9 @@ jobs:
           count="$(wc -l < audit-output/model-urls.txt | tr -d ' ')"
           echo "Discovered $count model URLs in the live sitemap."
 
-          minimum_priority1_model_count=25
+          minimum_priority1_model_count=49
           if [ "$count" -lt "$minimum_priority1_model_count" ]; then
-            echo "ERROR: expected at least $minimum_priority1_model_count model URLs for the Priority 1 rollout, found $count"
+            echo "ERROR: expected at least $minimum_priority1_model_count model URLs for the Priority 1-2 rollout, found $count"
             exit 1
           fi
 
@@ -59,9 +59,9 @@ jobs:
           sitemap_url_count="$(wc -l < audit-output/all-sitemap-urls.txt | tr -d ' ')"
           echo "Sitemap URL availability check complete: $sitemap_failures failures across $sitemap_url_count URLs."
 
-          minimum_sitemap_url_count=147
+          minimum_sitemap_url_count=176
           if [ "$sitemap_url_count" -lt "$minimum_sitemap_url_count" ]; then
-            echo "ERROR: expected at least $minimum_sitemap_url_count sitemap URLs (122 currently published core/location/service URLs + 25 Priority 1 model URLs; payment page is intentionally noindex and excluded), found $sitemap_url_count"
+            echo "ERROR: expected at least $minimum_sitemap_url_count sitemap URLs (122 currently published core/location/service URLs + 49 Priority 1-2 model URLs + 5 new brand hubs; payment page is intentionally noindex and excluded), found $sitemap_url_count"
             echo "Sitemap count failure" > audit-output/sitemap-count-failure.txt
             exit 1
           fi
@@ -205,7 +205,7 @@ jobs:
             exit 1
           fi
 
-          echo "PASS: model URLs, sitemap URLs, and discovered same-site internal links passed the live checks; Priority 1 rollout threshold is satisfied."
+          echo "PASS: model URLs, sitemap URLs, and discovered same-site internal links passed the live checks; Priority 1-2 rollout threshold is satisfied."
 
       - name: Upload complete live audit
         if: always()
