@@ -1,4 +1,5 @@
 name: Deploy website to Firebase Hosting
+# Live verification is required after every main deployment.
 
 on:
   push:
