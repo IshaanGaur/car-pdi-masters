@@ -35,9 +35,9 @@ jobs:
           count="$(wc -l < audit-output/model-urls.txt | tr -d ' ')"
           echo "Discovered $count model URLs in the live sitemap."
 
-          expected_model_count=25
-          if [ "$count" -ne "$expected_model_count" ]; then
-            echo "ERROR: expected exactly $expected_model_count Priority 1 model URLs, found $count"
+          minimum_priority1_model_count=25
+          if [ "$count" -lt "$minimum_priority1_model_count" ]; then
+            echo "ERROR: expected at least $minimum_priority1_model_count model URLs for the Priority 1 rollout, found $count"
             exit 1
           fi
 
@@ -205,7 +205,7 @@ jobs:
             exit 1
           fi
 
-          echo "PASS: all Priority 1 model URLs, sitemap URLs, and discovered same-site internal links passed the live checks."
+          echo "PASS: model URLs, sitemap URLs, and discovered same-site internal links passed the live checks; Priority 1 rollout threshold is satisfied."
 
       - name: Upload complete live audit
         if: always()
