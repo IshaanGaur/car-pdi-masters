@@ -1464,8 +1464,8 @@
       "brand": "Tata",
       "brandSlug": "tata",
       "model": "Sierra",
-    "seoTitle": "Tata Sierra PDI Checklist | Sierra PDI | Car PDI Masters",
-    "seoDescription": "Tata Sierra PDI checklist and car inspection in Delhi NCR for new-car delivery or used-car purchase. 300+ checks, paint thickness and applicable diagnostics.",
+      "seoTitle": "Tata Sierra PDI Checklist | Sierra PDI | Car PDI Masters",
+      "seoDescription": "Tata Sierra PDI checklist and car inspection in Delhi NCR for new-car delivery or used-car purchase. 300+ checks, paint thickness and applicable diagnostics.",
       "modelSlug": "sierra",
       "status": "approved",
       "researchStatus": "approved",
@@ -1850,13 +1850,15 @@
       "notes": [
         "Seeded from the existing booking model list; verify current official model, powertrain, transmission and variant information before publishing."
       ],
-      "priorityTier": 5,
-      "priorityReason": "Catalog coverage; research and demand validation before publishing.",
+      "priorityTier": 2,
+      "priorityReason": "Current India-market model with demonstrated 2026 new-car delivery/PDI demand; promote for model-specific new-car PDI search coverage.",
       "researchNotes": [
-        "Mahindra launched XUV 7XO in January 2026 as the XUV700 successor/next-generation premium SUV. Official brochure lists 2.0L TGDi petrol and 2.2L diesel, 6MT/6AT, with diesel AWD AT on selected variants.",
-        "Final Tier-5 validation: India-market model status and manufacturer-source evidence reviewed on 2026-11-12. Exact model year, variant, powertrain, transmission and drivetrain must be verified at inspection; publish through the approval-gated universal model SEO generator."
+        "Mahindra launched XUV 7XO in January 2026 as the XUV700 successor/next-generation premium SUV. Official manufacturer sources document the current model and its powertrain/variant range.",
+        "Current PDI demand is evidenced by owner-community delivery/PDI discussions and multiple 2026 XUV 7XO PDI/checklist resources; model-specific PDI intent is commercially relevant.",
+        "Treat XUV 7XO as a distinct current model record; do not merge it with historical XUV700 specifications or use XUV 7XO as an XUV700 alias.",
+        "Verify the exact model year, variant, powertrain, transmission and drivetrain at inspection before applying configuration-specific checks."
       ],
-      "demandValidation": "candidate",
+      "demandValidation": "validated_current",
       "approvedForPublication": true,
       "variantResearchStatus": "verified_official_current"
     },
