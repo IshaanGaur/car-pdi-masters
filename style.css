@@ -6333,3 +6333,42 @@ body.location-page .noida-service-grid .service-card a{
     max-height:none;
   }
 }
+
+
+/* New Car PDI real-footage cards — same premium visual standard */
+.service-page #real-inspection-video .coverage-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  align-items:stretch;
+}
+
+.service-page #real-inspection-video .coverage-grid .coverage-card{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.service-page #real-inspection-video .inspection-proof-video{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  max-height:330px;
+  margin:0;
+  border-radius:12px;
+  background:#071528;
+  object-fit:cover;
+}
+
+@media(max-width:760px){
+  .service-page #real-inspection-video .coverage-grid{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  .service-page #real-inspection-video .inspection-proof-video{
+    max-height:none;
+  }
+}
