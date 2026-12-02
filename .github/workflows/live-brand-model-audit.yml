@@ -1,16 +1,19 @@
-name: Live Brand-Model SEO Audit
+name: Live Brand-Model SEO Audit — Priority 1
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
+  workflow_run:
+    workflows:
+      - Deploy website to Firebase Hosting
+    types:
+      - completed
 
 permissions:
   contents: read
 
 jobs:
   audit-live-brand-model-pages:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Audit every deployed brand-model URL
@@ -32,8 +35,9 @@ jobs:
           count="$(wc -l < audit-output/model-urls.txt | tr -d ' ')"
           echo "Discovered $count model URLs in the live sitemap."
 
-          if [ "$count" -lt 145 ]; then
-            echo "ERROR: expected at least 145 approved model URLs, found $count"
+          expected_model_count=25
+          if [ "$count" -ne "$expected_model_count" ]; then
+            echo "ERROR: expected exactly $expected_model_count Priority 1 model URLs, found $count"
             exit 1
           fi
 
@@ -55,8 +59,9 @@ jobs:
           sitemap_url_count="$(wc -l < audit-output/all-sitemap-urls.txt | tr -d ' ')"
           echo "Sitemap URL availability check complete: $sitemap_failures failures across $sitemap_url_count URLs."
 
-          if [ "$sitemap_url_count" -lt 282 ]; then
-            echo "ERROR: expected at least 282 sitemap URLs (108 indexable legacy + 174 approved brand/model architecture; payment page is intentionally noindex and excluded), found $sitemap_url_count"
+          minimum_sitemap_url_count=168
+          if [ "$sitemap_url_count" -lt "$minimum_sitemap_url_count" ]; then
+            echo "ERROR: expected at least $minimum_sitemap_url_count sitemap URLs (143 protected existing URLs + 25 Priority 1 model URLs; payment page is intentionally noindex and excluded), found $sitemap_url_count"
             echo "Sitemap count failure" > audit-output/sitemap-count-failure.txt
             exit 1
           fi
@@ -200,7 +205,7 @@ jobs:
             exit 1
           fi
 
-          echo "PASS: every sitemap URL, discovered same-site internal link, and model URL passed all live checks."
+          echo "PASS: all Priority 1 model URLs, sitemap URLs, and discovered same-site internal links passed the live checks."
 
       - name: Upload complete live audit
         if: always()
