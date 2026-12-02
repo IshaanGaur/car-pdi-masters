@@ -901,6 +901,82 @@ h4{
 }
 
 
+
+/* =========================================================
+   16A. REAL INSPECTION VIDEO CARDS
+   Compact, aligned evidence presentation for location pages
+   ========================================================= */
+
+.proof-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  align-items:stretch;
+  width:100%;
+}
+
+.proof-grid > *{
+  min-width:0;
+}
+
+.location-page .proof-grid > article,
+.location-page .proof-grid > div{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  padding:22px;
+  border:1px solid rgba(88,199,255,.24);
+  border-radius:20px;
+  background:#ffffff;
+  color:#102039;
+  box-shadow:0 14px 34px rgba(0,0,0,.16);
+  overflow:hidden;
+}
+
+.location-page .proof-grid h3{
+  margin:0 0 8px;
+  color:#102039 !important;
+  font-size:20px !important;
+  line-height:1.3 !important;
+  font-weight:850 !important;
+}
+
+.location-page .proof-grid .video-card-copy{
+  margin:0 0 14px !important;
+  color:#647187 !important;
+  font-size:14px !important;
+  line-height:1.55 !important;
+}
+
+.location-page .proof-grid video{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  object-fit:cover;
+  border-radius:14px;
+  background:#071528;
+}
+
+.location-page .proof-grid .video-caption{
+  margin:11px 0 0 !important;
+  color:#647187 !important;
+  font-size:13px !important;
+  line-height:1.5 !important;
+}
+
+@media(max-width:760px){
+  .proof-grid{
+    grid-template-columns:1fr;
+  }
+
+  .location-page .proof-grid > article,
+  .location-page .proof-grid > div{
+    padding:18px;
+  }
+}
+
 /* =========================================================
    17. AREA / DELHI COVERAGE
    ========================================================= */
