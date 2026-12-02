@@ -6168,3 +6168,26 @@ body.location-page .noida-service-grid .service-card a{
     opacity:.28;
   }
 }
+
+
+/* LOCATION HERO STACKING FIX — keep hero background behind all hero content
+   and prevent the heading/lead from visually splitting into the following section. */
+.location-page main > .hero{
+  position:relative;
+  min-height:520px;
+  isolation:isolate;
+}
+.location-page main > .hero > .loc-hero-grid{
+  position:relative;
+  z-index:1;
+}
+.location-page .loc-hero-copy{
+  position:relative;
+  z-index:2;
+}
+.location-page .loc-hero-copy h1,
+.location-page .loc-hero-copy .hero-lead,
+.location-page .loc-hero-copy .actions{
+  position:relative;
+  z-index:2;
+}
