@@ -3,7 +3,7 @@ const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 const meta=s=>{const x=String(s??'').trim();if(x.length<=160)return x;const y=x.slice(0,157).replace(/\s+\S*$/,'').trim();return y+'...';};
 const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').replace(/[\s_]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
 const data=JSON.parse(fs.readFileSync(CAT,'utf8'));if(!Array.isArray(data.models))throw Error('catalog models must be an array');
-const PUBLISH_THROUGH_PRIORITY_TIER=1;
+const PUBLISH_THROUGH_PRIORITY_TIER=2;
 const approved=data.models.filter(m=>m.status==='approved'&&m.researchStatus==='approved'&&m.seoStatus!=='blocked'&&m.approvedForPublication===true&&Number(m.priorityTier)<=PUBLISH_THROUGH_PRIORITY_TIER);
 const url=m=>`${SITE}/car-pdi/${m.brandSlug||slug(m.brand)}/${m.modelSlug||slug(m.model)}/`;
 const write=(f,s)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,s)};
