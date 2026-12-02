@@ -6540,3 +6540,92 @@ body.location-page .noida-service-grid .service-card a{
     padding-bottom:20px;
   }
 }
+
+
+/* =========================================================
+   FINAL DENSITY PASS — PROCESS + PRICING CARDS
+   Keep cards content-sized and use the available desktop width.
+   CSS-only: no SEO/content/URL/booking/payment changes.
+   ========================================================= */
+
+/* How It Works: remove artificial card height and let each card
+   finish immediately after its content. */
+.process-grid{
+  align-items:start;
+}
+
+.process-card{
+  min-height:0;
+  height:auto;
+  padding:21px 22px 20px;
+}
+
+.process-card h3{
+  margin:13px 0 8px;
+}
+
+.process-card p{
+  line-height:1.55;
+}
+
+/* Pricing: use the available section canvas instead of constraining
+   the two plans to a narrow 920px box. Wider cards naturally reduce
+   text wrapping and therefore reduce total card height. */
+.plan-grid{
+  width:100%;
+  max-width:none;
+  gap:20px;
+}
+
+.plan-card{
+  padding:24px;
+}
+
+.plan-price{
+  margin:13px 0 3px;
+}
+
+.plan-desc{
+  margin:8px 0 13px;
+  line-height:1.55;
+}
+
+.plan-list{
+  gap:6px;
+  margin-bottom:12px;
+  padding-top:13px;
+}
+
+.plan-list li{
+  font-size:14px;
+  line-height:1.45;
+}
+
+.plan-foot{
+  margin-bottom:12px;
+}
+
+@media (max-width:980px){
+  .plan-grid{
+    max-width:none;
+  }
+}
+
+@media (max-width:640px){
+  .process-card{
+    padding:18px 18px 17px;
+  }
+
+  .process-card h3{
+    margin-top:11px;
+    font-size:20px;
+  }
+
+  .process-card p{
+    font-size:14px;
+  }
+
+  .plan-card{
+    padding:20px;
+  }
+}
