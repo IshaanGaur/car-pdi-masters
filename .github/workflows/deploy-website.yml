@@ -78,7 +78,7 @@ jobs:
         run: |
           set -euo pipefail
           for host in 'https://car-pdi-masters.web.app' 'https://www.carmasters.co.in'; do
-            for path in 'car-pdi/' 'car-pdi/maruti-suzuki/' 'car-pdi/maruti-suzuki/swift/' 'car-pdi/tata/nexon/' 'car-pdi/hyundai/creta/' 'car-pdi/volkswagen/taigun/'; do
+            for path in 'car-pdi/' 'car-pdi/maruti-suzuki/' 'car-pdi/maruti-suzuki/swift/' 'car-pdi/tata/nexon/' 'car-pdi/hyundai/creta/' 'car-pdi/mahindra/thar/'; do
               echo "Checking $host/$path"
               body="$(curl -fsSL --retry 5 --retry-delay 2 "$host/$path")"
               if ! grep -Eiq '<title>[^<]*(PDI|Car PDI)[^<]*</title>' <<<"$body"; then echo "ERROR: missing PDI title on $host/$path"; exit 1; fi
