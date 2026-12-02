@@ -6340,3 +6340,84 @@ body.location-page .noida-service-grid .service-card a{
   font-weight:800 !important;
   text-decoration:underline !important;
 }
+
+
+/* =========================================================
+   HOME PAGE — MOBILE-FIRST SECTION SPACING
+   ========================================================= */
+
+.home-page .section{
+  padding-top:64px;
+  padding-bottom:64px;
+}
+
+/* Keep adjacent homepage sections visually connected instead of creating
+   large empty bands while preserving breathing room around content. */
+.home-page #inspection-experience,
+.home-page #faq{
+  padding-top:48px;
+}
+
+.home-page #contact{
+  padding-top:24px;
+  padding-bottom:28px;
+}
+
+.home-page #booking{
+  padding-top:56px;
+}
+
+.home-page #inspection-media,
+.home-page #resources{
+  padding-bottom:52px;
+}
+
+.home-page #inspection-experience{
+  padding-bottom:56px;
+}
+
+.home-page .resource-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.home-page .resource-card{
+  min-height:0;
+}
+
+@media (max-width:1100px){
+  .home-page .resource-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width:640px){
+  .home-page .section{
+    padding-top:42px;
+    padding-bottom:42px;
+  }
+
+  .home-page #inspection-experience,
+  .home-page #faq{
+    padding-top:34px;
+  }
+
+  .home-page #contact{
+    padding-top:18px;
+    padding-bottom:20px;
+  }
+
+  .home-page #booking{
+    padding-top:40px;
+  }
+
+  .home-page #inspection-media,
+  .home-page #resources,
+  .home-page #inspection-experience{
+    padding-bottom:36px;
+  }
+
+  .home-page .resource-grid{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+}
