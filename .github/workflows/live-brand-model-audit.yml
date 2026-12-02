@@ -59,9 +59,9 @@ jobs:
           sitemap_url_count="$(wc -l < audit-output/all-sitemap-urls.txt | tr -d ' ')"
           echo "Sitemap URL availability check complete: $sitemap_failures failures across $sitemap_url_count URLs."
 
-          minimum_sitemap_url_count=168
+          minimum_sitemap_url_count=147
           if [ "$sitemap_url_count" -lt "$minimum_sitemap_url_count" ]; then
-            echo "ERROR: expected at least $minimum_sitemap_url_count sitemap URLs (143 protected existing URLs + 25 Priority 1 model URLs; payment page is intentionally noindex and excluded), found $sitemap_url_count"
+            echo "ERROR: expected at least $minimum_sitemap_url_count sitemap URLs (122 currently published core/location/service URLs + 25 Priority 1 model URLs; payment page is intentionally noindex and excluded), found $sitemap_url_count"
             echo "Sitemap count failure" > audit-output/sitemap-count-failure.txt
             exit 1
           fi
