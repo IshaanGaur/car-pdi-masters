@@ -6267,3 +6267,276 @@ body.location-page .noida-service-grid .service-card a{
     gap:14px;
   }
 }
+
+
+/* =========================================================
+   COMPACT PROFESSIONAL UI POLISH — 2026-12-02
+   Visual-only spacing refinement for the homepage.
+   No content, URLs, SEO metadata, booking/payment flow or
+   navigation structure is changed.
+   ========================================================= */
+
+/* 1) Bring the homepage hero content up and reduce the
+      oversized empty band below the contact strip. */
+.home-page .hero{
+  padding:56px 0 58px;
+}
+
+.home-page .hero-grid{
+  align-items:start;
+}
+
+.home-page .hero-copy{
+  padding-top:12px;
+}
+
+.home-page .hero-visual{
+  min-height:560px;
+}
+
+/* 2) Use tighter, intentional section rhythm. */
+.home-page .section{
+  padding-top:52px;
+  padding-bottom:52px;
+}
+
+.home-page .section-head{
+  margin-bottom:26px;
+}
+
+.home-page #inspection-experience,
+.home-page #faq{
+  padding-top:38px;
+}
+
+.home-page #contact{
+  padding-top:16px;
+  padding-bottom:18px;
+}
+
+.home-page #booking{
+  padding-top:44px;
+}
+
+/* 3) Homepage service cards: remove forced text height and
+      reduce photo/card padding so cards fit their content. */
+.home-page #services .service-grid.service-photo-grid{
+  gap:14px;
+}
+
+.home-page #services .service-grid.service-photo-grid .service-photo{
+  height:148px;
+}
+
+.home-page #services .service-grid.service-photo-grid .service-card-body{
+  padding:16px 18px 17px;
+}
+
+.home-page #services .service-grid.service-photo-grid .service-card p{
+  min-height:0;
+  line-height:1.5;
+}
+
+.home-page #services .service-grid.service-photo-grid .service-card h3{
+  margin:4px 0 7px;
+  font-size:21px;
+}
+
+.home-page #services .service-grid.service-photo-grid .service-card a{
+  margin-top:10px;
+}
+
+/* 4) Compact the second inspection-service card set and,
+      importantly, stop CSS Grid from stretching short cards
+      to the tallest card in the row. */
+.home-page #service-intents .service-grid{
+  align-items:start;
+  gap:14px;
+  margin-top:18px;
+}
+
+.home-page #service-intents .service-card{
+  align-self:start;
+  height:auto;
+}
+
+.home-page #service-intents .service-card-body{
+  padding:17px 18px 16px;
+}
+
+.home-page #service-intents .service-card-meta{
+  margin-bottom:8px;
+}
+
+.home-page #service-intents .service-card h3{
+  margin:0 0 6px;
+  font-size:20px;
+}
+
+.home-page #service-intents .service-card p{
+  line-height:1.48;
+}
+
+.home-page #service-intents .service-card .card-link{
+  margin-top:9px;
+}
+
+/* 5) How-it-works cards: content-sized, not oversized blocks. */
+.home-page #process .process-grid{
+  align-items:start;
+  gap:14px;
+}
+
+.home-page #process .process-card{
+  align-self:start;
+  min-height:0;
+  height:auto;
+  padding:20px;
+}
+
+.home-page #process .process-card h3{
+  margin:14px 0 8px;
+  font-size:20px;
+}
+
+.home-page #process .process-card p{
+  font-size:14px;
+  line-height:1.55;
+}
+
+/* 6) FAQ: compact rows with clean breathing room. */
+.home-page #faq .faq-grid{
+  align-items:start;
+  gap:10px;
+}
+
+.home-page #faq .faq-section details{
+  padding:15px 18px;
+}
+
+.home-page #faq .faq-section details p{
+  margin-top:9px;
+  line-height:1.55;
+}
+
+/* 7) Contact CTA: keep it strong without a tall empty box. */
+.home-page #contact .contact-box{
+  padding:24px 28px;
+  gap:22px;
+}
+
+.home-page #contact .contact-box h2{
+  margin:4px 0 6px;
+}
+
+/* 8) Footer: tighter professional finish. */
+.home-page footer .footergrid{
+  gap:24px;
+  padding-top:34px;
+  padding-bottom:26px;
+}
+
+.home-page footer .footer-brand{
+  margin-bottom:9px;
+}
+
+.home-page footer .footergrid p{
+  margin:0 0 8px;
+}
+
+.home-page footer .footer-bottom,
+.home-page footer .copyright{
+  padding:13px 0;
+}
+
+/* Tablet */
+@media (max-width:1100px){
+  .home-page .hero{
+    padding:48px 0 50px;
+  }
+
+  .home-page .hero-visual{
+    min-height:520px;
+  }
+
+  .home-page #services .service-grid.service-photo-grid .service-photo{
+    height:140px;
+  }
+
+  .home-page #process .process-card{
+    padding:18px;
+  }
+}
+
+/* Mobile */
+@media (max-width:640px){
+  .home-page .hero{
+    padding:42px 0 44px;
+  }
+
+  .home-page .hero-copy{
+    padding-top:0;
+  }
+
+  .home-page .hero-grid{
+    gap:24px;
+  }
+
+  .home-page .hero-visual{
+    min-height:440px;
+  }
+
+  .home-page .section{
+    padding-top:40px;
+    padding-bottom:40px;
+  }
+
+  .home-page .section-head{
+    margin-bottom:20px;
+  }
+
+  .home-page #inspection-experience,
+  .home-page #faq{
+    padding-top:30px;
+  }
+
+  .home-page #contact{
+    padding-top:12px;
+    padding-bottom:14px;
+  }
+
+  .home-page #booking{
+    padding-top:36px;
+  }
+
+  .home-page #services .service-grid.service-photo-grid .service-photo{
+    height:135px;
+  }
+
+  .home-page #services .service-grid.service-photo-grid .service-card-body{
+    padding:15px 16px 16px;
+  }
+
+  .home-page #service-intents .service-card-body{
+    padding:15px 16px 14px;
+  }
+
+  .home-page #process .process-card{
+    padding:16px;
+  }
+
+  .home-page #process .process-card h3{
+    margin-top:11px;
+  }
+
+  .home-page #contact .contact-box{
+    padding:20px;
+    gap:16px;
+  }
+
+  .home-page footer .footergrid{
+    gap:18px;
+    padding-top:28px;
+    padding-bottom:20px;
+  }
+}
