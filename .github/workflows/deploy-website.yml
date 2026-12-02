@@ -24,6 +24,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Generate current brand-model pages and sitemap
+        run: node scripts/generate-brand-model-pages.js
+
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
