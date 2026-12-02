@@ -30,3 +30,62 @@
   .noida-page .grid3{grid-template-columns:1fr;}
   .noida-page .noida-service-grid .service-card{min-height:0;padding:21px;}
 }
+
+/* =========================================================
+   REAL INSPECTION VIDEO CARDS — PREMIUM COMPACT LAYOUT
+   ========================================================= */
+.noida-page #noida-inspection-evidence .proof-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  align-items:stretch;
+}
+.noida-page #noida-inspection-evidence .proof-grid > div{
+  min-width:0;
+  padding:22px;
+  border:1px solid #dfe7f1;
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 12px 30px rgba(7,21,40,.07);
+  overflow:hidden;
+}
+.noida-page #noida-inspection-evidence .proof-grid h3{
+  margin:0 0 8px;
+  color:#102039;
+  font-size:20px;
+  line-height:1.25;
+  font-weight:850;
+}
+.noida-page #noida-inspection-evidence .proof-grid .video-card-copy{
+  margin:0 0 14px;
+  color:#647187;
+  font-size:14px;
+  line-height:1.6;
+}
+.noida-page #noida-inspection-evidence .proof-grid video{
+  display:block;
+  width:100%;
+  aspect-ratio:16 / 9;
+  height:auto;
+  max-height:none;
+  object-fit:cover;
+  border-radius:14px;
+  background:#071528;
+}
+.noida-page #noida-inspection-evidence .proof-grid .video-caption{
+  margin:11px 0 0;
+  color:#647187;
+  font-size:13px;
+  line-height:1.5;
+}
+.noida-page #noida-inspection-evidence .fine-print{
+  margin-top:20px;
+}
+@media(max-width:700px){
+  .noida-page #noida-inspection-evidence .proof-grid{
+    grid-template-columns:1fr;
+  }
+  .noida-page #noida-inspection-evidence .proof-grid > div{
+    padding:18px;
+  }
+}
