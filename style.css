@@ -6409,3 +6409,147 @@ body.location-page .noida-service-grid .service-card a{
 
 /* Booking form: note shown when the car decides the package (luxury / EV) */
 .booking-form .car-package-note{margin:-4px 0 4px;padding:8px 12px;border-radius:8px;background:#fff4e6;color:#8a4b00;font-weight:600;font-size:.88rem}
+
+/* =========================================================
+   SITE CONSISTENCY LAYER (one look on every URL)
+   - Card grids fill each row: a leftover card in the last row
+     stretches instead of leaving an empty gap.
+   - Same card gap everywhere.
+   - Guides/articles: hero and text share one centred column.
+   ========================================================= */
+html body :is(.related-grid,.coverage-grid,.area-grid,.grid3,.resource-grid,.location-service-grid,.delhi-service-grid,#service-intents .service-grid){
+  display:flex !important;
+  flex-wrap:wrap;
+  gap:18px !important;
+}
+html body :is(.related-grid,.coverage-grid,.area-grid,.grid3,.resource-grid,.location-service-grid,.delhi-service-grid,#service-intents .service-grid) > *{
+  flex:1 1 calc((100% - 36px) / 3);
+  min-width:min(100%, 250px);
+  max-width:100%;
+  box-sizing:border-box;
+}
+html body.home-page #resources .resource-grid > *{
+  flex-basis:calc((100% - 54px) / 4);
+  min-width:min(100%, 220px);
+}
+html body .service-summary-grid{
+  display:flex !important;
+  flex-wrap:wrap;
+  gap:12px !important;
+}
+html body .service-summary-grid > *{
+  flex:1 1 calc((100% - 36px) / 4);
+  min-width:min(100%, 140px);
+}
+/* Two-column FAQ grids: an odd last question uses the full width. */
+html body .faq-grid > :last-child:nth-child(odd){
+  grid-column:1 / -1;
+}
+
+/* Breadcrumbs: even spacing around separators on every page. */
+.breadcrumbs{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+}
+
+/* Guides / articles */
+.article-page .hero .container,
+.article-page main .container.narrow{
+  max-width:860px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.article-page main .container.narrow{
+  background:#fff;
+  border:1px solid #e3e9f2;
+  border-radius:18px;
+  padding:36px 40px;
+  box-shadow:0 10px 30px rgba(16,32,57,.06);
+}
+.article-page main .container.narrow h2{
+  margin-top:30px;
+}
+.article-page main .container.narrow h2:first-child{
+  margin-top:0;
+}
+@media (max-width:640px){
+  .article-page main .container.narrow{
+    padding:22px 18px;
+    border-radius:14px;
+  }
+}
+
+/* HTML sitemap: lists in tidy columns instead of one long line. */
+.site-map-page main ul{
+  columns:3 260px;
+  column-gap:28px;
+  padding-left:18px;
+  margin:0 0 30px;
+}
+.site-map-page main li{
+  break-inside:avoid;
+  margin:0 0 8px;
+}
+
+/* Same mobile header on location pages as on every other page:
+   compact logo, menu button and the Book Inspection button. */
+@media (max-width:900px){
+  body.location-page header.nav .navin{
+    min-height:68px;
+    padding-top:0;
+    padding-bottom:0;
+  }
+  body.location-page header.nav .navin > a.brand img{
+    flex:0 0 41px !important;
+    width:41px !important;
+    min-width:41px !important;
+    max-width:41px !important;
+    height:44px !important;
+    max-height:44px !important;
+    padding:4px 6px !important;
+  }
+  body.location-page header.nav .nav-actions{
+    display:flex !important;
+    order:3;
+  }
+  body.location-page header.nav .nav-actions .whatsapp-link{
+    display:none !important;
+  }
+  body.location-page header.nav .navin > .menu-toggle{
+    margin-left:auto !important;
+  }
+}
+/* Contact strip: one tidy line on phones. */
+@media (max-width:640px){
+  .contact-strip-in{
+    flex-wrap:nowrap !important;
+    gap:10px !important;
+    justify-content:space-between !important;
+    text-align:left !important;
+  }
+  .contact-strip-in > span:first-child{
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .contact-strip-in > :not(:first-child){
+    white-space:nowrap;
+    flex:0 0 auto;
+  }
+}
+@media (max-width:900px){
+  body.location-page header.nav .navin > a.brand{
+    max-width:none !important;
+    flex:0 0 auto !important;
+    gap:12px !important;
+    overflow:visible !important;
+  }
+  body.location-page header.nav .navin > a.brand::after{
+    flex:0 0 auto !important;
+    overflow:visible !important;
+    text-overflow:clip !important;
+  }
+}
