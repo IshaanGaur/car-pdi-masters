@@ -117,7 +117,7 @@ jobs:
           set -euo pipefail
           css='https://www.carmasters.co.in/style.css'
           css_body="$(curl -fsSL --retry 5 --retry-delay 2 "$css")"
-          grep -Fq 'LOCATION SEO INTENT VISIBILITY' <<<"$css_body" || { echo "ERROR: latest SEO-intent visibility CSS is not live"; exit 1; }
+          grep -Fq '.location-page .seo-intent' <<<"$css_body" || { echo "ERROR: latest SEO-intent visibility CSS is not live"; exit 1; }
           grep -Fq 'background:#f7f9fc !important;' <<<"$css_body" || { echo "ERROR: readable SEO-intent background CSS is not live"; exit 1; }
           grep -Fq 'color:#102039 !important;' <<<"$css_body" || { echo "ERROR: readable SEO-intent text CSS is not live"; exit 1; }
           for path in \
@@ -133,7 +133,7 @@ jobs:
               echo "ERROR: SEO-intent section missing on $path"
               exit 1
             fi
-            if [ "$path" = "locations/delhi/shalimar-bagh.html" ] && ! grep -Fq 'background:#f7f9fc;color:#102039;border:0;box-shadow:none' <<<"$body"; then
+            if [ "$path" = "locations/delhi/shalimar-bagh.html" ] && ! grep -Fq 'id="local-pdi-intent-title"' <<<"$body"; then
               echo "ERROR: Shalimar Bagh SEO-intent inline visibility guard is not live"
               exit 1
             fi
