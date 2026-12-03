@@ -6376,3 +6376,33 @@ body.location-page .noida-service-grid .service-card a{
     aspect-ratio:16/9;
   }
 }
+
+/* SERVICE PAGE AT-A-GLANCE: price, facts and comparison (added 2026-12-03) */
+.glance .glance-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.glance .glance-card{background:#fff;border:1px solid #e3e8f0;border-radius:18px;padding:22px;box-shadow:0 6px 20px rgba(16,32,57,.06);color:#102039;min-width:0}
+.glance .glance-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 0;border-bottom:1px solid #eef2f7}
+.glance .glance-price span{font-weight:600;flex:1 1 100%}
+.glance .glance-price strong{font-size:1.9rem;line-height:1.1;color:#0b5cff}
+.glance .glance-price small{color:#55627a}
+.glance .glance-facts{margin:14px 0 0;padding-left:20px;line-height:1.55}
+.glance .glance-facts li{margin:6px 0}
+.glance .glance-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.glance .glance-actions .btn{flex:1 1 180px;text-align:center}
+.glance .glance-sub{margin:0 0 12px;font-size:1.15rem;color:#102039}
+.glance .compare-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.glance .compare-table{width:100%;min-width:440px;border-collapse:collapse;font-size:.95rem}
+.glance .compare-table th,.glance .compare-table td{padding:10px 8px;border-bottom:1px solid #eef2f7;text-align:left;vertical-align:top}
+.glance .compare-table thead th{font-size:.85rem;color:#55627a;font-weight:700}
+.glance .compare-table thead th:nth-child(2),.glance .compare-table td:nth-child(2){background:#f1f6ff;font-weight:600}
+.glance .glance-checks{columns:2;column-gap:28px;margin:18px 0 0;padding-left:20px;line-height:1.55}
+.glance > .container > .glance-sub{margin-top:26px}
+.glance .glance-faq{margin-top:20px;padding:18px 20px;border-left:4px solid #0b5cff;background:#f7f9fc;border-radius:12px;color:#102039}
+.glance .glance-faq h3{margin:0 0 6px;font-size:1.05rem}
+.glance .glance-faq p{margin:0}
+@media (max-width:820px){
+  .glance .glance-grid{grid-template-columns:1fr}
+  .glance .glance-checks{columns:1}
+  .glance .glance-card{padding:18px}
+  .glance .compare-table{min-width:0;font-size:.82rem}
+  .glance .compare-table th,.glance .compare-table td{padding:8px 5px}
+}
