@@ -38,6 +38,15 @@
     ],
     "headers": [
       {
+        "source": "/_admin/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
         "source": "**/*.@(html|js|css|json|xml|txt)",
         "headers": [
           {

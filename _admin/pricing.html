@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EV &amp; Luxury PDI Pricing – Car PDI Masters Admin</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6fa;color:#1c2430}
+  header{background:#0b1f3a;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  header h1{font-size:1.05rem;margin:0}
+  main{max-width:760px;margin:0 auto;padding:18px}
+  .card{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:18px;margin-bottom:16px}
+  .card h2{margin:0 0 4px;font-size:1.1rem}
+  .muted{color:#5b6675;font-size:.9rem}
+  label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+  input{width:100%;padding:10px 12px;border:1px solid #c9d1dc;border-radius:8px;font-size:1rem}
+  input[readonly]{background:#eef1f5}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  button{background:#e8590c;color:#fff;border:0;border-radius:8px;padding:11px 18px;font-size:1rem;font-weight:600;cursor:pointer}
+  button.secondary{background:#fff;color:#0b1f3a;border:1px solid #c9d1dc}
+  button:disabled{opacity:.6;cursor:wait}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .msg{margin-top:12px;font-weight:600}
+  .ok{color:#137333}.err{color:#b3261e}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  td,th{border-bottom:1px solid #e3e7ee;padding:8px;text-align:left}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Car PDI Masters Admin · EV &amp; Luxury PDI Pricing</h1>
+  <div id="who" class="muted" style="color:#cfd8e6"></div>
+</header>
+<main>
+  <section id="loginCard" class="card">
+    <h2>Admin login</h2>
+    <p class="muted">Use the same login as the main admin panel (car-pdi-masters-admin.web.app).</p>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <div class="row">
+        <button type="submit">Log in</button>
+        <button type="button" class="secondary" id="googleBtn">Log in with Google</button>
+      </div>
+    </form>
+    <div id="loginMsg" class="msg"></div>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card">
+      <h2>Current website prices</h2>
+      <p class="muted">Standard and Comprehensive prices are still managed in the main admin panel. This page manages EV Car PDI and Luxury Car PDI.</p>
+      <table id="summary"></table>
+    </section>
+
+    <form id="priceForm">
+      <section class="card" data-service="evCarPdi">
+        <h2>EV Car PDI</h2>
+        <p class="muted">Shown on the booking form when the customer picks "EV Car PDI".</p>
+        <div class="grid">
+          <div><label>Total price (₹)</label><input type="number" min="1" step="1" data-field="price" required></div>
+          <div><label>Booking amount paid online (₹)</label><input type="number" min="1" step="1" data-field="bookingAmount" required></div>
+          <div><label>Balance at inspection (₹)</label><input type="number" data-field="balanceAmount" readonly></div>
+        </div>
+      </section>
+
+      <section class="card" data-service="luxuryCarPdi">
+        <h2>Luxury Car PDI</h2>
+        <p class="muted">Shown on the booking form when the customer picks "Luxury Car PDI".</p>
+        <div class="grid">
+          <div><label>Total price (₹)</label><input type="number" min="1" step="1" data-field="price" required></div>
+          <div><label>Booking amount paid online (₹)</label><input type="number" min="1" step="1" data-field="bookingAmount" required></div>
+          <div><label>Balance at inspection (₹)</label><input type="number" data-field="balanceAmount" readonly></div>
+        </div>
+      </section>
+
+      <div class="row">
+        <button type="submit" id="saveBtn">Save EV &amp; Luxury prices</button>
+        <button type="button" class="secondary" id="logoutBtn">Log out</button>
+      </div>
+      <div id="saveMsg" class="msg"></div>
+    </form>
+  </div>
+</main>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js';
+
+// Public web config of the car-pdi-masters Firebase project (the same one site.js uses).
+const app = initializeApp({apiKey:'AIzaSyD60AqqE6Hs6GlEORAkCa-UydrEtTg1P5w',authDomain:'car-pdi-masters.firebaseapp.com',projectId:'car-pdi-masters',storageBucket:'car-pdi-masters.firebasestorage.app',messagingSenderId:'540105751171',appId:'1:540105751171:web:5edba36edd0effcccb79b6'});
+const auth = getAuth(app);
+const db = getFirestore(app);
+const pricingRef = doc(db, 'pricing', 'current');
+const DEFAULTS = {
+  evCarPdi: {name:'EV Car PDI', price:2999, bookingAmount:499},
+  luxuryCarPdi: {name:'Luxury Car PDI', price:4999, bookingAmount:1999}
+};
+const $ = s => document.querySelector(s);
+const money = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+const setMsg = (el, text, ok) => { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); };
+
+function friendly(e){
+  const code = String(e && e.code || '');
+  if (code.includes('permission-denied')) return 'This account is not allowed to change prices. Log in with the admin account.';
+  if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) return 'Wrong email or password.';
+  if (code.includes('unauthorized-domain')) return 'Google login is not enabled for this domain. Use email and password.';
+  return (e && e.message) || 'Something went wrong.';
+}
+
+function recalc(section){
+  const price = Number(section.querySelector('[data-field="price"]').value);
+  const booking = Number(section.querySelector('[data-field="bookingAmount"]').value);
+  section.querySelector('[data-field="balanceAmount"]').value = Number.isFinite(price - booking) ? price - booking : '';
+}
+document.querySelectorAll('[data-service]').forEach(sec => sec.addEventListener('input', () => recalc(sec)));
+
+async function load(){
+  const snap = await getDoc(pricingRef);
+  const p = snap.exists() ? snap.data() : {};
+  const services = p.services || {};
+  document.querySelectorAll('[data-service]').forEach(sec => {
+    const key = sec.dataset.service;
+    const v = {...DEFAULTS[key], ...(services[key] || {})};
+    sec.querySelector('[data-field="price"]').value = v.price;
+    sec.querySelector('[data-field="bookingAmount"]').value = v.bookingAmount;
+    recalc(sec);
+  });
+  const rows = [
+    ['Standard PDI', p.finalAmount ?? p.servicePrice, p.bookingAmount],
+    ['Comprehensive 360° PDI', p.comprehensiveFinalAmount, p.comprehensiveBookingAmount],
+    ['EV Car PDI', (services.evCarPdi || DEFAULTS.evCarPdi).price, (services.evCarPdi || DEFAULTS.evCarPdi).bookingAmount],
+    ['Luxury Car PDI', (services.luxuryCarPdi || DEFAULTS.luxuryCarPdi).price, (services.luxuryCarPdi || DEFAULTS.luxuryCarPdi).bookingAmount]
+  ];
+  $('#summary').innerHTML = '<tr><th>Package</th><th>Total</th><th>Booking</th></tr>' +
+    rows.map(r => `<tr><td>${r[0]}</td><td>${r[1] != null ? money(r[1]) : '—'}</td><td>${r[2] != null ? money(r[2]) : '—'}</td></tr>`).join('');
+}
+
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  setMsg($('#loginMsg'), 'Logging in…', true);
+  try { await signInWithEmailAndPassword(auth, $('#email').value.trim(), $('#password').value); }
+  catch (err) { setMsg($('#loginMsg'), friendly(err), false); }
+});
+$('#googleBtn').addEventListener('click', async () => {
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (err) { setMsg($('#loginMsg'), friendly(err), false); }
+});
+$('#logoutBtn').addEventListener('click', () => signOut(auth));
+
+onAuthStateChanged(auth, async user => {
+  $('#loginCard').hidden = !!user;
+  $('#app').hidden = !user;
+  $('#who').textContent = user ? 'Logged in: ' + (user.email || user.uid) : '';
+  if (user) {
+    try { await load(); }
+    catch (err) { setMsg($('#saveMsg'), 'Could not load prices: ' + friendly(err), false); }
+  }
+});
+
+$('#priceForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const services = {};
+  for (const sec of document.querySelectorAll('[data-service]')) {
+    const key = sec.dataset.service;
+    const price = Math.round(Number(sec.querySelector('[data-field="price"]').value));
+    const bookingAmount = Math.round(Number(sec.querySelector('[data-field="bookingAmount"]').value));
+    if (!(price > 0) || !(bookingAmount > 0) || bookingAmount > price) {
+      setMsg($('#saveMsg'), DEFAULTS[key].name + ': booking amount must be more than ₹0 and not more than the total price.', false);
+      return;
+    }
+    services[key] = {name: DEFAULTS[key].name, price, bookingAmount, balanceAmount: price - bookingAmount, active: true};
+  }
+  const summary = Object.values(services).map(s => `${s.name}: ${money(s.price)} (booking ${money(s.bookingAmount)}, balance ${money(s.balanceAmount)})`).join('\n');
+  if (!confirm('Save these prices on the live website?\n\n' + summary)) return;
+  $('#saveBtn').disabled = true;
+  setMsg($('#saveMsg'), 'Saving…', true);
+  try {
+    // merge:true only touches services.evCarPdi and services.luxuryCarPdi; every other price stays as it is.
+    await setDoc(pricingRef, {services}, {merge: true});
+    await load();
+    setMsg($('#saveMsg'), 'Saved. The website booking form now uses these prices.', true);
+  } catch (err) {
+    setMsg($('#saveMsg'), 'Not saved: ' + friendly(err), false);
+  } finally {
+    $('#saveBtn').disabled = false;
+  }
+});
+</script>
+</body>
+</html>

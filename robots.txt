@@ -2,6 +2,7 @@
 User-agent: *
 Allow: /
 Disallow: /config/README.md
+Disallow: /_admin/
 
 # OpenAI Search — enables eligible visibility in ChatGPT Search
 User-agent: OAI-SearchBot

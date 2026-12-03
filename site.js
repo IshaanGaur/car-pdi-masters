@@ -68,9 +68,17 @@
       ? {total,booking,balance}
       : {total:4999,booking:1999,balance:3000};
   }
-  // EV Car PDI has its own fixed package (set by the owner on 2026-12-03): total ₹2,999, booking ₹499.
-  function evPricing(){
-    return {total:2999,booking:499,balance:2500};
+  // EV Car PDI package: read from pricing/current.services.evCarPdi (managed at /_admin/pricing.html).
+  // Falls back to the owner's 2026-12-03 price: total ₹2,999, booking ₹499.
+  function evPricing(p){
+    const svc=p?.services?.evCarPdi||{};
+    const validNumber=(v)=>v!=null&&v!==''&&Number.isFinite(Number(v));
+    const total=validNumber(svc.price)?Number(svc.price):2999;
+    const booking=validNumber(svc.bookingAmount)?Number(svc.bookingAmount):499;
+    const balance=validNumber(svc.balanceAmount)?Number(svc.balanceAmount):total-booking;
+    return total>0&&booking>0&&booking<=total&&balance>=0&&booking+balance===total
+      ? {total,booking,balance}
+      : {total:2999,booking:499,balance:2500};
   }
   function isEvType(v){return /^ev car(?: pdi)?$/i.test(String(v||'').trim());}
   window.CPM_IS_EV_TYPE=isEvType;
@@ -78,7 +86,7 @@
     const type=String(document.getElementById('type')?.value||'').trim().toLowerCase();
     // Accept both the current label and the shorter legacy/live value "Luxury Car".
     const isLuxury=type==='luxury car pdi'||type==='luxury car';
-    if(isEvType(type)) return evPricing();
+    if(isEvType(type)) return evPricing(p);
     return isLuxury?luxuryPricing(p):null;
   }
   function apply(p){
@@ -114,8 +122,8 @@
     const chosen=PLAN_PRICES[selectedPlan]||PLAN_PRICES['standard-pdi'];
     const luxury=selectedBookingPricing(source);
     const values=luxury
-      ? {service:luxury.total,balance:luxury.balance,booking:luxury.booking,standard:luxury.total,'standard-booking':luxury.booking,'standard-balance':luxury.balance,comprehensive:luxury.total,'comprehensive-booking':luxury.booking,'comprehensive-balance':luxury.balance,'luxury-service':luxury.total,'luxury-booking':luxury.booking,'luxury-balance':luxury.balance,'ev-service':2999,'ev-booking':499}
-      : {service:chosen.total,balance:chosen.balance,booking:chosen.booking,standard:finalAmount,'standard-booking':booking,'standard-balance':balance,comprehensive:compReady?compTotal:fallback.comprehensiveFinalAmount,'comprehensive-booking':compReady?compBooking:fallback.comprehensiveBookingAmount,'comprehensive-balance':compReady?compBalance:fallback.comprehensiveBalanceAmount,'luxury-service':source.services?.luxuryCarPdi?.price??4999,'luxury-booking':source.services?.luxuryCarPdi?.bookingAmount??1999,'luxury-balance':source.services?.luxuryCarPdi?.balanceAmount??3000,'ev-service':2999,'ev-booking':499};
+      ? {service:luxury.total,balance:luxury.balance,booking:luxury.booking,standard:luxury.total,'standard-booking':luxury.booking,'standard-balance':luxury.balance,comprehensive:luxury.total,'comprehensive-booking':luxury.booking,'comprehensive-balance':luxury.balance,'luxury-service':luxury.total,'luxury-booking':luxury.booking,'luxury-balance':luxury.balance,'ev-service':evPricing(source).total,'ev-booking':evPricing(source).booking}
+      : {service:chosen.total,balance:chosen.balance,booking:chosen.booking,standard:finalAmount,'standard-booking':booking,'standard-balance':balance,comprehensive:compReady?compTotal:fallback.comprehensiveFinalAmount,'comprehensive-booking':compReady?compBooking:fallback.comprehensiveBookingAmount,'comprehensive-balance':compReady?compBalance:fallback.comprehensiveBalanceAmount,'luxury-service':source.services?.luxuryCarPdi?.price??4999,'luxury-booking':source.services?.luxuryCarPdi?.bookingAmount??1999,'luxury-balance':source.services?.luxuryCarPdi?.balanceAmount??3000,'ev-service':evPricing(source).total,'ev-booking':evPricing(source).booking};
     document.querySelectorAll('[data-price]').forEach(el=>{const val=values[el.dataset.price]; el.textContent=validNumber(val)?money(val):'₹—'});
     document.querySelectorAll('[data-plan-name]').forEach(el=>{el.textContent=PLANS[selectedPlan].name});
     if(typeof window.CPM_SYNC_LUXURY_PACKAGE_UI==='function') window.CPM_SYNC_LUXURY_PACKAGE_UI();
@@ -319,7 +327,7 @@
       const taxAmount=taxApplicable?Number(p.taxAmount||0):0;
       const finalAmount=Number(p.finalAmount??(servicePrice+serviceCharges+taxAmount));
       const isEv=isEvType(data.type);
-      const luxury=data.type==='Luxury Car PDI'?luxuryPricing(p):(isEv?evPricing():null);
+      const luxury=data.type==='Luxury Car PDI'?luxuryPricing(p):(isEv?evPricing(p):null);
       let booking=luxury?luxury.booking:Number(p.bookingAmount??0);
       const plan=luxury?(isEv?'ev-car-pdi':'luxury-car-pdi'):(PLANS[selectedPlan]?selectedPlan:'standard-pdi');
       let balance=luxury?luxury.balance:finalAmount-booking, total=luxury?luxury.total:finalAmount;
