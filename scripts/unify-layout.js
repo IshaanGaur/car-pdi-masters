@@ -118,7 +118,7 @@ for (const f of files) {
   html = html.replace(/<footer[\s\S]*?<\/footer>/, FOOTER);
 
   // Same button wording everywhere.
-  html = html.replace(/<a class="btn ([^"]*)" href="\/payment\.html">(?:Pay &#8377;299 Booking|Pay ₹\d+ Booking|Payment|Payment Options)<\/a>/g,
+  html = html.replace(/<a class="btn ([^"]*)" href="\/payment\.html">\s*(?:Pay (?:&#8377;|₹)\d+ Booking|Payment|Payment Options)\s*<\/a>/g,
     '<a class="btn $1" href="tel:+919971116411">Call 99711 16411</a>');
   html = html.replace(/(<a class="btn[^"]*"[^>]*>)\s*(?:Call Now: 99711 16411|Call to Book: 99711 16411|Call to Book|📞 Call 99711 16411)\s*</g, '$1Call 99711 16411<');
   html = html.replace(/(<a class="btn[^"]*"[^>]*>)\s*(?:💬 WhatsApp Instant Inquiry|💬 WhatsApp Inquiry|Enquire on WhatsApp →|WhatsApp Inquiry)\s*</g, '$1Enquire on WhatsApp<');

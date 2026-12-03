@@ -6660,3 +6660,30 @@ html body:not(#cpm-a):not(#cpm-b) :is(.related-grid,.coverage-grid,.area-grid,.g
 }
 /* Brand tiles stay white, so their labels stay dark */
 html body:not(#cpm-a):not(#cpm-b) main .brand-card span{color:#3b4a63 !important}
+
+/* =========================================================
+   SPACING: one rhythm for every section on every page.
+   All sections share the navy background, so big paddings
+   read as empty space. Sections get a compact padding and
+   a thin divider instead.
+   ========================================================= */
+html body:not(#cpm-a):not(#cpm-b) main > section:not(.hero):not(.service-hero),
+html body:not(#cpm-a):not(#cpm-b) > section:not(.hero):not(.service-hero),
+html body:not(#cpm-a):not(#cpm-b) main > .section{
+  padding-top:56px !important;
+  padding-bottom:56px !important;
+  border-top:1px solid rgba(120,170,255,.10);
+}
+html body:not(#cpm-a):not(#cpm-b) :is(main > section,body > section):not(.hero) .section-head{margin-bottom:24px !important}
+html body:not(#cpm-a):not(#cpm-b) :is(main > section,body > section):not(.hero) .section-head > :last-child{margin-bottom:0 !important}
+@media (max-width:640px){
+  html body:not(#cpm-a):not(#cpm-b) main > section:not(.hero):not(.service-hero),
+  html body:not(#cpm-a):not(#cpm-b) > section:not(.hero):not(.service-hero),
+  html body:not(#cpm-a):not(#cpm-b) main > .section{padding-top:40px !important;padding-bottom:40px !important}
+  html body:not(#cpm-a):not(#cpm-b) :is(main > section,body > section):not(.hero) .section-head{margin-bottom:18px !important}
+}
+/* Heroes without a side panel do not need a tall fixed height */
+html body:not(#cpm-a):not(#cpm-b) main > section.hero:not(:has(.hero-panel,.hero-card,.hero-visual,img,video)){min-height:0 !important}
+/* Cards with very different text lengths do not stretch into empty boxes */
+html body.model-page:not(#cpm-a) main .coverage-grid{align-items:flex-start !important}
+@media (max-width:640px){html body:not(#cpm-a) main .faq-grid{align-items:start !important}html body:not(#cpm-a) main .faq-grid > *{height:auto !important;min-height:0 !important}}
