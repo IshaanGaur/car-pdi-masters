@@ -6658,3 +6658,5 @@ html body:not(#cpm-a):not(#cpm-b) :is(.related-grid,.coverage-grid,.area-grid,.g
 @media (max-width:640px){
   html body:not(#cpm-a):not(#cpm-b) :is(.related-grid,.coverage-grid,.grid3,.resource-grid,.location-service-grid,.delhi-service-grid) > *{flex-basis:100% !important}
 }
+/* Brand tiles stay white, so their labels stay dark */
+html body:not(#cpm-a):not(#cpm-b) main .brand-card span{color:#3b4a63 !important}
