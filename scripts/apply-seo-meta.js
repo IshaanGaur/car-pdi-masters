@@ -10,6 +10,18 @@ const OVERRIDES = {
     title: 'New Car PDI in Delhi NCR | From ₹1,499 | 300+ Checks',
     description: 'Book a new car PDI in Delhi NCR before delivery. Get 300+ checks, paint thickness readings and a photo-supported report from ₹1,499.'
   },
+  'services/car-pdi.html': {
+    title: 'Car PDI Inspection Scope & 300+ Checkpoints | Car PDI Masters',
+    description: 'What a professional car PDI covers: 300+ checkpoints across body, paint thickness, tyres, interior, electricals and selected OBD scans, with a photo report.'
+  },
+  'services/car-inspection.html': {
+    title: 'Car Inspection for New & Used Cars | Car PDI Masters',
+    description: 'Independent car inspection for new and used cars: 300+ checks, paint thickness readings, selected OBD scanning and a photo-supported report.'
+  },
+  'services/luxury-car-pdi.html': {
+    title: 'Luxury Car PDI | BMW, Mercedes, Audi & Porsche Inspection',
+    description: 'Independent PDI for BMW, Mercedes-Benz, Audi, Porsche, Volvo and other luxury cars before delivery. 300+ checks, paint thickness readings and a photo report.'
+  },
   'services/used-car-inspection.html': {
     title: 'Used Car Inspection in Delhi | 300+ Checks | Car PDI Masters',
     description: 'Book a used car inspection in Delhi before buying. Get 300+ checks for body, paint, tyres, interior and electrical features, with a photo-supported report.'
