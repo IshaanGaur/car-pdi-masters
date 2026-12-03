@@ -122,13 +122,13 @@
     const chosen=PLAN_PRICES[selectedPlan]||PLAN_PRICES['standard-pdi'];
     const luxury=selectedBookingPricing(source);
     const values=luxury
-      ? {service:luxury.total,balance:luxury.balance,booking:luxury.booking,standard:luxury.total,'standard-booking':luxury.booking,'standard-balance':luxury.balance,comprehensive:luxury.total,'comprehensive-booking':luxury.booking,'comprehensive-balance':luxury.balance,'luxury-service':luxury.total,'luxury-booking':luxury.booking,'luxury-balance':luxury.balance,'ev-service':evPricing(source).total,'ev-booking':evPricing(source).booking}
+      ? {service:luxury.total,balance:luxury.balance,booking:luxury.booking,standard:finalAmount,'standard-booking':booking,'standard-balance':balance,comprehensive:compReady?compTotal:fallback.comprehensiveFinalAmount,'comprehensive-booking':compReady?compBooking:fallback.comprehensiveBookingAmount,'comprehensive-balance':compReady?compBalance:fallback.comprehensiveBalanceAmount,'luxury-service':luxuryPricing(source).total,'luxury-booking':luxuryPricing(source).booking,'luxury-balance':luxuryPricing(source).balance,'ev-service':evPricing(source).total,'ev-booking':evPricing(source).booking}
       : {service:chosen.total,balance:chosen.balance,booking:chosen.booking,standard:finalAmount,'standard-booking':booking,'standard-balance':balance,comprehensive:compReady?compTotal:fallback.comprehensiveFinalAmount,'comprehensive-booking':compReady?compBooking:fallback.comprehensiveBookingAmount,'comprehensive-balance':compReady?compBalance:fallback.comprehensiveBalanceAmount,'luxury-service':source.services?.luxuryCarPdi?.price??4999,'luxury-booking':source.services?.luxuryCarPdi?.bookingAmount??1999,'luxury-balance':source.services?.luxuryCarPdi?.balanceAmount??3000,'ev-service':evPricing(source).total,'ev-booking':evPricing(source).booking};
     document.querySelectorAll('[data-price]').forEach(el=>{const val=values[el.dataset.price]; el.textContent=validNumber(val)?money(val):'₹—'});
     document.querySelectorAll('[data-plan-name]').forEach(el=>{el.textContent=PLANS[selectedPlan].name});
     if(typeof window.CPM_SYNC_LUXURY_PACKAGE_UI==='function') window.CPM_SYNC_LUXURY_PACKAGE_UI();
     const activePkg=packageForType(document.getElementById('type')?.value)||selectedPlan;
-    document.querySelectorAll('input[name="plan"]').forEach(r=>{r.checked=r.value===activePkg; const off=PLANS[r.value]?!PLAN_PRICES[r.value]:false; r.disabled=off; r.closest('label')?.classList.toggle('plan-unavailable',off)});
+    document.querySelectorAll('input[name="plan"]').forEach(r=>{r.checked=r.value===activePkg; const off=(PLANS[r.value]?!PLAN_PRICES[r.value]:false)||!allowedPackage(r.value); r.disabled=off; r.closest('label')?.classList.toggle('plan-unavailable',off)});
     document.querySelectorAll('[data-service-price]').forEach(el=>{const key=el.dataset.servicePrice; const svc=source.services&&source.services[key]; const serviceValue=validNumber(svc?.price)?Number(svc.price):basePrice; el.textContent=money(serviceValue)});
     const priceInput=document.getElementById('bookingPrice'); if(priceInput) priceInput.value=luxury?luxury.total:chosen.total;
     const bookingInput=document.getElementById('bookingAmount'); if(bookingInput) bookingInput.value=luxury?luxury.booking:chosen.booking;
@@ -147,6 +147,45 @@
   const PLAN_PRICES={};
   let selectedPlan='standard-pdi', lastPricing=null;
   const CAR_TYPES={new:'New Car PDI',used:'Used Car Inspection'};
+  // Car-based package lock: a luxury car can only book Luxury Car PDI, an electric car only EV Car PDI,
+  // and a regular car only Standard or Comprehensive. 'Other' or a not-yet-chosen model is not locked.
+  function carCategory(){
+    const make=document.getElementById('carMake')?.value||'', model=document.getElementById('carModel')?.value||'';
+    const cars=window.CPM_CARS;
+    if(!cars||!make||make==='Other') return null;
+    if(cars.luxuryMakes[make]) return 'luxury';
+    if(!model||model==='Other') return null;
+    return cars.category(make,model)||'regular';
+  }
+  function allowedPackage(value){
+    const cat=carCategory();
+    if(!cat) return true;
+    if(cat==='luxury') return value==='luxury-car-pdi';
+    if(cat==='ev') return value==='ev-car-pdi';
+    return value==='standard-pdi'||value==='comprehensive-360-pdi';
+  }
+  function enforceCarPackage(){
+    const type=document.getElementById('type'); if(!type) return;
+    const cat=carCategory();
+    const lockType=cat==='luxury'?'Luxury Car PDI':cat==='ev'?'EV Car PDI':null;
+    Array.from(type.options).forEach(o=>{
+      if(!o.value){o.disabled=false;return}
+      const pkg=packageForType(o.value);
+      o.disabled=lockType?o.value!==lockType:(cat==='regular'&&!!pkg);
+    });
+    let changed=false;
+    if(lockType&&type.value!==lockType){type.value=lockType;changed=true}
+    else if(cat==='regular'&&packageForType(type.value)){type.value='';changed=true}
+    // A type the car lock chose is cleared again when the car changes to one without that lock.
+    else if(!lockType&&type.dataset.autoLocked&&type.value===type.dataset.autoLocked){type.value='';changed=true}
+    if(lockType) type.dataset.autoLocked=lockType; else delete type.dataset.autoLocked;
+    if(cat==='regular'&&!PLANS[selectedPlan]) selectedPlan='standard-pdi';
+    const note=document.getElementById('carPackageNote');
+    if(note){note.hidden=!lockType;note.textContent=cat==='luxury'?'Luxury car selected: the Luxury Car PDI package applies.':cat==='ev'?'Electric car selected: the EV Car PDI package applies.':''}
+    if(changed) type.dispatchEvent(new Event('change'));
+    else apply(lastPricing||fallback);
+  }
+  window.CPM_ENFORCE_CAR_PACKAGE=enforceCarPackage;
   // EV Car PDI and Luxury Car PDI are fixed packages tied to the inspection type.
   const PACKAGE_TYPES={'ev-car-pdi':'EV Car PDI','luxury-car-pdi':'Luxury Car PDI'};
   function packageForType(v){
@@ -265,7 +304,8 @@
     if(make&&model&&!make.dataset.cpmBookingBound){
       make.dataset.cpmBookingBound='true';
       const fillModels=()=>{
-        const rows=CPM_MODELS[make.value]||[];
+        const cars=window.CPM_CARS;
+        const rows=cars&&cars.models[make.value]?cars.models[make.value].concat('Other'):(CPM_MODELS[make.value]||[]);
         model.disabled=!make.value||make.value==='Other';
         model.innerHTML=make.value==='Other'?'<option value="">Enter model below</option>':rows.length?'<option value="">Select car model</option>':'<option value="">Select model</option>';
         rows.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;model.appendChild(o)});
@@ -278,12 +318,23 @@
         const otherModel=model.value==='Other';
         otherModelWrap?.classList.toggle('hidden-field',!otherModel);
         const modelKey=otherModel?(document.getElementById('otherModel')?.value||'Other'):model.value;
-        const variants=(modelKey&&modelKey!=='Other')?['Standard','Mid','Top','Other']:['Other'];
+        const known=window.CPM_CARS&&window.CPM_CARS.variants[make.value+'|'+model.value];
+        const variants=known?known.concat('Other'):(modelKey&&modelKey!=='Other')?['Standard','Mid','Top','Other']:['Other'];
         variant.innerHTML='<option value="">Select variant if known</option>';
         variants.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;variant.appendChild(o)});
         otherVariantWrap?.classList.toggle('hidden-field',variant.value!=='Other');
+        enforceCarPackage();
       };
       make.addEventListener('change',fillModels); model.addEventListener('change',updateVariant);
+      const useCarData=()=>{
+        const cars=window.CPM_CARS; if(!cars) return;
+        const current=make.value;
+        make.innerHTML='<option value="">Select car make</option>';
+        cars.order.concat('Other').forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;make.appendChild(o)});
+        if(current&&(cars.order.includes(current)||current==='Other')){make.value=current;fillModels()}
+      };
+      if(window.CPM_CARS) useCarData();
+      else{const sc=document.createElement('script');sc.src='/assets/car-data.js?v=20261203';sc.async=true;sc.onload=useCarData;document.head.appendChild(sc)}
       document.getElementById('otherModel')?.addEventListener('input',updateVariant);
       variant.addEventListener('change',()=>otherVariantWrap?.classList.toggle('hidden-field',variant.value!=='Other'));
       type?.addEventListener('change',()=>{
@@ -325,6 +376,10 @@
     if(!data.location){if(msg)msg.textContent='Please select an active inspection location.';return false};
     if(!data.vehicleMake||data.vehicleMake==='Other'&&!data.otherMake){if(msg)msg.textContent='Please enter the car make.';return false}
     if(data.vehicleMake!=='Other'&&!data.vehicleModel){if(msg)msg.textContent='Please select the car model.';return false}
+    {const cat=carCategory();
+     if(cat==='luxury'&&data.type!=='Luxury Car PDI'){if(msg)msg.textContent='This is a luxury car, so the Luxury Car PDI package applies. Please choose Luxury Car PDI.';return false}
+     if(cat==='ev'&&!isEvType(data.type)){if(msg)msg.textContent='This is an electric car, so the EV Car PDI package applies. Please choose EV Car PDI.';return false}
+     if(cat==='regular'&&packageForType(data.type)){if(msg)msg.textContent='Please choose an inspection type and plan that match your car.';return false}}
     if(['Used Car PDI','Used Car Inspection','Pre-Purchase Car Inspection'].includes(data.type)&&!data.registrationNumber){/* registration remains optional */}
     if(btn){btn.disabled=true;btn.textContent='Checking availability…'}
     try{
@@ -366,7 +421,7 @@
   };
   
   function paidBookingFormMarkup(){
-    return "<section class=\"section booking-section\" id=\"booking\">\n  <div class=\"container booking-box\">\n    <div class=\"booking-copy\">\n      <div class=\"eyebrow\">BOOK YOUR INSPECTION</div>\n      <h2>Ready to inspect before you decide?</h2>\n      <p>Choose your plan, inspection type, active location, vehicle details and preferred slot. Your booking will then move through the review and assignment process.</p>\n      <p class=\"booking-plan-line\">Selected plan: <b data-plan-name>Standard PDI</b></p>\n      <div class=\"booking-price\">\n        <div><span>Total</span><strong data-price=\"service\">₹1,499</strong></div>\n        <div><span>Booking</span><strong data-price=\"booking\">₹499</strong></div>\n        <div><span>Balance</span><strong data-price=\"balance\">₹1,000</strong></div>\n      </div>\n    </div>\n    <form class=\"booking-form\" onsubmit=\"return CPM_SUBMIT_BOOKING(event)\">\n      <label><span>Customer Name *</span><input id=\"name\" placeholder=\"Your name\" required></label>\n      <label><span>Mobile Number *</span><input id=\"mobile\" inputmode=\"tel\" placeholder=\"WhatsApp / mobile number\" required></label>\n      <label class=\"full booking-lead-consent\"><span><input id=\"bookingLeadConsent\" type=\"checkbox\" required> <b>I agree to be contacted by phone or WhatsApp about this inspection.</b></span></label>\n      <p class=\"form-msg full\" id=\"bookingLeadMsg\" aria-live=\"polite\"></p>\n      <fieldset class=\"plan-picker full\" data-plan-picker>\n        <legend>Inspection Plan *</legend>\n        <label><input type=\"radio\" name=\"plan\" value=\"standard-pdi\" checked><span><b>Standard PDI</b><small><span data-price=\"standard\">₹1,499</span> · booking <span data-price=\"standard-booking\">₹499</span></small></span></label>\n        <label><input type=\"radio\" name=\"plan\" value=\"comprehensive-360-pdi\"><span><b>Comprehensive 360° PDI</b><small><span data-price=\"comprehensive\">₹2,499</span> · booking <span data-price=\"comprehensive-booking\">₹499</span></small></span></label>\n        <label data-plan-option=\"ev-package\"><input type=\"radio\" name=\"plan\" value=\"ev-car-pdi\"><span><b>EV Car PDI</b><small><span data-price=\"ev-service\">₹2,999</span> · booking <span data-price=\"ev-booking\">₹499</span></small></span></label>\n        <label data-plan-option=\"luxury\"><input type=\"radio\" name=\"plan\" value=\"luxury-car-pdi\"><span><b>Luxury Car PDI</b><small><span data-price=\"luxury-service\">₹4,999</span> · booking <span data-price=\"luxury-booking\">₹1,999</span></small></span></label>\n        <a class=\"plan-picker-link\" href=\"#pricing\">What's included in each plan?</a>\n      </fieldset>\n      <label><span>Inspection Type *</span><select id=\"type\" required><option value=\"\">Select inspection type</option><option>New Car PDI</option><option>New Car Inspection</option><option>Used Car PDI</option><option>Used Car Inspection</option><option>Pre-Purchase Car Inspection</option><option>Luxury Car PDI</option><option>EV Car PDI</option></select></label>\n      <label><span>Inspection Location *</span><select id=\"location\" required><option value=\"\">Loading active locations…</option></select></label>\n      <p class=\"form-msg full\" id=\"locationMsg\">Loading active locations…</p>\n      <label class=\"full\"><span>Car Make *</span><select id=\"carMake\" required><option value=\"\">Select car make</option><option>Maruti Suzuki</option><option>Hyundai</option><option>Tata</option><option>Mahindra</option><option>Toyota</option><option>Kia</option><option>Honda</option><option>MG</option><option>Skoda</option><option>Volkswagen</option><option>Renault</option><option>Nissan</option><option>Citroën</option><option>Jeep</option><option>Isuzu</option><option>BYD</option><option>BMW</option><option>Mercedes-Benz</option><option>Audi</option><option>Volvo</option><option>Lexus</option><option>Jaguar</option><option>Land Rover</option><option>Porsche</option><option>MINI</option><option>Force Motors</option><option>Other</option></select></label>\n      <label id=\"otherMakeWrap\" class=\"full hidden-field\"><span>Other Make</span><input id=\"otherMake\" placeholder=\"Enter car make\"></label>\n      <label><span>Car Model *</span><select id=\"carModel\" required disabled><option value=\"\">Select make first</option></select></label>\n      <label id=\"otherModelWrap\" class=\"hidden-field\"><span>Other Model</span><input id=\"otherModel\" placeholder=\"Enter car model\"></label>\n      <label><span>Variant (Optional)</span><select id=\"variant\"><option value=\"\">Select variant if known</option><option>Other</option></select></label>\n      <label id=\"otherVariantWrap\" class=\"hidden-field\"><span>Other Variant (Optional)</span><input id=\"otherVariant\" placeholder=\"Enter variant if known\"></label>\n      <label id=\"registrationWrap\" class=\"full hidden-field\"><span>Registration Number</span><input id=\"registrationNumber\" placeholder=\"Registration number\"></label>\n      <label class=\"full\"><span>Inspection Address (Optional)</span><input id=\"address\" placeholder=\"Inspection address, if available\"></label>\n      <label class=\"date-field\">\n  <span>Preferred Date *</span>\n  <input id=\"date\" type=\"date\" required aria-label=\"Preferred date\">\n</label>\n      <label><span>Preferred Time *</span><select id=\"time\" required><option value=\"\">Select preferred time</option><option>10:00 AM – 11:00 AM</option><option>11:00 AM – 12:00 PM</option><option>12:00 PM – 1:00 PM</option><option>1:00 PM – 2:00 PM</option><option>2:00 PM – 3:00 PM</option><option>3:00 PM – 4:00 PM</option><option>4:00 PM – 5:00 PM</option><option>5:00 PM – 6:00 PM</option><option>6:00 PM – 7:00 PM</option><option>7:00 PM – 8:00 PM</option></select></label>\n      <label class=\"full\"><span>Additional Notes (Optional)</span><textarea id=\"notes\" placeholder=\"Anything else we should know?\"></textarea></label>\n      <button class=\"btn btn-primary btn-large full\" type=\"submit\">Continue to Booking Payment</button>\n      <p class=\"form-msg full\" id=\"bookingMsg\"></p>\n    </form>\n  </div>\n</section>";
+    return "<section class=\"section booking-section\" id=\"booking\">\n  <div class=\"container booking-box\">\n    <div class=\"booking-copy\">\n      <div class=\"eyebrow\">BOOK YOUR INSPECTION</div>\n      <h2>Ready to inspect before you decide?</h2>\n      <p>Choose your plan, inspection type, active location, vehicle details and preferred slot. Your booking will then move through the review and assignment process.</p>\n      <p class=\"booking-plan-line\">Selected plan: <b data-plan-name>Standard PDI</b></p>\n      <div class=\"booking-price\">\n        <div><span>Total</span><strong data-price=\"service\">₹1,499</strong></div>\n        <div><span>Booking</span><strong data-price=\"booking\">₹499</strong></div>\n        <div><span>Balance</span><strong data-price=\"balance\">₹1,000</strong></div>\n      </div>\n    </div>\n    <form class=\"booking-form\" onsubmit=\"return CPM_SUBMIT_BOOKING(event)\">\n      <label><span>Customer Name *</span><input id=\"name\" placeholder=\"Your name\" required></label>\n      <label><span>Mobile Number *</span><input id=\"mobile\" inputmode=\"tel\" placeholder=\"WhatsApp / mobile number\" required></label>\n      <label class=\"full booking-lead-consent\"><span><input id=\"bookingLeadConsent\" type=\"checkbox\" required> <b>I agree to be contacted by phone or WhatsApp about this inspection.</b></span></label>\n      <p class=\"form-msg full\" id=\"bookingLeadMsg\" aria-live=\"polite\"></p>\n      <label><span>Inspection Type *</span><select id=\"type\" required><option value=\"\">Select inspection type</option><option>New Car PDI</option><option>New Car Inspection</option><option>Used Car PDI</option><option>Used Car Inspection</option><option>Pre-Purchase Car Inspection</option><option>Luxury Car PDI</option><option>EV Car PDI</option></select></label>\n      <label><span>Inspection Location *</span><select id=\"location\" required><option value=\"\">Loading active locations…</option></select></label>\n      <p class=\"form-msg full\" id=\"locationMsg\">Loading active locations…</p>\n      <label class=\"full\"><span>Car Make *</span><select id=\"carMake\" required><option value=\"\">Select car make</option><option>Maruti Suzuki</option><option>Hyundai</option><option>Tata</option><option>Mahindra</option><option>Toyota</option><option>Kia</option><option>Honda</option><option>MG</option><option>Skoda</option><option>Volkswagen</option><option>Renault</option><option>Nissan</option><option>Citroën</option><option>Jeep</option><option>Isuzu</option><option>BYD</option><option>BMW</option><option>Mercedes-Benz</option><option>Audi</option><option>Volvo</option><option>Lexus</option><option>Jaguar</option><option>Land Rover</option><option>Porsche</option><option>MINI</option><option>Force Motors</option><option>Other</option></select></label>\n      <label id=\"otherMakeWrap\" class=\"full hidden-field\"><span>Other Make</span><input id=\"otherMake\" placeholder=\"Enter car make\"></label>\n      <label><span>Car Model *</span><select id=\"carModel\" required disabled><option value=\"\">Select make first</option></select></label>\n      <label id=\"otherModelWrap\" class=\"hidden-field\"><span>Other Model</span><input id=\"otherModel\" placeholder=\"Enter car model\"></label>\n      <label><span>Variant (Optional)</span><select id=\"variant\"><option value=\"\">Select variant if known</option><option>Other</option></select></label>\n      <label id=\"otherVariantWrap\" class=\"hidden-field\"><span>Other Variant (Optional)</span><input id=\"otherVariant\" placeholder=\"Enter variant if known\"></label>\n      <label id=\"registrationWrap\" class=\"full hidden-field\"><span>Registration Number</span><input id=\"registrationNumber\" placeholder=\"Registration number\"></label>\n      <fieldset class=\"plan-picker full\" data-plan-picker>\n        <legend>Inspection Plan *</legend>\n        <label><input type=\"radio\" name=\"plan\" value=\"standard-pdi\" checked><span><b>Standard PDI</b><small><span data-price=\"standard\">₹1,499</span> · booking <span data-price=\"standard-booking\">₹499</span></small></span></label>\n        <label><input type=\"radio\" name=\"plan\" value=\"comprehensive-360-pdi\"><span><b>Comprehensive 360° PDI</b><small><span data-price=\"comprehensive\">₹2,499</span> · booking <span data-price=\"comprehensive-booking\">₹499</span></small></span></label>\n        <label data-plan-option=\"ev-package\"><input type=\"radio\" name=\"plan\" value=\"ev-car-pdi\"><span><b>EV Car PDI</b><small><span data-price=\"ev-service\">₹2,999</span> · booking <span data-price=\"ev-booking\">₹499</span></small></span></label>\n        <label data-plan-option=\"luxury\"><input type=\"radio\" name=\"plan\" value=\"luxury-car-pdi\"><span><b>Luxury Car PDI</b><small><span data-price=\"luxury-service\">₹4,999</span> · booking <span data-price=\"luxury-booking\">₹1,999</span></small></span></label>\n        <a class=\"plan-picker-link\" href=\"#pricing\">What's included in each plan?</a>\n      </fieldset>\n      <p class=\"form-msg full car-package-note\" id=\"carPackageNote\" hidden></p>\n      <label class=\"full\"><span>Inspection Address (Optional)</span><input id=\"address\" placeholder=\"Inspection address, if available\"></label>\n      <label class=\"date-field\">\n  <span>Preferred Date *</span>\n  <input id=\"date\" type=\"date\" required aria-label=\"Preferred date\">\n</label>\n      <label><span>Preferred Time *</span><select id=\"time\" required><option value=\"\">Select preferred time</option><option>10:00 AM – 11:00 AM</option><option>11:00 AM – 12:00 PM</option><option>12:00 PM – 1:00 PM</option><option>1:00 PM – 2:00 PM</option><option>2:00 PM – 3:00 PM</option><option>3:00 PM – 4:00 PM</option><option>4:00 PM – 5:00 PM</option><option>5:00 PM – 6:00 PM</option><option>6:00 PM – 7:00 PM</option><option>7:00 PM – 8:00 PM</option></select></label>\n      <label class=\"full\"><span>Additional Notes (Optional)</span><textarea id=\"notes\" placeholder=\"Anything else we should know?\"></textarea></label>\n      <button class=\"btn btn-primary btn-large full\" type=\"submit\">Continue to Booking Payment</button>\n      <p class=\"form-msg full\" id=\"bookingMsg\"></p>\n    </form>\n  </div>\n</section>";
   }
   function ensureSitewidePaidBookingForm(){
     const existing=document.getElementById('booking');

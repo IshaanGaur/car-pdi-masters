@@ -6406,3 +6406,6 @@ body.location-page .noida-service-grid .service-card a{
   .glance .compare-table{min-width:0;font-size:.82rem}
   .glance .compare-table th,.glance .compare-table td{padding:8px 5px}
 }
+
+/* Booking form: note shown when the car decides the package (luxury / EV) */
+.booking-form .car-package-note{margin:-4px 0 4px;padding:8px 12px;border-radius:8px;background:#fff4e6;color:#8a4b00;font-weight:600;font-size:.88rem}
