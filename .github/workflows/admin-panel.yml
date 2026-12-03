@@ -1,0 +1,28 @@
+name: Admin panel (inspect / deploy)
+on:
+  push:
+    branches: [admin-panel-ev-luxury]
+    paths: ['admin-panel/**', '.github/workflows/admin-panel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  admin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_CAR_PDI_MASTERS }}
+          token_format: access_token
+      - name: Show the live admin release (config and file list)
+        env:
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          API=https://firebasehosting.googleapis.com/v1beta1
+          curl -fsS -H "Authorization: Bearer $TOKEN" "$API/sites/car-pdi-masters-admin/releases?pageSize=1" > rel.json
+          jq '.releases[0] | {name, releaseTime, version: .version.name, config: .version.config, status: .version.status, fileCount: .version.fileCount}' rel.json
+          V=$(jq -r '.releases[0].version.name' rel.json)
+          curl -fsS -H "Authorization: Bearer $TOKEN" "$API/$V/files?pageSize=1000" | jq -r '.files[] | .path + "  " + .status'
