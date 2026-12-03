@@ -51,7 +51,9 @@ function jsonld(m,u){return JSON.stringify({'@context':'https://schema.org','@gr
 function page(m){
   const u=url(m),k=keywordMap(m),f=faq(m),checks=modelChecks(m),ev=isEv(m),premium=isPremium(m);
   const historical=m.demandValidation==='used_historical';
-  const title=m.seoTitle||m.brand+' '+m.model+' PDI | Car PDI Masters';
+  const bm=m.brand+' '+m.model;
+  const titleOptions=historical?[bm+' Used Car PDI in Delhi NCR | Pre-Purchase Check',bm+' Used Car PDI in Delhi NCR',bm+' Used Car PDI | Car PDI Masters']:[bm+' PDI in Delhi NCR | New & Used Car Check',bm+' PDI in Delhi NCR | Car PDI Masters',bm+' PDI in Delhi NCR'];
+  const title=m.seoTitle||titleOptions.find(t=>esc(t).length<=60)||bm+' PDI | Car PDI Masters';
   const desc=meta(m.seoDescription||(historical?m.brand+' '+m.model+' used car PDI and pre-purchase inspection in Delhi NCR. 5,000+ cars inspected, 10+ years experience, 300+ checks, paint thickness and applicable diagnostics.':m.brand+' '+m.model+' PDI in Delhi NCR for new-car delivery or used-car purchase. 5,000+ cars inspected, 10+ years experience, 300+ checks, paint thickness and applicable diagnostics.'));
   const powers=m.powertrains?.length?m.powertrains:['Verify exact powertrain at inspection'];
   const trans=m.transmissions?.length?m.transmissions:['Verify exact transmission at inspection'];

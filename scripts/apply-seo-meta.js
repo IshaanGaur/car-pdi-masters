@@ -7,16 +7,20 @@ const ROOT = path.join(__dirname, '..');
 
 const OVERRIDES = {
   'services/new-car-pdi.html': {
-    title: 'New Car PDI in Delhi NCR | From ₹1,499 | 300+ Checks',
-    description: 'Book a new car PDI in Delhi NCR before delivery. Get 300+ checks, paint thickness readings and a photo-supported report from ₹1,499.'
-  },
-  'services/luxury-car-pdi.html': {
-    title: 'Luxury Car PDI | BMW, Mercedes, Audi & Porsche Inspection',
-    description: 'Independent PDI for BMW, Mercedes-Benz, Audi, Porsche, Volvo and other luxury cars before delivery. 300+ checks, paint thickness readings and a photo report.'
+    title: 'New Car PDI in Delhi NCR | PDI for New Car from ₹1,499',
+    description: 'New car PDI in Delhi NCR before delivery: 300+ checks, paint thickness readings, OBD scan and a photo report from ₹1,499. Call 99711 16411.'
   },
   'services/used-car-pdi.html': {
-    title: 'Used Car Inspection & PDI in Delhi NCR | Pre-Purchase Check',
-    description: 'Inspect a used car before you buy in Delhi NCR. 300+ checks, paint thickness readings, selected OBD scanning and a photo report, from ₹1,499.'
+    title: 'Used Car PDI in Delhi NCR | PDI for Used Car from ₹1,499',
+    description: 'Used car PDI in Delhi NCR before you pay: 300+ checks, paint thickness for accident repairs, OBD scan and a photo report. Call 99711 16411.'
+  },
+  'services/ev-car-pdi.html': {
+    title: 'EV Car PDI in Delhi NCR | PDI for Electric Car Delivery',
+    description: 'EV car PDI in Delhi NCR before delivery: charging-area, electrical, body and paint checks with a photo report. See our real Harrier EV PDI.'
+  },
+  'services/luxury-car-pdi.html': {
+    title: 'Luxury Car PDI in Delhi NCR | BMW, Mercedes & Audi PDI',
+    description: 'Luxury car PDI in Delhi NCR for BMW, Mercedes, Audi, Volvo and Porsche: paint thickness, trim and electronics checks. Call 99711 16411.'
   }
 };
 
