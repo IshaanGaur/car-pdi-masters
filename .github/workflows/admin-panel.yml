@@ -1,28 +1,60 @@
-name: Admin panel (inspect / deploy)
+name: Admin panel deploy (EV & Luxury pricing)
+# Branch-only workflow. Clones the live car-pdi-masters-admin release (all files and
+# hosting config kept), swaps in the patched index.html and JS bundle, and releases it.
 on:
   push:
     branches: [admin-panel-ev-luxury]
     paths: ['admin-panel/**', '.github/workflows/admin-panel.yml']
-  workflow_dispatch:
 permissions:
   contents: read
-  id-token: write
 jobs:
   admin:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - id: auth
-        uses: google-github-actions/auth@v2
+      - uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_CAR_PDI_MASTERS }}
-          token_format: access_token
-      - name: Show the live admin release (config and file list)
-        env:
-          TOKEN: ${{ steps.auth.outputs.access_token }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Clone live admin release, swap patched files, release
         run: |
+          set -euo pipefail
+          TOKEN=$(gcloud auth print-access-token)
           API=https://firebasehosting.googleapis.com/v1beta1
-          curl -fsS -H "Authorization: Bearer $TOKEN" "$API/sites/car-pdi-masters-admin/releases?pageSize=1" > rel.json
-          jq '.releases[0] | {name, releaseTime, version: .version.name, config: .version.config, status: .version.status, fileCount: .version.fileCount}' rel.json
-          V=$(jq -r '.releases[0].version.name' rel.json)
-          curl -fsS -H "Authorization: Bearer $TOKEN" "$API/$V/files?pageSize=1000" | jq -r '.files[] | .path + "  " + .status'
+          SITE=sites/car-pdi-masters-admin
+          H=(-H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json")
+          curl -fsS "${H[@]}" "$API/$SITE/releases?pageSize=1" > rel.json
+          SRC=$(jq -r '.releases[0].version.name' rel.json)
+          echo "Live version: $SRC"; jq '.releases[0].version.config' rel.json
+          curl -fsS "${H[@]}" "$API/$SRC/files?pageSize=1000" | jq -r '.files[].path'
+          OP=$(curl -fsS "${H[@]}" -X POST "$API/$SITE/versions:clone" \
+            -d "{\"sourceVersion\":\"$SRC\",\"finalize\":false,\"exclude\":{\"regexes\":[\"^/index\\\\.html$\"]}}" | jq -r .name)
+          for i in $(seq 1 60); do
+            curl -fsS "${H[@]}" "$API/$OP" > op.json
+            [ "$(jq -r '.done // false' op.json)" = true ] && break; sleep 3
+          done
+          jq -e '.error == null' op.json
+          NEW=$(jq -r '.response.name' op.json); echo "New version: $NEW"
+          python3 - <<'PY'
+          import gzip,hashlib,json,os
+          files={}
+          for path in ['index.html','assets/index-cpmEvLux1.js']:
+              data=gzip.compress(open('admin-panel/'+path,'rb').read(),mtime=0)
+              h=hashlib.sha256(data).hexdigest()
+              os.makedirs('gz',exist_ok=True); open('gz/'+h,'wb').write(data)
+              files['/'+path]=h
+          json.dump({'files':files},open('populate.json','w'))
+          PY
+          curl -fsS "${H[@]}" -X POST "$API/$NEW:populateFiles" -d @populate.json > pop.json
+          URL=$(jq -r .uploadUrl pop.json)
+          for h in $(jq -r '.uploadRequiredHashes[]?' pop.json); do
+            curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/octet-stream" --data-binary @gz/$h "$URL/$h" >/dev/null
+          done
+          curl -fsS "${H[@]}" -X PATCH "$API/$NEW?update_mask=status" -d '{"status":"FINALIZED"}' | jq '{name,status,fileCount}'
+          curl -fsS "${H[@]}" -X POST "$API/$SITE/releases?versionName=$NEW" -d '{"message":"Admin pricing: add EV & Luxury Car PDI fields"}' | jq '{name,releaseTime}'
+      - name: Verify live admin
+        run: |
+          sleep 10
+          curl -fsS https://car-pdi-masters-admin.web.app/ | grep -q index-cpmEvLux1.js
+          curl -fsS https://car-pdi-masters-admin.web.app/assets/index-cpmEvLux1.js | grep -q "EV Car PDI Booking Amount"
+          echo "Live admin has EV & Luxury pricing fields"
