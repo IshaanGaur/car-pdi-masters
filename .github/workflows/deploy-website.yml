@@ -54,6 +54,27 @@ jobs:
         continue-on-error: true
         run: firebase deploy --debug --config firebase.website.json --only functions:payments:cpmSubmitWebsiteEnquiryV1 --project car-pdi-masters --non-interactive
 
+      - name: Verify inspection video assets on deployed hosts
+        run: |
+          set -euo pipefail
+          for host in 'https://car-pdi-masters.web.app' 'https://www.carmasters.co.in'; do
+            for path in 'assets/new-tata-punch-pdi.mp4' 'assets/tata-harrier-ev-pdi.mp4'; do
+              echo "Checking $host/$path"
+              headers="$(curl -fsSIL --retry 5 --retry-delay 2 "$host/$path")"
+              status="$(printf '%s\n' "$headers" | awk 'toupper($1) ~ /^HTTP\// {code=$2} END {print code}')"
+              content_type="$(printf '%s\n' "$headers" | awk -F': ' 'tolower($1)=="content-type" {print tolower($2)}' | tr -d '\r' | tail -1)"
+              case "$status" in
+                200|206) ;;
+                *) echo "ERROR: video asset returned HTTP $status on $host/$path"; exit 1 ;;
+              esac
+              if [[ "$content_type" != video/mp4* ]]; then
+                echo "ERROR: expected video/mp4 but received '$content_type' on $host/$path"
+                exit 1
+              fi
+            done
+          done
+          echo "OK: both inspection MP4 assets are publicly served as video/mp4"
+          
       - name: Verify DLF Phase 1 on deployed hosts
         run: |
           set -euo pipefail
