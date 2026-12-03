@@ -68,7 +68,7 @@
       ? {total,booking,balance}
       : {total:4999,booking:1999,balance:3000};
   }
-  // EV Car PDI package: read from pricing/current.services.evCarPdi (managed at /_admin/pricing.html).
+  // EV Car PDI package: read from pricing/current.services.evCarPdi (set from the admin panel).
   // Falls back to the owner's 2026-12-03 price: total ₹2,999, booking ₹499.
   function evPricing(p){
     const svc=p?.services?.evCarPdi||{};
