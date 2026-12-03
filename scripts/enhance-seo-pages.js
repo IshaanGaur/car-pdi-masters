@@ -161,16 +161,17 @@ for (const file of htmlFiles) {
   html = html.replace(/Enquire by WhatsApp or call to confirm availability and booking steps/gi,
     'Pay the booking amount securely through Razorpay');
 
-  html = html.replace(/Booking\s*:\s*₹299\s*\/\s*₹499/gi,
-    'Standard PDI: ₹1,499 · Comprehensive 360° PDI: ₹2,499 · Booking: ₹299 / ₹499');
+  html = html.replace(/Booking\s*:\s*₹(?:299|499)\s*\/\s*₹499/gi, 'Booking: ₹499');
   html = html.replace(/Enquire to confirm availability and booking steps/gi,
-    'Booking ₹299 online now · Balance ₹1,200 before inspection');
+    'Booking ₹499 online now · Balance ₹1,000 before inspection');
   html = html.replace(/Booking Process<\/span><strong>WhatsApp \/ Call<\/strong>/gi,
-    'Booking Process</span><strong>₹299 / ₹499 online</strong>');
+    'Booking Process</span><strong>₹499 online</strong>');
   html = html.replace(/How to arrange an inspection:<\/b> Enquire by WhatsApp or call\. After availability is confirmed, the team shares the booking steps through the website booking form\./gi,
     'How to arrange an inspection:</b> Use the website booking form to enter your vehicle and appointment details, then pay the booking amount securely through Razorpay. The remaining balance is paid before the inspection starts.');
   html = html.replace(/Booking\s*₹299\s*online\s*now\s*·\s*Balance\s*₹1,200\s*before\s*inspection/gi,
-    'Booking ₹299 online now · Balance ₹1,200 before inspection');
+    'Booking ₹499 online now · Balance ₹1,000 before inspection');
+  html = html.replace(/Booking Process<\/span><strong>₹299 \/ ₹499 online<\/strong>/gi,
+    'Booking Process</span><strong>₹499 online</strong>');
   html = html.replace(/Booking\s*₹499\s*online\s*now\s*·\s*Balance\s*₹2,000\s*before\s*inspection/gi,
     'Booking ₹499 online now · Balance ₹2,000 before inspection');
 
