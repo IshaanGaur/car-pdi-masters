@@ -18,7 +18,7 @@ for (const c of CITIES) {
   let m;
   while ((m = rx.exec(hub))) {
     let label = strip((m[2].match(/<strong>([\s\S]*?)<\/strong>/) || m[2].match(/<h3>([\s\S]*?)<\/h3>/) || [, m[2]])[1]);
-    label = label.replace(/^Car PDI in /i, '');
+    label = label.replace(/^Car PDI in /i, '').replace(/\s+(?:area page|service area page|service area)$/i, '').trim();
     if (!seen.has(m[1]) && label && label.length < 40 && fs.existsSync(path.join(ROOT, 'locations', c.dir, m[1] + '.html'))) seen.set(m[1], label);
   }
   const list = [...seen.entries()];
