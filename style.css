@@ -6268,10 +6268,20 @@ body.location-page .noida-service-grid .service-card a{
   }
 }
 
-/* Compact real inspection proof cards — shared location-page presentation */
-.location-page .inspection-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
-.location-page .inspection-video-card{min-width:0;padding:18px;overflow:hidden}
-.location-page .inspection-video-card h3{margin:0 0 8px;font-size:20px;line-height:1.25}
-.location-page .inspection-video-card p{margin:0 0 14px}
-.location-page .inspection-video-card video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:16px;background:#071522}
-@media (max-width:760px){.location-page .inspection-video-grid{grid-template-columns:1fr;gap:16px}.location-page .inspection-video-card{padding:16px}}
+/* Compact real inspection proof cards — shared premium presentation */
+.location-page .inspection-video-grid,
+.service-page .inspection-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.location-page .inspection-video-card,
+.service-page .inspection-video-card{min-width:0;padding:18px;overflow:hidden}
+.location-page .inspection-video-card h3,
+.service-page .inspection-video-card h3{margin:0 0 8px;font-size:20px;line-height:1.25}
+.location-page .inspection-video-card p,
+.service-page .inspection-video-card p{margin:0 0 14px}
+.location-page .inspection-video-card video,
+.service-page .inspection-video-card video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:16px;background:#071522}
+@media (max-width:760px){
+  .location-page .inspection-video-grid,
+  .service-page .inspection-video-grid{grid-template-columns:1fr;gap:16px}
+  .location-page .inspection-video-card,
+  .service-page .inspection-video-card{padding:16px}
+}
