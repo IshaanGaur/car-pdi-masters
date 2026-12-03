@@ -6341,3 +6341,23 @@ body.location-page .noida-service-grid .service-card a{
     object-fit:cover;
   }
 }
+
+
+/* Compact real-inspection media inside location evidence cards */
+.location-page .location-service-card video{
+  display:block;
+  width:100%;
+  height:190px;
+  max-width:100%;
+  margin:4px 0 4px;
+  border-radius:12px;
+  background:#020a13;
+  object-fit:cover;
+}
+
+@media (max-width:760px){
+  .location-page .location-service-card video{
+    height:auto;
+    aspect-ratio:16/9;
+  }
+}
