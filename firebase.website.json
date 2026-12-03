@@ -93,6 +93,136 @@
     ],
     "redirects": [
       {
+        "source": "/services/car-pdi.html",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/services/car-pdi",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/services/car-inspection.html",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/services/car-inspection",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/services/new-car-inspection.html",
+        "destination": "/services/new-car-pdi.html",
+        "type": 301
+      },
+      {
+        "source": "/services/new-car-inspection",
+        "destination": "/services/new-car-pdi.html",
+        "type": 301
+      },
+      {
+        "source": "/services/used-car-inspection.html",
+        "destination": "/services/used-car-pdi.html",
+        "type": 301
+      },
+      {
+        "source": "/services/used-car-inspection",
+        "destination": "/services/used-car-pdi.html",
+        "type": 301
+      },
+      {
+        "source": "/services/pre-purchase-car-inspection.html",
+        "destination": "/services/used-car-pdi.html",
+        "type": 301
+      },
+      {
+        "source": "/services/pre-purchase-car-inspection",
+        "destination": "/services/used-car-pdi.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-9.html",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-9",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-13.html",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-13",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-14.html",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-14",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-20.html",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-20",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-21.html",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-21",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-22.html",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-22",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-23.html",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-23",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-24.html",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/delhi/dwarka-sector-24",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
         "source": "/locations/delhi",
         "destination": "/locations/delhi.html",
         "type": 301

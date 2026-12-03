@@ -44,7 +44,7 @@ for(const m of approved){
   ok(/<meta name="robots" content="index,follow">/i.test(h),`robots missing: ${m.brand} ${m.model}`);
   ok(/<h1>[^<]*<\/h1>/i.test(h),`H1 missing: ${m.brand} ${m.model}`);
   ok(h.includes('BreadcrumbList')&&h.includes('Service')&&h.includes('FAQPage'),`schema incomplete: ${m.brand} ${m.model}`);
-  ok(h.includes('/services/car-pdi.html')&&h.includes('/services/car-inspection.html')&&h.includes('/sample-report.html'),`core internal links missing: ${m.brand} ${m.model}`);
+  ok(h.includes('href="/"')&&h.includes('/services/used-car-pdi.html')&&h.includes('/sample-report.html'),`core internal links missing: ${m.brand} ${m.model}`);
   ok(h.includes('/locations/delhi.html')&&h.includes('/locations/gurugram.html')&&h.includes('/locations/noida.html'),`location links missing: ${m.brand} ${m.model}`);
   ok(!/href="[^"]*\/\/[^"]*"/.test(h.replace(/https?:\/\/[^"]+/g,'')),`double-slash internal URL found: ${m.brand} ${m.model}`);
   if(m.demandValidation==='used_historical'){
