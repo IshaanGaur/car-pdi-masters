@@ -6268,6 +6268,19 @@ body.location-page .noida-service-grid .service-card a{
   }
 }
 
+/* Homepage real inspection proof — compact placement directly below sample report */
+.homepage-video-proof{padding-top:28px;padding-bottom:34px}
+.homepage-video-proof .inspection-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.homepage-video-proof .inspection-video-card{min-width:0;padding:18px;overflow:hidden}
+.homepage-video-proof .inspection-video-card video{display:block;width:100%;height:auto;max-height:520px;border-radius:14px;background:#000}
+.homepage-video-proof .homepage-video-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.homepage-video-proof .related-card{display:flex;flex-direction:column;gap:5px;text-decoration:none}
+@media(max-width:768px){
+  .homepage-video-proof .inspection-video-grid,.homepage-video-proof .homepage-video-links{grid-template-columns:1fr}
+  .homepage-video-proof{padding-top:20px;padding-bottom:24px}
+  .homepage-video-proof .inspection-video-card{padding:14px}
+}
+ 
 /* Compact real inspection proof cards — shared premium presentation */
 .location-page .inspection-video-grid,
 .service-page .inspection-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}

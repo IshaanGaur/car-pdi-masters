@@ -152,6 +152,24 @@ jobs:
           done
           echo "OK: Delhi locality SEO-intent content and shared CSS verified live"
 
+      - name: Verify real inspection video assets on deployed hosts
+        run: |
+          set -euo pipefail
+          for host in 'https://car-pdi-masters.web.app' 'https://www.carmasters.co.in'; do
+            for asset in 'assets/new-tata-punch-pdi.mp4' 'assets/tata-harrier-ev-pdi.mp4'; do
+              echo "Checking $host/$asset"
+              headers="$(curl -fsSI --retry 5 --retry-delay 2 "$host/$asset")"
+              grep -Eiq '^content-type:[[:space:]]*video/mp4' <<<"$headers" || { echo "ERROR: $asset is not served as video/mp4 on $host"; exit 1; }
+              tmp="$(mktemp)"
+              trap 'rm -f "$tmp"' EXIT
+              curl -fsSL --retry 5 --retry-delay 2 --range 0-31 "$host/$asset" -o "$tmp"
+              test -s "$tmp" || { echo "ERROR: $asset returned an empty response on $host"; exit 1; }
+              rm -f "$tmp"
+              trap - EXIT
+              echo "OK: $asset is reachable and served as video/mp4 on $host"
+            done
+          done
+
       - name: Verify AI access and legacy booking cleanup on deployed hosts
         run: |
           set -euo pipefail
