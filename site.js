@@ -334,7 +334,7 @@
         if(current&&(cars.order.includes(current)||current==='Other')){make.value=current;fillModels()}
       };
       if(window.CPM_CARS) useCarData();
-      else{const sc=document.createElement('script');sc.src='/assets/car-data.js?v=20261203';sc.async=true;sc.onload=useCarData;document.head.appendChild(sc)}
+      else{const sc=document.createElement('script');sc.src='/assets/car-data.js?v=20261203b';sc.async=true;sc.onload=useCarData;document.head.appendChild(sc)}
       document.getElementById('otherModel')?.addEventListener('input',updateVariant);
       variant.addEventListener('change',()=>otherVariantWrap?.classList.toggle('hidden-field',variant.value!=='Other'));
       type?.addEventListener('change',()=>{
