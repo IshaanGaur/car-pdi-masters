@@ -20,7 +20,9 @@ jobs:
       - run: node scripts/generate-brand-model-pages.js
       - run: node scripts/apply-seo-meta.js
       - run: node scripts/add-new-car-pdi-links.js
+      - run: node scripts/add-nearby-area-links.js
       - run: node scripts/unify-layout.js
+      - run: node scripts/minify-css.js
       - name: Check JavaScript syntax
         run: |
           node --check site.js

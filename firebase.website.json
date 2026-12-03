@@ -34,7 +34,9 @@
       "node scripts/generate-brand-model-pages.js",
       "node scripts/apply-seo-meta.js",
       "node scripts/add-new-car-pdi-links.js",
+      "node scripts/add-nearby-area-links.js",
       "node scripts/unify-layout.js",
+      "node scripts/minify-css.js",
       "node scripts/check-website.js"
     ],
     "headers": [

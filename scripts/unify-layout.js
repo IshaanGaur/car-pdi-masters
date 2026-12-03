@@ -117,6 +117,13 @@ for (const f of files) {
 
   html = html.replace(/<footer[\s\S]*?<\/footer>/, FOOTER);
 
+  // Same button wording everywhere.
+  html = html.replace(/<a class="btn ([^"]*)" href="\/payment\.html">(?:Pay &#8377;299 Booking|Pay ₹\d+ Booking|Payment|Payment Options)<\/a>/g,
+    '<a class="btn $1" href="tel:+919971116411">Call 99711 16411</a>');
+  html = html.replace(/(<a class="btn[^"]*"[^>]*>)\s*(?:Call Now: 99711 16411|Call to Book: 99711 16411|Call to Book|📞 Call 99711 16411)\s*</g, '$1Call 99711 16411<');
+  html = html.replace(/(<a class="btn[^"]*"[^>]*>)\s*(?:💬 WhatsApp Instant Inquiry|💬 WhatsApp Inquiry|Enquire on WhatsApp →|WhatsApp Inquiry)\s*</g, '$1Enquire on WhatsApp<');
+  html = html.replace(/(<a class="btn[^"]*"[^>]*>)\s*(?:Book Online|Start Booking|Book Your Inspection)\s*</g, '$1Book Inspection<');
+
   // Page-type classes for the shared layout rules in style.css.
   if (f.startsWith('blog/')) html = html.replace(/<body(?![^>]*article-page)([^>]*)>/, (m, a) => /class="/.test(a) ? m.replace('class="', 'class="article-page ') : `<body class="article-page"${a}>`);
   if (f.startsWith('car-pdi/')) html = html.replace(/<body(?![^>]*model-page)([^>]*)>/, (m, a) => /class="/.test(a) ? m.replace('class="', 'class="model-page ') : `<body class="model-page"${a}>`);

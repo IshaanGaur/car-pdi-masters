@@ -6553,3 +6553,108 @@ html body .faq-grid > :last-child:nth-child(odd){
     text-overflow:clip !important;
   }
 }
+
+/* =========================================================
+   PREMIUM NAVY THEME (whole site)
+   The first screen is navy; every section and card below now
+   uses the same navy family so the site feels like one brand.
+   ========================================================= */
+:root{
+  --cpm-page:#061229;
+  --cpm-section:#081a38;
+  --cpm-section-soft:#0b2046;
+  --cpm-card:#0f2652;
+  --cpm-card-2:#0c1f45;
+  --cpm-line:rgba(120,170,255,.20);
+  --cpm-text:#c9d6ea;
+  --cpm-muted:#9fb3d1;
+  --cpm-head:#ffffff;
+  --cpm-accent:#5cb4ff;
+  --cpm-link:#7cc4ff;
+}
+html body:not(#cpm-a){background:var(--cpm-page) !important;color:var(--cpm-text)}
+html body:not(#cpm-a):not(#cpm-b) main,html body:not(#cpm-a):not(#cpm-b) .booking-section{background:var(--cpm-page) !important}
+
+/* Sections */
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(section,.booking-box):not(.hero):not(.service-hero):not(.brands-section),
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) .section:not(.hero),
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) .service-section{
+  background:var(--cpm-section) !important;
+  background-image:none !important;
+}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) section.soft:not(.hero),
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) .section.soft,
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) .service-section.soft{
+  background:var(--cpm-section-soft) !important;
+}
+html body:not(#cpm-a) .brands-section{background:var(--cpm-section) !important}
+
+/* Cards */
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(.coverage-card,.related-card,.area-card,.service-card,.resource-card,.faq-item,.location-service-card,.glance-card,.payment-card,.process-card,.cpm-checkpoint-card,.plan-card,.city-card,.about-card,.about-points,.contact-box,.benefit,.local-checks,.glance-faq,.plan-tabs,.booking-box,.new-car-pdi-link, .seo-intent,.city-chip,.city-card-kicker,.city-card-link,details,.service-card-body),
+html body.article-page main .container.narrow,
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) .booking-price > div,
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) .plan-picker label{
+  background:linear-gradient(180deg,var(--cpm-card) 0%,var(--cpm-card-2) 100%) !important;
+  border:1px solid var(--cpm-line) !important;
+  box-shadow:0 10px 28px rgba(0,0,0,.25) !important;
+}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) details > summary,
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) details > p{background:transparent !important}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) .plan-picker label:has(input:checked){
+  border-color:var(--cpm-accent) !important;
+  box-shadow:0 0 0 2px rgba(92,180,255,.35) !important;
+}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) .plan-picker label.plan-unavailable{opacity:.45}
+
+/* Image areas inside cards stay neutral */
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(.service-photo,.cpm-checkpoint-photo){background:#0a1a38 !important}
+
+/* Text */
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(section,.booking-box):not(.hero) :is(h1,h2,h3,h4,h5,h6),
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(.coverage-card,.related-card,.area-card,.service-card,.resource-card,.location-service-card,.plan-card,.city-card,.about-card,.process-card,.cpm-checkpoint-card,.glance-card,.booking-box) :is(h2,h3,h4,strong,b){
+  color:var(--cpm-head) !important;
+}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(section,.booking-box):not(.hero) :is(p,li,dd,dt,td,th,summary,label,small,figcaption,blockquote,address){
+  color:var(--cpm-text) !important;
+}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(section,.booking-box):not(.hero) :is(strong,b){color:#fff !important}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(section,.booking-box):not(.hero) a:not(.btn):not(.brand-card){color:var(--cpm-link) !important}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(section,.booking-box):not(.hero) :is(.eyebrow,.kicker){color:var(--cpm-accent) !important}
+
+/* Buttons on navy */
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(section,.booking-box):not(.hero) .btn-outline,
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(section,.booking-box):not(.hero) .btn-secondary{
+  background:transparent !important;
+  color:#fff !important;
+  border:1px solid rgba(255,255,255,.45) !important;
+}
+
+/* Forms on navy */
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(input,select,textarea){
+  background:#0a1c3d !important;
+  color:#fff !important;
+  border:1px solid rgba(140,185,255,.30) !important;
+}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(input,textarea)::placeholder{color:#8aa0bf !important}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) select option{color:#0b1d3d;background:#fff}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) input[type="radio"],html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) input[type="checkbox"]{accent-color:var(--cpm-accent)}
+
+/* Tables */
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) table{background:transparent !important}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(td,th){background:transparent !important;border-color:var(--cpm-line) !important}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) thead th{color:#fff !important}
+
+/* Brand strip heading on navy; logo tiles stay light so logos are readable */
+html body:not(#cpm-a) .brands-head h2{color:#fff !important}
+html body:not(#cpm-a) .brands-head p{color:var(--cpm-muted) !important}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(section,.booking-box):not(.hero) :is(span,legend,em,i,cite,video,div):not(.btn):not(.btn *){color:var(--cpm-text) !important}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(section,.booking-box):not(.hero) :is(.tag,.service-number,.location-kicker,.city-card-kicker,.cpm-checkpoint-number,.about-kicker,.new-only,.used-only,.card-link,.resource-card > span:first-child,.process-card > span,.related-card > span,.area-card > span){color:var(--cpm-accent) !important}
+html body:not(#cpm-a):not(#cpm-b) :is(main,.booking-section) :is(section,.booking-box):not(.hero) :is(h3 > a,.booking-price strong,small > span){color:#fff !important}
+html body:not(#cpm-a):not(#cpm-b) main .plan-tabs button:not(.active):not([aria-selected="true"]){color:var(--cpm-text) !important;background:transparent !important}
+html body:not(#cpm-a):not(#cpm-b) main :is(.service-card,.city-card){color:var(--cpm-text) !important}
+html body:not(#cpm-a):not(#cpm-b) main .city-card h3 a{color:#fff !important;background:transparent !important}
+/* Card grids never squeeze cards into thin columns on phones */
+html body:not(#cpm-a):not(#cpm-b) :is(.related-grid,.coverage-grid,.area-grid,.grid3,.resource-grid,.location-service-grid,.delhi-service-grid) > *{min-width:min(100%,250px) !important}
+@media (max-width:640px){
+  html body:not(#cpm-a):not(#cpm-b) :is(.related-grid,.coverage-grid,.grid3,.resource-grid,.location-service-grid,.delhi-service-grid) > *{flex-basis:100% !important}
+}
