@@ -59,7 +59,9 @@
     },
     "evCarPdi": {
       "name": "EV Car PDI",
-      "price": 2499,
+      "price": 2999,
+      "bookingAmount": 499,
+      "balanceAmount": 2500,
       "active": true
     }
   },
