@@ -1237,14 +1237,6 @@
     <form class="booking-form" onsubmit="return CPM_SUBMIT_BOOKING(event)">
       <label><span>Customer Name *</span><input id="name" autocomplete="name" placeholder="Your name" required></label>
       <label><span>Mobile Number *</span><input id="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp / mobile number" required></label>
-      <fieldset class="plan-picker full" data-plan-picker>
-        <legend>Inspection Plan *</legend>
-        <label data-plan-option="standard"><input type="radio" name="plan" value="standard-pdi" checked><span><b>Standard PDI</b><small><span data-price="standard">₹1,499</span> · booking <span data-price="standard-booking">₹499</span></small></span></label>
-        <label data-plan-option="comprehensive"><input type="radio" name="plan" value="comprehensive-360-pdi"><span><b>Comprehensive 360° PDI</b><small><span data-price="comprehensive">₹2,499</span> · booking <span data-price="comprehensive-booking">₹499</span></small></span></label>
-        <label data-plan-option="ev-package"><input type="radio" name="plan" value="ev-car-pdi"><span><b>EV Car PDI</b><small><span data-price="ev-service">₹2,999</span> · booking <span data-price="ev-booking">₹499</span></small></span></label>
-        <label data-plan-option="luxury"><input type="radio" name="plan" value="luxury-car-pdi"><span><b>Luxury Car PDI</b><small><span data-price="luxury-service">₹4,999</span> · booking <span data-price="luxury-booking">₹1,999</span></small></span></label>
-        <a class="plan-picker-link" href="#pricing">What's included in each plan?</a>
-      </fieldset>
       <label><span>Inspection Type *</span><select id="type" required><option value="">Select inspection type</option><option>New Car PDI</option><option>New Car Inspection</option><option>Used Car PDI</option><option>Used Car Inspection</option><option>Pre-Purchase Car Inspection</option><option>Luxury Car PDI</option><option>EV Car PDI</option></select></label>
       <label><span>Inspection Location *</span><select id="location" required><option value="">Loading active locations…</option></select></label>
       <p class="form-msg full" id="locationMsg">Loading active locations…</p>
@@ -1255,6 +1247,15 @@
       <label><span>Variant (Optional)</span><select id="variant"><option value="">Select variant if known</option><option>Other</option></select></label>
       <label id="otherVariantWrap" class="hidden-field"><span>Other Variant (Optional)</span><input id="otherVariant" placeholder="Enter variant if known"></label>
       <label id="registrationWrap" class="full hidden-field"><span>Registration Number</span><input id="registrationNumber" placeholder="Registration number"></label>
+      <fieldset class="plan-picker full" data-plan-picker>
+        <legend>Inspection Plan *</legend>
+        <label data-plan-option="standard"><input type="radio" name="plan" value="standard-pdi" checked><span><b>Standard PDI</b><small><span data-price="standard">₹1,499</span> · booking <span data-price="standard-booking">₹499</span></small></span></label>
+        <label data-plan-option="comprehensive"><input type="radio" name="plan" value="comprehensive-360-pdi"><span><b>Comprehensive 360° PDI</b><small><span data-price="comprehensive">₹2,499</span> · booking <span data-price="comprehensive-booking">₹499</span></small></span></label>
+        <label data-plan-option="ev-package"><input type="radio" name="plan" value="ev-car-pdi"><span><b>EV Car PDI</b><small><span data-price="ev-service">₹2,999</span> · booking <span data-price="ev-booking">₹499</span></small></span></label>
+        <label data-plan-option="luxury"><input type="radio" name="plan" value="luxury-car-pdi"><span><b>Luxury Car PDI</b><small><span data-price="luxury-service">₹4,999</span> · booking <span data-price="luxury-booking">₹1,999</span></small></span></label>
+        <a class="plan-picker-link" href="#pricing">What's included in each plan?</a>
+      </fieldset>
+      <p class="form-msg full car-package-note" id="carPackageNote" hidden></p>
       <label class="full"><span>Inspection Address (Optional)</span><input id="address" placeholder="Inspection address, if available"></label>
       <label class="date-field">
   <span>Preferred Date *</span>
