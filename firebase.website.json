@@ -24,6 +24,7 @@
       "config/cms-import*.json",
       "assets/cpm-favicon-test*",
       "DEPLOY-WEBSITE.md",
+      "CLAUDE.md",
       "*-CHANGELOG-*.txt",
       "*-audit-*.txt",
       "_*.ps1"
