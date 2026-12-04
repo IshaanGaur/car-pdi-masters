@@ -23,8 +23,8 @@ const OVERRIDES = {
     description: 'New car PDI in Delhi NCR before delivery: 300+ checks, paint thickness readings, OBD scan and a photo report from ₹1,499. Call 99711 16411.'
   },
   'services/used-car-pdi.html': {
-    title: 'Used Car PDI in Delhi NCR | PDI for Used Car from ₹1,499',
-    description: 'Used car PDI before you pay the seller: accident and repaint check with a paint gauge, OBD scan, 300+ points and a same-day photo report. From ₹1,499.'
+    title: 'Used Car Inspection & PDI in Delhi NCR | From ₹1,499',
+    description: 'Used car inspection in Delhi NCR before you pay the seller: accident and repaint check with a paint gauge, OBD scan, 300+ points and a same-day report.'
   },
   'services/ev-car-pdi.html': {
     title: 'EV Car PDI in Delhi NCR | PDI for Electric Car Delivery',
