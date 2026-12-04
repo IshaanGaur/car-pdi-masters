@@ -61,7 +61,9 @@ Known harmless results:
   - "car pdi service" (position 6) and "new car pdi service near me" (position 5) get impressions but almost no clicks.
   - Locality pages already rank in the top 3.
   - "<model> pdi checklist" searches appear (XUV 7XO, Sierra, XEV 9S).
+- Done 2026-12-04:
+  1. Delhi and Gurgaon pages strengthened for the head terms (price and why-us sections, descriptive anchors site-wide).
+  2. New titles and descriptions for the home, Delhi, Gurgaon and Used Car PDI pages. These are in `scripts/apply-seo-meta.js`, which overrides page titles at build.
 - Next SEO steps:
-  1. Strengthen the Delhi and Gurugram pages for the head terms.
-  2. Improve titles and descriptions for queries that rank in the top 10 but get no clicks.
-  3. Add PDI checklist content to model pages.
+  1. Add PDI checklist content to model pages ("<model> pdi checklist" searches).
+  2. Re-check the positions and CTR of the step 1 and step 2 queries in GSC after 2–4 weeks.

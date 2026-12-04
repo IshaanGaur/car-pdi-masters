@@ -6,13 +6,25 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
 const OVERRIDES = {
+  'index.html': {
+    title: 'Car PDI Service in Delhi NCR | New & Used Car from ₹1,499',
+    description: 'Independent car PDI at the dealer, stockyard or your home in Delhi, Gurgaon & Noida. 300+ checks, paint thickness, OBD scan, same-day photo report.'
+  },
+  'locations/delhi.html': {
+    title: 'Car PDI Service in Delhi | New & Used Car PDI from ₹1,499',
+    description: 'PDI service in Delhi at the dealer, stockyard or your home. 300+ checks, paint thickness, OBD scan and a same-day photo report. ₹1,499 incl. GST.'
+  },
+  'locations/gurugram.html': {
+    title: 'Car PDI Service in Gurgaon | New & Used Car from ₹1,499',
+    description: 'PDI in Gurgaon at the showroom, stockyard or your home: Golf Course Rd, Sohna Rd, DLF, NH-48. 300+ checks, paint thickness, OBD scan. From ₹1,499.'
+  },
   'services/new-car-pdi.html': {
     title: 'New Car PDI in Delhi NCR | PDI for New Car from ₹1,499',
     description: 'New car PDI in Delhi NCR before delivery: 300+ checks, paint thickness readings, OBD scan and a photo report from ₹1,499. Call 99711 16411.'
   },
   'services/used-car-pdi.html': {
     title: 'Used Car PDI in Delhi NCR | PDI for Used Car from ₹1,499',
-    description: 'Used car PDI in Delhi NCR before you pay: 300+ checks, paint thickness for accident repairs, OBD scan and a photo report. Call 99711 16411.'
+    description: 'Used car PDI before you pay the seller: accident and repaint check with a paint gauge, OBD scan, 300+ points and a same-day photo report. From ₹1,499.'
   },
   'services/ev-car-pdi.html': {
     title: 'EV Car PDI in Delhi NCR | PDI for Electric Car Delivery',
