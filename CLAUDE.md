@@ -7,6 +7,7 @@ Read this first. It replaces re-exploring the repo at the start of a session.
 - Standing approval: if a change is clearly valuable, make it, open a PR, merge it and let it deploy. Don't ask again each time.
 - Goal: rank #1 for car PDI searches in Delhi NCR, a premium professional site, more bookings.
 - Work in small shippable steps (branch → PR → merge → deploy → verify live), so a usage limit never leaves work half-done.
+- Experience claim: "5,000+ cars inspected" and "inspecting cars since 2018". Never write "10+ years".
 - Phone is always 99711 16411. "Book" buttons go to `/#booking`. See `DEPLOY-WEBSITE.md`. Never edit `scripts/check-website.js` just to make it pass.
 
 ## Site and deploy
