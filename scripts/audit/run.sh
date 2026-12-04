@@ -26,6 +26,7 @@ A="$REPO/scripts/audit"
 echo "== JS errors / horizontal overflow (390px)"; node "$A/errors.js" "$OUT/pages.txt" | tail -3
 echo "== Low-contrast text"; node "$A/contrast.js" "$OUT/pages.txt" | head -15
 echo "== Light (white) cards left"; node "$A/light-cards.js" "$OUT/pages.txt" | head -15
+echo "== Blue text inside cards"; node "$A/blue-text.js" "$OUT/pages.txt" | head -15
 echo "== Squeezed cards on phones"; node "$A/narrow-cards.js" "$OUT/pages.txt" | head -15
 echo "== Big empty gaps, desktop"; node "$A/spacing.js" "$OUT/pages.txt" 1366 | awk '$3>190' | grep -v 'before footer' | head -15
 echo "== Big empty gaps, phone"; node "$A/spacing.js" "$OUT/pages.txt" 390 | awk '$3>160' | grep -v 'before footer' | head -15

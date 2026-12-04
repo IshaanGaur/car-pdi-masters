@@ -64,6 +64,7 @@ Known harmless results:
 - Done 2026-12-04:
   1. Delhi and Gurgaon pages strengthened for the head terms (price and why-us sections, descriptive anchors site-wide).
   2. New titles and descriptions for the home, Delhi, Gurgaon and Used Car PDI pages. These are in `scripts/apply-seo-meta.js`, which overrides page titles at build.
+  3. Model pages have a 10-step "<Model> PDI Checklist" section and FAQs on the checklist and the price (the price follows the booking-form package from `assets/car-data.js`). Titles read "<Model> PDI Checklist & Inspection in Delhi NCR".
+- Design rule: text inside cards is white or light grey, never blue. `scripts/audit/blue-text.js` checks this.
 - Next SEO steps:
-  1. Add PDI checklist content to model pages ("<model> pdi checklist" searches).
-  2. Re-check the positions and CTR of the step 1 and step 2 queries in GSC after 2–4 weeks.
+  1. Re-check the positions and CTR of the step 1 and step 2 queries in GSC after 2–4 weeks.
