@@ -181,7 +181,7 @@ jobs:
               grep -Eiq "User-agent[[:space:]]*:[[:space:]]*$bot" <<<"$robots" || { echo "ERROR: $bot missing from robots.txt on $host"; exit 1; }
             done
             grep -Fq '5,000+ cars inspected' <<<"$llms" || { echo "ERROR: llms.txt trust signal missing on $host"; exit 1; }
-            grep -Fq '10+ years of inspection experience' <<<"$llms" || { echo "ERROR: llms.txt experience signal missing on $host"; exit 1; }
+            grep -Fq 'inspecting cars since 2018' <<<"$llms" || { echo "ERROR: llms.txt experience signal missing on $host"; exit 1; }
             grep -Fq '300+ checkpoints' <<<"$llms" || { echo "ERROR: llms.txt checkpoint signal missing on $host"; exit 1; }
 
             for path in '' 'services/new-car-pdi.html' 'locations/gurugram.html'; do

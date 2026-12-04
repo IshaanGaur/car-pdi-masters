@@ -215,7 +215,7 @@ for (const bot of ['OAI-SearchBot','Google-Extended','Claude-SearchBot','Perplex
     problems.push('robots.txt: explicit AI/search crawler allow missing for ' + bot);
   }
 }
-if (!/5,000\+/.test(read('llms.txt')) || !/10\+ years/.test(read('llms.txt')) || !/300\+ checkpoints/.test(read('llms.txt'))) {
+if (!/5,000\+/.test(read('llms.txt')) || !/since 2018/.test(read('llms.txt')) || !/300\+ checkpoints/.test(read('llms.txt'))) {
   problems.push('llms.txt: core factual trust signals are incomplete');
 }
 for (const file of walkHtml(root)) {
