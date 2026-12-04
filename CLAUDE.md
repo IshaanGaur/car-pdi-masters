@@ -1,0 +1,67 @@
+# Car PDI Masters website — notes for Claude
+
+Read this first. It replaces re-exploring the repo at the start of a session.
+
+## Owner and how to work
+- Owner writes Hinglish; reply in Hinglish, short and plain.
+- Standing approval: if a change is clearly valuable, make it, open a PR, merge it and let it deploy. Don't ask again each time.
+- Goal: rank #1 for car PDI searches in Delhi NCR, a premium professional site, more bookings.
+- Work in small shippable steps (branch → PR → merge → deploy → verify live), so a usage limit never leaves work half-done.
+- Phone is always 99711 16411. "Book" buttons go to `/#booking`. See `DEPLOY-WEBSITE.md`. Never edit `scripts/check-website.js` just to make it pass.
+
+## Site and deploy
+- Static site on Firebase Hosting, www.carmasters.co.in. Repo IshaanGaur/car-pdi-masters, branch `main`.
+- Merging to `main` runs `.github/workflows/deploy-website.yml`: build chain, deploy, live checks, then IndexNow submit of every sitemap URL.
+- Build chain (`firebase.website.json` predeploy, mirrored in `.github/workflows/check-website.yml`):
+  `enhance-seo-pages → generate-brand-model-pages → apply-seo-meta → add-new-car-pdi-links → add-nearby-area-links → unify-layout → minify-css → check-website`.
+  - `generate-brand-model-pages.js` writes `car-pdi/**` (127 model pages + brand hubs, not in git) and the model part of `sitemap.xml`.
+  - `unify-layout.js` replaces every page's header, contact strip and footer and normalises button wording. Edit the footer and nav there, not in the pages.
+  - `add-nearby-area-links.js` adds "Nearby areas" links to Delhi and Gurugram locality pages.
+  - `minify-css.js` minifies `style.css` only at deploy. The readable source stays in git.
+- PRs: GraphQL is blocked, so use the REST API:
+  - Create: `gh api repos/IshaanGaur/car-pdi-masters/pulls -f title=… -f head=BR -f base=main -F body=@file`
+  - Merge: `gh api -X PUT repos/IshaanGaur/car-pdi-masters/pulls/N/merge -f merge_method=merge`
+  - Deploy status: `gh api "repos/IshaanGaur/car-pdi-masters/actions/workflows/deploy-website.yml/runs?branch=main&per_page=1"`
+
+## Prices (GST included)
+- Standard PDI ₹1,499 (book ₹499, balance ₹1,000).
+- Comprehensive 360° PDI ₹2,499 (book ₹499, balance ₹2,000).
+- EV Car PDI ₹2,999 (book ₹499, balance ₹2,500).
+- Luxury Car PDI ₹4,999 (book ₹1,999, balance ₹3,000).
+
+The source of truth is Firestore `pricing/current`, edited in the admin panel (car-pdi-masters-admin.web.app). `site.js` fills every `data-price="…"` element from it, and `config/pricing.json` is the fallback. Price page: `/car-pdi-price.html`.
+
+## Booking form
+- The form is injected by `site.js`.
+- Car make, model and variant come from `assets/car-data.js` (luxury makes and models with flag 2 → Luxury plan; EV models with flag 1 → EV plan).
+- `enforceCarPackage()` locks the plan to suit the chosen car.
+
+## Design
+- One navy theme on every page. The theme, spacing and grid layers are at the end of `style.css`, scoped with `html body:not(#cpm-a):not(#cpm-b)` so they win over older rules.
+- Don't add light or white cards.
+- Sections use 56px padding (40px on phones).
+
+## Checking changes
+`bash scripts/audit/run.sh /some/tmp/dir` builds a temp copy exactly like the deploy, serves it and audits every page. It checks:
+- JS errors and horizontal overflow
+- low-contrast text
+- leftover white cards
+- squeezed cards on phones
+- big empty gaps
+
+Known harmless results:
+- the Shalimar Bagh whitespace text node
+- the booking-section gap of about 205px
+- "before footer", which is the brand logo strip
+
+## SEO data
+- Google Search Console is connected through the Windsor.ai MCP: connector `searchconsole`, account `https://www.carmasters.co.in/`. The free plan only gives the last 30 days, so use `date_preset: last_28d`.
+- Findings from 2026-12-04 (28 days):
+  - Big Delhi and Gurugram head terms rank at positions 25–40: "car pdi service in delhi" (301 impressions), "new car pdi" (226), "pdi in delhi" (214), "car pdi gurgaon" (118).
+  - "car pdi service" (position 6) and "new car pdi service near me" (position 5) get impressions but almost no clicks.
+  - Locality pages already rank in the top 3.
+  - "<model> pdi checklist" searches appear (XUV 7XO, Sierra, XEV 9S).
+- Next SEO steps:
+  1. Strengthen the Delhi and Gurugram pages for the head terms.
+  2. Improve titles and descriptions for queries that rank in the top 10 but get no clicks.
+  3. Add PDI checklist content to model pages.
