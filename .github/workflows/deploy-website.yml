@@ -225,3 +225,15 @@ jobs:
             fi
             echo "OK: $host serves the new Sohna Road SEO page"
           done
+
+      - name: Tell Bing and other IndexNow search engines about updated pages
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          key='ce0d62d2dc3d601863ccd8831bc10186'
+          curl -fsS "https://www.carmasters.co.in/$key.txt" | grep -Fq "$key" || { echo "IndexNow key file is not live yet"; exit 1; }
+          urls="$(curl -fsSL https://www.carmasters.co.in/sitemap.xml | grep -oE '<loc>[^<]+</loc>' | sed -E 's#</?loc>##g' | jq -R . | jq -s .)"
+          payload="$(jq -n --arg key "$key" --argjson urls "$urls" '{host:"www.carmasters.co.in",key:$key,keyLocation:("https://www.carmasters.co.in/"+$key+".txt"),urlList:$urls}')"
+          code="$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$payload")"
+          echo "IndexNow response: $code for $(jq length <<<"$urls") URLs"
+          case "$code" in 200|202) ;; *) exit 1;; esac
