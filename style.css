@@ -6731,3 +6731,10 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-more a{color:#fff!importan
 .case-photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
 .case-photo figcaption{font-size:.9rem;margin-top:6px;color:#b8c8e2}
 @media (max-width:640px){.case-photos{grid-template-columns:1fr}}
+
+/* SAMPLE REPORT THUMBNAILS */
+.report-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px auto 0;max-width:820px}
+.report-thumb{display:block;text-decoration:none}
+.report-thumb img{width:100%;height:auto;border-radius:10px;border:1px solid rgba(120,170,255,.25);display:block}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .report-thumb span{display:block;margin-top:6px;font-size:.9rem;color:#b8c8e2;text-align:center}
+@media (max-width:640px){.report-thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .report-thumb span{font-size:.75rem}}

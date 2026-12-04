@@ -12,7 +12,7 @@ const OVERRIDES = {
   },
   'locations/delhi.html': {
     title: 'Car PDI Service in Delhi | New & Used Car PDI from ₹1,499',
-    description: 'PDI service in Delhi at the dealer, stockyard or your home. 300+ checks, paint thickness, OBD scan and a same-day photo report. ₹1,499 incl. GST.'
+    description: 'Car PDI and car inspection service in Delhi at the dealer, seller or your home. 300+ checks, paint thickness, OBD scan, same-day report. ₹1,499 incl. GST.'
   },
   'locations/gurugram.html': {
     title: 'Car PDI Service in Gurgaon | New & Used Car from ₹1,499',
