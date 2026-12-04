@@ -18,7 +18,7 @@ Read this first. It replaces re-exploring the repo at the start of a session.
   - `generate-brand-model-pages.js` writes `car-pdi/**` (127 model pages + brand hubs, not in git) and the model part of `sitemap.xml`.
   - `unify-layout.js` replaces every page's header, contact strip and footer and normalises button wording. Edit the footer and nav there, not in the pages.
   - `add-nearby-area-links.js` adds "Nearby areas" links to Delhi and Gurugram locality pages.
-  - `minify-css.js` minifies `style.css` only at deploy. The readable source stays in git.
+  - `minify-css.js` minifies `style.css` only at deploy. The readable source stays in git. It always writes to the repo next to the script, so never run it by hand; use `scripts/audit/run.sh`, which builds in a temp copy.
 - PRs: GraphQL is blocked, so use the REST API:
   - Create: `gh api repos/IshaanGaur/car-pdi-masters/pulls -f title=… -f head=BR -f base=main -F body=@file`
   - Merge: `gh api -X PUT repos/IshaanGaur/car-pdi-masters/pulls/N/merge -f merge_method=merge`
@@ -49,6 +49,8 @@ The source of truth is Firestore `pricing/current`, edited in the admin panel (c
 - leftover white cards
 - squeezed cards on phones
 - big empty gaps
+
+- PDF links must have `target="_blank"` (check-website.js enforces it).
 
 Known harmless results:
 - the Shalimar Bagh whitespace text node
