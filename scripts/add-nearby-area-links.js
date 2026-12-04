@@ -31,7 +31,7 @@ for (const c of CITIES) {
       for (const j of [i + d, i - d]) if (j >= 0 && j < list.length && near.length < 8) near.push(list[j]);
     }
     const cards = near.map(([s, l]) => `<a class="related-card" href="/locations/${c.dir}/${s}.html"><strong>Car PDI in ${l}</strong><span>${l}, ${c.name} →</span></a>`).join('') +
-      `<a class="related-card" href="/${c.hub}"><strong>All ${c.name} areas</strong><span>Car PDI across ${c.name} →</span></a>`;
+      `<a class="related-card" href="/${c.hub}"><strong>Car PDI Service in ${c.dir === 'gurugram' ? 'Gurgaon' : c.name}</strong><span>All ${c.name} areas →</span></a>`;
     const block = `<section class="section" id="nearby-areas"><div class="container"><div class="section-head"><div class="eyebrow dark">NEARBY AREAS</div><h2>Car PDI in areas near ${seen.get(slug)}</h2><p>We also inspect new and used cars in these nearby ${c.name} areas.</p></div><div class="related-grid">${cards}</div></div></section>`;
     const before = html;
     html = html.replace(/<section class="section" id="nearby-areas">[\s\S]*?<\/section>/, '');

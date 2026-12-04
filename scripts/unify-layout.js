@@ -60,8 +60,8 @@ const FOOTER = '<footer><div class="container footergrid">' +
   '<li><a href="/car-pdi/">Car PDI by Brand &amp; Model</a></li>' +
   '</ul></div>' +
   '<div><h4>Locations</h4><ul class="footer-links">' +
-  '<li><a href="/locations/delhi.html">Car PDI in Delhi</a></li>' +
-  '<li><a href="/locations/gurugram.html">Car PDI in Gurugram</a></li>' +
+  '<li><a href="/locations/delhi.html">Car PDI Service in Delhi</a></li>' +
+  '<li><a href="/locations/gurugram.html">Car PDI Service in Gurgaon</a></li>' +
   '<li><a href="/locations/noida.html">Car PDI in Noida</a></li>' +
   '<li><a href="/locations/greater-noida.html">Car PDI in Greater Noida</a></li>' +
   '<li><a href="/locations/ghaziabad.html">Car PDI in Ghaziabad</a></li>' +
