@@ -6714,3 +6714,13 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main .pdi-checklist li{line-height
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main .checklist-box h3{margin:18px 0 8px}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main .city-card-kicker{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main .checklist-box p a{text-decoration:underline;text-underline-offset:3px}
+
+/* GOOGLE REVIEWS (real reviews, quoted word for word) */
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:1100px){html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-grid{grid-template-columns:1fr}}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-grid > .review-card{width:auto;max-width:none;min-width:0}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-card .review-stars{color:#f5b301!important;letter-spacing:2px;font-size:1.05rem;margin:0 0 8px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-card h3{margin:12px 0 2px;font-size:1rem}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-more{margin-top:18px;text-align:center}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-more a{color:#fff!important;text-decoration:underline;font-weight:600}
