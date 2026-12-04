@@ -16,7 +16,7 @@ const OVERRIDES = {
   },
   'locations/gurugram.html': {
     title: 'Car PDI Service in Gurgaon | New & Used Car from ₹1,499',
-    description: 'PDI in Gurgaon at the showroom, stockyard or your home: Golf Course Rd, Sohna Rd, DLF, NH-48. 300+ checks, paint thickness, OBD scan. From ₹1,499.'
+    description: 'Car PDI and car inspection in Gurgaon at the showroom, seller or your home: Golf Course Rd, Sohna Rd, DLF. 300+ checks, paint gauge, OBD scan. From ₹1,499.'
   },
   'services/new-car-pdi.html': {
     title: 'New Car PDI in Delhi NCR | PDI for New Car from ₹1,499',
