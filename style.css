@@ -6687,3 +6687,8 @@ html body:not(#cpm-a):not(#cpm-b) main > section.hero:not(:has(.hero-panel,.hero
 /* Cards with very different text lengths do not stretch into empty boxes */
 html body.model-page:not(#cpm-a) main .coverage-grid{align-items:flex-start !important}
 @media (max-width:640px){html body:not(#cpm-a) main .faq-grid{align-items:start !important}html body:not(#cpm-a) main .faq-grid > *{height:auto !important;min-height:0 !important}}
+/* Price page: four plans as a 2 x 2 grid */
+html body:not(#cpm-a):not(#cpm-b) main .price-plans > *{flex-basis:calc(50% - 9px) !important}
+html body:not(#cpm-a):not(#cpm-b) main .price-plans .price-big strong{font-size:32px;color:#fff !important}
+html body:not(#cpm-a):not(#cpm-b) main .price-plans ul{margin:12px 0 18px;padding-left:18px}
+html body:not(#cpm-a):not(#cpm-b) main .table-wrap{overflow-x:auto}
