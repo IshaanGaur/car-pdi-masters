@@ -6692,3 +6692,25 @@ html body:not(#cpm-a):not(#cpm-b) main .price-plans > *{flex-basis:calc(50% - 9p
 html body:not(#cpm-a):not(#cpm-b) main .price-plans .price-big strong{font-size:32px;color:#fff !important}
 html body:not(#cpm-a):not(#cpm-b) main .price-plans ul{margin:12px 0 18px;padding-left:18px}
 html body:not(#cpm-a):not(#cpm-b) main .table-wrap{overflow-x:auto}
+
+/* =========================================================
+   TEXT INSIDE CARDS: white headings and links, light grey text.
+   No blue text on blue cards (blue stays for buttons and section labels).
+   ========================================================= */
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) :is(main,.booking-section) :is(.coverage-card,.related-card,.area-card,.service-card,.resource-card,.faq-item,.location-service-card,.glance-card,.payment-card,.process-card,.cpm-checkpoint-card,.plan-card,.city-card,.about-card,.about-points,.contact-box,.benefit,.local-checks,.glance-faq,.booking-box,.new-car-pdi-link,.seo-intent,.service-card-body,.checklist-box,details) :is(a:not(.btn),h3,h4,strong,b,summary){
+  color:#ffffff !important;
+}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) :is(main,.booking-section) :is(.coverage-card,.related-card,.area-card,.service-card,.resource-card,.faq-item,.location-service-card,.glance-card,.payment-card,.process-card,.cpm-checkpoint-card,.plan-card,.city-card,.about-card,.about-points,.contact-box,.benefit,.local-checks,.glance-faq,.service-card-body,.checklist-box) :is(span,small,.tag,.service-number,.location-kicker,.city-card-kicker,.cpm-checkpoint-number,.about-kicker,.card-link,.new-only,.used-only):not(.btn):not(.btn *){
+  color:#b8c8e2 !important;
+}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main a.city-chip,
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main span.city-chip{color:#ffffff !important}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main a.city-chip:hover{background:#1677ff !important;border-color:#1677ff !important}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main a.city-card-link{color:#ffffff !important;white-space:nowrap}
+/* Checklist on model pages */
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main .checklist-box{padding:24px 26px;border-radius:16px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main .pdi-checklist{margin:0 0 18px;padding-left:22px;display:grid;gap:10px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main .pdi-checklist li{line-height:1.55}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main .checklist-box h3{margin:18px 0 8px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main .city-card-kicker{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) main .checklist-box p a{text-decoration:underline;text-underline-offset:3px}
