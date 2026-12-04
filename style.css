@@ -6724,3 +6724,10 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-card .review-stars{color:#
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-card h3{margin:12px 0 2px;font-size:1rem}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-more{margin-top:18px;text-align:center}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-more a{color:#fff!important;text-decoration:underline;font-weight:600}
+
+/* CASE STUDY PHOTOS */
+.case-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 8px}
+.case-photo{margin:0}
+.case-photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
+.case-photo figcaption{font-size:.9rem;margin-top:6px;color:#b8c8e2}
+@media (max-width:640px){.case-photos{grid-template-columns:1fr}}
