@@ -71,6 +71,7 @@ const FOOTER = '<footer><div class="container footergrid">' +
   '<div><h4>Company</h4><ul class="footer-links">' +
   '<li><a href="/#about">About Us</a></li>' +
   '<li><a href="/#process">How It Works</a></li>' +
+  '<li><a href="/car-pdi-price.html">Car PDI Price</a></li>' +
   '<li><a href="/sample-report.html">Sample Report</a></li>' +
   '<li><a href="/#faq">FAQs</a></li>' +
   '<li><a href="/#contact">Contact</a></li>' +
