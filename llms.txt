@@ -55,6 +55,12 @@
 - Sample inspection report: https://www.carmasters.co.in/sample-report.html
 - The site publishes a sample report so prospective customers can understand the report format and evidence provided.
 
+## Buyer guides
+- Car PDI guide (what PDI is, full form, what it checks): https://www.carmasters.co.in/blog/car-pdi-guide.html
+- How to choose a car PDI service in Delhi (8 checks, dealer PDI vs independent PDI): https://www.carmasters.co.in/blog/how-to-choose-car-pdi-service-delhi.html
+- New car PDI guide: https://www.carmasters.co.in/blog/new-car-pdi-guide.html
+- Used car PDI guide: https://www.carmasters.co.in/blog/used-car-pdi-guide.html
+
 ## Published pricing
 - Standard PDI: ₹1,499
 - Comprehensive 360° PDI: ₹2,499
