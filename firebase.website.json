@@ -97,6 +97,11 @@
     ],
     "redirects": [
       {
+        "source": "/services/pre-purchase-inspection.html",
+        "destination": "/services/used-car-pdi.html",
+        "type": 301
+      },
+      {
         "source": "/services/car-pdi.html",
         "destination": "/",
         "type": 301
