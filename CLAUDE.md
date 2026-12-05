@@ -71,3 +71,11 @@ Known harmless results:
 - Design rule: text inside cards is white or light grey, never blue. `scripts/audit/blue-text.js` checks this.
 - Next SEO steps:
   1. Re-check the positions and CTR of the step 1 and step 2 queries in GSC after 2–4 weeks.
+- Done 2026-12-05:
+  1. Luxury page has a "Recent Luxury Car Inspections" section with real photos (`assets/inspections/`, number plates blurred). Social copies are in `assets/social/`.
+  2. The Car PDI guide has a "PDI meaning: quick answers" block with FAQPage schema.
+  3. New guide `blog/how-to-choose-car-pdi-service-delhi.html` ("best car pdi service in delhi").
+  4. Open Graph tags added to all guides.
+  5. `/services/pre-purchase-inspection.html` now 301s to Used Car PDI.
+- Waiting on the owner: the CPM Google Business Profile review link and the company address (for citations and schema).
+- The backlinks and citations pack was sent to the owner and is deliberately not in this public repo.
