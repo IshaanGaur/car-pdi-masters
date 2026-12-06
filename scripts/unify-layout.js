@@ -50,7 +50,7 @@ function strip(label) {
 const FOOTER = '<footer><div class="container footergrid">' +
   '<div class="footer-about"><a class="brand footer-brand" href="/" aria-label="Car PDI Masters home"><img src="/assets/cpm-logo.png" alt="Car PDI Masters"></a>' +
   '<p>Independent new car PDI, used car PDI, EV car PDI and luxury car inspection across Delhi NCR: Delhi, Gurugram, Noida, Greater Noida, Ghaziabad and Faridabad.</p>' +
-  `<p class="footer-contact"><a href="tel:+919971116411">📞 99711 16411</a><a href="${WA}" target="_blank" rel="noopener">WhatsApp Us</a></p></div>` +
+  `<p class="footer-contact"><a href="tel:+919971116411">📞 99711 16411</a><a href="${WA}" target="_blank" rel="noopener">WhatsApp Us</a><a href="mailto:admin@carmasters.co.in">✉ admin@carmasters.co.in</a></p></div>` +
   '<div><h4>Services</h4><ul class="footer-links">' +
   '<li><a href="/services/new-car-pdi.html">New Car PDI</a></li>' +
   '<li><a href="/services/used-car-pdi.html">Used Car PDI</a></li>' +
