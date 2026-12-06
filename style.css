@@ -6738,3 +6738,13 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .review-more a{color:#fff!importan
 .report-thumb img{width:100%;height:auto;border-radius:10px;border:1px solid rgba(120,170,255,.25);display:block}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .report-thumb span{display:block;margin-top:6px;font-size:.9rem;color:#b8c8e2;text-align:center}
 @media (max-width:640px){.report-thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .report-thumb span{font-size:.75rem}}
+/* Terms acceptance on the payment page, legal links in the footer, and the legal pages */
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .terms-accept{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:4px 0 14px;font-size:.92rem;line-height:1.5;color:#dbe6f7;cursor:pointer}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .terms-accept input{width:20px;height:20px;flex:0 0 20px;margin-top:2px;accent-color:#1264ff}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .terms-accept a{color:#9cc3ff;text-decoration:underline}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) #razorpayPayButton:disabled{opacity:.55;cursor:not-allowed}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .footer-legal{display:block;margin-top:8px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .footer-legal a{color:inherit;text-decoration:underline}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .legal-text h2{font-size:1.25rem;margin:28px 0 10px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .legal-text ul{padding-left:20px;margin:8px 0 12px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .legal-text li{margin:6px 0}

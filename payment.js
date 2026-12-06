@@ -37,8 +37,25 @@
     status.className = `form-msg full${kind ? ` ${kind}` : ''}`;
   };
 
+  const termsBox = document.getElementById('paymentTermsAccept');
+  const termsNote = document.getElementById('paymentTermsNote');
+  const TERMS_VERSION = '2026-12-06';
+  const syncTerms = () => {
+    if (!termsBox) return;
+    if (button.textContent === 'Booking payment verified') return;
+    button.disabled = !termsBox.checked;
+    if (termsNote) termsNote.hidden = termsBox.checked;
+  };
+  termsBox?.addEventListener('change', syncTerms);
+  syncTerms();
+
   button.addEventListener('click', async () => {
     if (button.disabled) return;
+    if (termsBox && !termsBox.checked) {
+      say('Please accept the Terms & Conditions and the Cancellation & Refund Policy to continue.', 'error');
+      termsBox.focus();
+      return;
+    }
     if (!bookingDocId || !bookingId) {
       say('Booking details are missing. Please return to the booking form or contact support.', 'error');
       return;
@@ -81,7 +98,7 @@
         name: 'Car PDI Masters',
         description: order.description || 'Car inspection booking payment',
         prefill: { name: order.customerName || '', contact: order.customerPhone || customerPhone },
-        notes: { bookingId, purpose: 'Booking amount' },
+        notes: { bookingId, purpose: 'Booking amount', terms_accepted: `yes (version ${TERMS_VERSION})` },
         theme: { color: '#1264ff' },
         handler: async (response) => {
           button.textContent = 'Verifying payment…';

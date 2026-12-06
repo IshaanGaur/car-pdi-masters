@@ -77,7 +77,8 @@ const FOOTER = '<footer><div class="container footergrid">' +
   '<li><a href="/#contact">Contact</a></li>' +
   '<li><a href="/#booking">Book Inspection</a></li>' +
   '</ul></div>' +
-  '</div><div class="container footer-bottom">© 2026 Car PDI Masters. All rights reserved. · Serving Delhi NCR</div>' +
+  '</div><div class="container footer-bottom">© 2026 Car PDI Masters. All rights reserved. · Serving Delhi NCR' +
+  '<span class="footer-legal"><a href="/terms-and-conditions.html">Terms &amp; Conditions</a> · <a href="/cancellation-refund-policy.html">Cancellation &amp; Refund Policy</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/contact-us.html">Contact Us</a></span></div>' +
   '<p id="booking-platform-disclosure" class="booking-platform-disclosure">Car PDI Masters carries out the vehicle inspection. Choose an inspection plan, submit your vehicle and appointment details through the website booking form, pay the booking amount securely through Razorpay, and pay the remaining balance before the inspection starts.</p>' +
   '</footer>';
 
