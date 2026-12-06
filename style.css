@@ -6748,3 +6748,9 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .footer-legal a{color:inherit;text
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .legal-text h2{font-size:1.25rem;margin:28px 0 10px}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .legal-text ul{padding-left:20px;margin:8px 0 12px}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .legal-text li{margin:6px 0}
+/* Video watch pages and links to them from embedded videos */
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .video-page-link{display:inline-block;margin-top:10px;font-weight:600;color:#9cc3ff;text-decoration:underline}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .video-watch-player{margin:18px 0 20px;text-align:center}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .video-watch-player video{width:auto;max-width:100%;max-height:78vh;height:auto;border-radius:14px;background:#000}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .video-watch ul{padding-left:20px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .video-watch li{margin:6px 0}
