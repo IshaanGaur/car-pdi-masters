@@ -76,6 +76,7 @@ const FOOTER = '<footer><div class="container footergrid">' +
   '<li><a href="/#faq">FAQs</a></li>' +
   '<li><a href="/#contact">Contact</a></li>' +
   '<li><a href="/#booking">Book Inspection</a></li>' +
+  '<li><a href="https://g.page/r/CRtXvRV6PV_9EBM/review" target="_blank" rel="noopener">Review us on Google</a></li>' +
   '</ul></div>' +
   '</div><div class="container footer-bottom">© 2026 Car PDI Masters. All rights reserved. · Serving Delhi NCR' +
   '<span class="footer-legal"><a href="/terms-and-conditions.html">Terms &amp; Conditions</a> · <a href="/cancellation-refund-policy.html">Cancellation &amp; Refund Policy</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/contact-us.html">Contact Us</a></span></div>' +
