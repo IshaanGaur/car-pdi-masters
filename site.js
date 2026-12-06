@@ -900,7 +900,7 @@
 
     const makeCards=(duplicate)=>brands.map(([name,logo])=>
       '<a class="brand-card" href="/#booking" data-make="'+name+'"'+(duplicate?' tabindex="-1"':'')+'>'+
-      '<img src="/assets/brands/'+logo+'.svg" alt="" height="40" loading="lazy">'+
+      '<img src="/assets/brands/'+logo+'.svg" alt="'+name+' logo" height="40" loading="lazy">'+
       '<span>'+name+'</span></a>'
     ).join('');
 
