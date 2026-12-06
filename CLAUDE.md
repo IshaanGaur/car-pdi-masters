@@ -78,4 +78,5 @@ Known harmless results:
   4. Open Graph tags added to all guides.
   5. `/services/pre-purchase-inspection.html` now 301s to Used Car PDI.
 - Google Business Profile review link: https://g.page/r/CRtXvRV6PV_9EBM/review (in the footer via `unify-layout.js`; the profile URL without `/review` is in the home page `sameAs`).
+- LinkedIn company page: https://www.linkedin.com/company/car-pdi-masters/ (in the home page `sameAs`).
 - The backlinks and citations pack was sent to the owner and is deliberately not in this public repo.
