@@ -77,5 +77,5 @@ Known harmless results:
   3. New guide `blog/how-to-choose-car-pdi-service-delhi.html` ("best car pdi service in delhi").
   4. Open Graph tags added to all guides.
   5. `/services/pre-purchase-inspection.html` now 301s to Used Car PDI.
-- Waiting on the owner: the CPM Google Business Profile review link and the company address (for citations and schema).
+- Google Business Profile review link: https://g.page/r/CRtXvRV6PV_9EBM/review (in the footer via `unify-layout.js`; the profile URL without `/review` is in the home page `sameAs`).
 - The backlinks and citations pack was sent to the owner and is deliberately not in this public repo.
