@@ -86,7 +86,7 @@ const FOOTER = '<footer><div class="container footergrid">' +
 function defaultLabel(f) {
   if (f.startsWith('blog/')) return 'Car Inspection Guides · Delhi NCR';
   if (f.startsWith('car-pdi/')) return 'Car PDI by Brand &amp; Model · Delhi NCR';
-  return 'Delhi NCR Service Area · Delhi, Gurugram &amp; Noida';
+  return 'Delhi NCR Service Area · Delhi, Gurugram, Noida, Greater Noida, Ghaziabad &amp; Faridabad';
 }
 
 function cleanLabel(s) {
