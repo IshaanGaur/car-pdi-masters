@@ -200,7 +200,7 @@ jobs:
         run: |
           set -euo pipefail
           url='locations/gurugram/sohna-road.html'
-          expected_title='Car PDI in Sohna Road, Gurugram | New, Used, Luxury & EV Inspection'
+          expected_title='Car PDI in Sohna Road, Gurugram | New, Used &amp; EV Cars'
           expected_marker='SOHNA-ROAD-DEPLOY-VERIFY'
           old_title='Car PDI on Sohna Road, Gurugram | New Car & Used Car Inspection'
           for host in 'https://car-pdi-masters.web.app' 'https://www.carmasters.co.in'; do
