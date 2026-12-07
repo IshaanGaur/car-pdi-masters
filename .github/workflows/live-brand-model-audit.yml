@@ -157,7 +157,7 @@ jobs:
               echo "$url | canonical or FAQPage schema mismatch" >> audit-output/failures.txt
             fi
 
-            grep -Fq 'name="robots" content="index,follow"' "$body_file" ||
+            grep -Eq 'name="robots" content="index,follow[^"]*"' "$body_file" ||
               echo "$url | missing index,follow" >> audit-output/failures.txt
 
             grep -Fq 'application/ld+json' "$body_file" ||
