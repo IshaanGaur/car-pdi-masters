@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, '..');
 
 const OVERRIDES = {
   'index.html': {
-    title: 'Car PDI Service in Delhi & Gurgaon | New Car PDI from ₹1,999',
+    title: 'Car PDI Service in Delhi & Gurgaon | New & Used Car from ₹1,999',
     description: 'Independent car PDI at the dealer, stockyard or your home in Delhi, Gurgaon & Noida. 300+ checks, paint thickness, OBD scan, same-day photo report.'
   },
   'locations/delhi.html': {
@@ -19,7 +19,7 @@ const OVERRIDES = {
     description: 'Car PDI and car inspection in Gurgaon at the showroom, seller or your home: Golf Course Rd, Sohna Rd, DLF. 300+ checks, paint gauge, OBD scan. From ₹1,999.'
   },
   'services/new-car-pdi.html': {
-    title: 'New Car PDI in Delhi NCR | PDI for New Car from ₹1,999',
+    title: 'New Car PDI Service in Delhi NCR | PDI for New Car ₹1,999',
     description: 'New car PDI in Delhi NCR before delivery: 300+ checks, paint thickness readings, OBD scan and a photo report from ₹1,999. Call 99711 16411.'
   },
   'services/used-car-pdi.html': {
