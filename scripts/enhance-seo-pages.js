@@ -66,7 +66,7 @@ function faqFor(ctx) {
     {q:'What information should I share before arranging ' + s + '?',a:'Share the car make, model, variant, whether it is new or used, the inspection location and your preferred date and time. The team can then confirm the appropriate inspection and appointment availability.'},
     {q:'What is included in the inspection report?',a:'The inspection follows a structured 300+ checkpoint framework where applicable and records observable findings with relevant photo evidence. Paint thickness measurements are taken on applicable panels. OBD scanning is used only where the selected package and vehicle support it.'},
     {q:'How do I book ' + s + '?',a:'Use the website booking form to select the inspection plan and active location, enter your vehicle and appointment details, then pay the booking amount securely through Razorpay. The remaining balance is paid before the inspection starts.'},
-    {q:'How much does a car PDI cost?',a:'The Standard PDI is listed at ₹1,499 and the Comprehensive 360° PDI at ₹2,499. Contact Car PDI Masters to confirm current package inclusions, availability and appointment details.'}
+    {q:'How much does a car PDI cost?',a:'The Standard PDI is listed at ₹1,999 and the Comprehensive 360° PDI at ₹2,499. Contact Car PDI Masters to confirm current package inclusions, availability and appointment details.'}
   ];
   if (/New Car/.test(s)) f[0].a = 'Share the make, model, variant, dealership or delivery location and expected delivery date. The team will confirm availability for a pre-delivery inspection before you accept the vehicle.';
   if (/Used Car|Pre-Purchase/.test(s)) f[0].a = 'Share the make, model, variant, seller or vehicle location and preferred inspection time. The inspection is arranged before you finalise the purchase, subject to access and appointment confirmation.';
@@ -112,7 +112,7 @@ function updateJsonLd(html, ctx) {
           node.offers = /Luxury Car PDI/i.test(String(node.name||ctx.service||'')) ? [
             {'@type':'Offer',name:'Luxury Car PDI — Advance Package',price:'4999',priceCurrency:'INR',availability:'https://schema.org/InStock',url:SITE+'/services/luxury-car-pdi.html'}
           ] : [
-            {'@type':'Offer',name:'Standard PDI',price:'1499',priceCurrency:'INR',availability:'https://schema.org/InStock',url:SITE+'/#pricing'},
+            {'@type':'Offer',name:'Standard PDI',price:'1999',priceCurrency:'INR',availability:'https://schema.org/InStock',url:SITE+'/#pricing'},
             {'@type':'Offer',name:'Comprehensive 360° PDI',price:'2499',priceCurrency:'INR',availability:'https://schema.org/InStock',url:SITE+'/#pricing'}
           ];
           changed = true;
@@ -163,13 +163,13 @@ for (const file of htmlFiles) {
 
   html = html.replace(/Booking\s*:\s*₹(?:299|499)\s*\/\s*₹499/gi, 'Booking: ₹499');
   html = html.replace(/Enquire to confirm availability and booking steps/gi,
-    'Booking ₹499 online now · Balance ₹1,000 before inspection');
+    'Booking ₹499 online now · Balance ₹1,500 before inspection');
   html = html.replace(/Booking Process<\/span><strong>WhatsApp \/ Call<\/strong>/gi,
     'Booking Process</span><strong>₹499 online</strong>');
   html = html.replace(/How to arrange an inspection:<\/b> Enquire by WhatsApp or call\. After availability is confirmed, the team shares the booking steps through the website booking form\./gi,
     'How to arrange an inspection:</b> Use the website booking form to enter your vehicle and appointment details, then pay the booking amount securely through Razorpay. The remaining balance is paid before the inspection starts.');
   html = html.replace(/Booking\s*₹299\s*online\s*now\s*·\s*Balance\s*₹1,200\s*before\s*inspection/gi,
-    'Booking ₹499 online now · Balance ₹1,000 before inspection');
+    'Booking ₹499 online now · Balance ₹1,500 before inspection');
   html = html.replace(/Booking Process<\/span><strong>₹299 \/ ₹499 online<\/strong>/gi,
     'Booking Process</span><strong>₹499 online</strong>');
   html = html.replace(/Booking\s*₹499\s*online\s*now\s*·\s*Balance\s*₹2,000\s*before\s*inspection/gi,

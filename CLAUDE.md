@@ -25,7 +25,7 @@ Read this first. It replaces re-exploring the repo at the start of a session.
   - Deploy status: `gh api "repos/IshaanGaur/car-pdi-masters/actions/workflows/deploy-website.yml/runs?branch=main&per_page=1"`
 
 ## Prices (GST included)
-- Standard PDI ₹1,499 (book ₹499, balance ₹1,000).
+- Standard PDI ₹1,999 (book ₹499, balance ₹1,500).
 - Comprehensive 360° PDI ₹2,499 (book ₹499, balance ₹2,000).
 - EV Car PDI ₹2,999 (book ₹499, balance ₹2,500).
 - Luxury Car PDI ₹4,999 (book ₹1,999, balance ₹3,000).
