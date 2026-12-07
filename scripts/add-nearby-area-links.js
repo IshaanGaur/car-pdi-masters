@@ -1,4 +1,4 @@
-// Adds a "Nearby areas" block to every Delhi and Gurugram locality page, linking the
+// Adds a "Nearby areas" block to every Delhi, Gurugram and Noida locality page, linking the
 // localities listed next to it on the city page. This connects locality pages to each other
 // (not only to the city page), which helps visitors and search engines find them.
 // Safe to run repeatedly: the block is replaced, not duplicated.
@@ -7,7 +7,8 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const CITIES = [
   { dir: 'delhi', name: 'Delhi', hub: 'locations/delhi.html' },
-  { dir: 'gurugram', name: 'Gurugram', hub: 'locations/gurugram.html' }
+  { dir: 'gurugram', name: 'Gurugram', hub: 'locations/gurugram.html' },
+  { dir: 'noida', name: 'Noida', hub: 'locations/noida.html' }
 ];
 const strip = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').replace(/\s*→\s*$/, '').trim();
 let changed = 0;
