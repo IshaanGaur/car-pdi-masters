@@ -42,7 +42,7 @@ for(const m of approved){
   ok(title.length>0 && title.length<=60,`title length invalid (${title.length}): ${m.brand} ${m.model}`);
   ok(desc.length>0 && desc.length<=160,`meta description length invalid (${desc.length}): ${m.brand} ${m.model}`);
   ok(canon===SITE+modelUrl(m),`canonical mismatch: ${m.brand} ${m.model}`);
-  ok(/<meta name="robots" content="index,follow">/i.test(h),`robots missing: ${m.brand} ${m.model}`);
+  ok(/<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">/i.test(h),`robots missing: ${m.brand} ${m.model}`);
   ok(/<h1>[^<]*<\/h1>/i.test(h),`H1 missing: ${m.brand} ${m.model}`);
   ok(h.includes('BreadcrumbList')&&h.includes('Service')&&h.includes('FAQPage'),`schema incomplete: ${m.brand} ${m.model}`);
   ok(h.includes('href="/"')&&h.includes('/services/used-car-pdi.html')&&h.includes('/sample-report.html'),`core internal links missing: ${m.brand} ${m.model}`);

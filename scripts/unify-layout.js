@@ -119,6 +119,9 @@ for (const f of files) {
   html = html.replace(/(<span>(?:›|&#8250;)<\/span>\s*){2,}/g, '<span>›</span> ');
 
   html = html.replace(/<footer[\s\S]*?<\/footer>/, FOOTER);
+  // One robots meta for every indexable page: full snippets, large image and video previews.
+  // Pages set to noindex (payment.html and the like) are left as they are.
+  html = html.replace(/<meta name="robots" content="index,\s*follow[^"]*">/i, '<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">');
 
   // Same button wording everywhere.
   html = html.replace(/<a class="btn ([^"]*)" href="\/payment\.html">\s*(?:Pay (?:&#8377;|₹)\d+ Booking|Payment|Payment Options)\s*<\/a>/g,
