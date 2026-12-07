@@ -44,7 +44,7 @@ jobs:
 
             grep -Eiq '<title>[^<]*(PDI|Car PDI|Inspection)[^<]*</title>' <<<"$body" || errors+=("title")
             grep -Eiq '<h1[^>]*>[^<]*(PDI|Inspection)[^<]*</h1>' <<<"$body" || errors+=("h1")
-            grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow"|<meta[^>]+content="index,follow"[^>]+name="robots"' <<<"$body" || errors+=("robots")
+            grep -Eiq '<meta[^>]+name="robots"[^>]+content="index,follow[^"]*"|<meta[^>]+content="index,follow[^"]*"[^>]+name="robots"' <<<"$body" || errors+=("robots")
             grep -Fq 'rel="canonical"' <<<"$body" || errors+=("canonical")
             grep -Fq 'FAQPage' <<<"$body" || errors+=("faq-schema")
             grep -Fq 'id="faq"' <<<"$body" || errors+=("visible-faq")
