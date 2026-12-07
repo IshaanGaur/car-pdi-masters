@@ -80,4 +80,10 @@ Known harmless results:
 - Google Business Profile review link: https://g.page/r/CRtXvRV6PV_9EBM/review (in the footer via `unify-layout.js`; the profile URL without `/review` is in the home page `sameAs`).
 - LinkedIn company page: https://www.linkedin.com/company/car-pdi-masters/ (in the home page `sameAs`).
 - The backlinks and citations pack was sent to the owner and is deliberately not in this public repo.
+- Done 2026-12-07 (evening):
+  1. llms.txt rewritten (facts, prices, booking steps, quick answers) and robots.txt allows all major search and AI bots (PR 274).
+  2. Home schema: Justdial sameAs, hasMap, inspection hours 07:00-19:00 daily, phone/WhatsApp contactPoint 24h (PR 275). Justdial listing: https://www.justdial.com/Delhi/Car-Pdi-Masters-Opposite-Opg-World-School-Dwarka/011PXX11-XX11-261201183716-I5P5_BZDET
+  3. Noida locality pages `locations/noida/sector-{18,62,63,76,137,150}.html` (PR 276). `add-nearby-area-links.js` now covers Noida. Next cities when the owner asks: Greater Noida, Ghaziabad, Faridabad (one city at a time, real local detail only).
+  4. DLF Phase 3/4/5 pages made distinct; provider schema on location pages points to `#organization`.
+  5. `models/buyer-notes.json`: model-specific "what to check" notes for the 30 most-sold cars, rendered by `generate-brand-model-pages.js`. Maruti Eeco has no model page yet.
 - Done 2026-12-07: 14 model pages that were dropped on 2026-12-02 (they returned 404 while Google still showed them, some with clicks) are published again through `SEARCH_DEMAND_BATCH_A` in `generate-brand-model-pages.js` and `check-brand-model-pages.js`. Skoda Superb is not approved, so `/car-pdi/skoda/superb/` 301s to `/car-pdi/skoda/`. Before taking a model out of a publish set, redirect its URL instead of letting it 404.
