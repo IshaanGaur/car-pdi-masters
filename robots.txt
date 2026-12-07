@@ -1,36 +1,62 @@
-# Search and AI crawler access
+# Car PDI Masters — all search engines and AI crawlers are welcome.
 User-agent: *
 Allow: /
 Disallow: /config/README.md
 
-# OpenAI Search — enables eligible visibility in ChatGPT Search
+# Search engines
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Applebot
+Allow: /
+User-agent: DuckDuckBot
+Allow: /
+
+# OpenAI: ChatGPT Search, user-requested fetches, model training
 User-agent: OAI-SearchBot
 Allow: /
-
-# OpenAI user-requested fetches
 User-agent: ChatGPT-User
 Allow: /
-
-# OpenAI model-training crawler — allowed by site owner
 User-agent: GPTBot
 Allow: /
 
-# Google Search/AI grounding and Gemini controls
+# Google: Gemini apps and Vertex AI use (not Google Search)
 User-agent: Google-Extended
 Allow: /
 
-# Anthropic search and user-requested fetches
+# Anthropic: Claude search, user-requested fetches, model training
 User-agent: Claude-SearchBot
 Allow: /
 User-agent: Claude-User
 Allow: /
-
-# Anthropic model-training crawler — allowed by site owner
 User-agent: ClaudeBot
 Allow: /
 
-# Perplexity search crawler
+# Perplexity: search and user-requested fetches
 User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+
+# Apple Intelligence, Amazon, Meta, DuckDuckGo, Mistral, Cohere, Common Crawl, ByteDance
+User-agent: Applebot-Extended
+Allow: /
+User-agent: Amazonbot
+Allow: /
+User-agent: Meta-ExternalAgent
+Allow: /
+User-agent: Meta-ExternalFetcher
+Allow: /
+User-agent: DuckAssistBot
+Allow: /
+User-agent: MistralAI-User
+Allow: /
+User-agent: cohere-ai
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: Bytespider
 Allow: /
 
 Sitemap: https://www.carmasters.co.in/sitemap.xml
