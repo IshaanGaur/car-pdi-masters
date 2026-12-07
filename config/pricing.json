@@ -1,14 +1,14 @@
 {
   "currency": "INR",
-  "defaultServicePrice": 1499,
+  "defaultServicePrice": 1999,
   "bookingAmount": 499,
-  "balanceAmount": 1000,
+  "balanceAmount": 1500,
   "plans": {
     "standard-pdi": {
       "name": "Standard PDI",
-      "price": 1499,
+      "price": 1999,
       "bookingAmount": 499,
-      "balanceAmount": 1000
+      "balanceAmount": 1500
     },
     "comprehensive-360-pdi": {
       "name": "Comprehensive 360° PDI",

@@ -74,7 +74,7 @@
 - Used car PDI guide: https://www.carmasters.co.in/blog/used-car-pdi-guide.html
 
 ## Published pricing
-- Standard PDI: ₹1,499
+- Standard PDI: ₹1,999
 - Comprehensive 360° PDI: ₹2,499
 - EV Car PDI: ₹2,999
 - Luxury Car PDI — Advance Package: ₹4,999
