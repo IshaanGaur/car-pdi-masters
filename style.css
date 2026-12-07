@@ -6692,6 +6692,8 @@ html body:not(#cpm-a):not(#cpm-b) main .price-plans > *{flex-basis:calc(50% - 9p
 html body:not(#cpm-a):not(#cpm-b) main .price-plans .price-big strong{font-size:32px;color:#fff !important}
 html body:not(#cpm-a):not(#cpm-b) main .price-plans ul{margin:12px 0 18px;padding-left:18px}
 html body:not(#cpm-a):not(#cpm-b) main .table-wrap{overflow-x:auto}
+/* Footer logo on locality pages: the header-logo phone rule also matched it (155px); match the home page */
+@media (max-width:640px){html body:not(#cpm-a):not(#cpm-b) footer .footer-brand img{width:auto;height:44px;max-width:none}}
 /* Locality FAQ: heading lines up with the full-width question list */
 html body:not(#cpm-a):not(#cpm-b) main .section[id$="-faq"] .section-head{margin-left:0;margin-right:0}
 /* Price tables (Delhi, Gurugram, Noida areas, price page): a navy card with clear rows */
