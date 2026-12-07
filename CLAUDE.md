@@ -80,3 +80,4 @@ Known harmless results:
 - Google Business Profile review link: https://g.page/r/CRtXvRV6PV_9EBM/review (in the footer via `unify-layout.js`; the profile URL without `/review` is in the home page `sameAs`).
 - LinkedIn company page: https://www.linkedin.com/company/car-pdi-masters/ (in the home page `sameAs`).
 - The backlinks and citations pack was sent to the owner and is deliberately not in this public repo.
+- Done 2026-12-07: 14 model pages that were dropped on 2026-12-02 (they returned 404 while Google still showed them, some with clicks) are published again through `SEARCH_DEMAND_BATCH_A` in `generate-brand-model-pages.js` and `check-brand-model-pages.js`. Skoda Superb is not approved, so `/car-pdi/skoda/superb/` 301s to `/car-pdi/skoda/`. Before taking a model out of a publish set, redirect its URL instead of letting it 404.
