@@ -6692,6 +6692,8 @@ html body:not(#cpm-a):not(#cpm-b) main .price-plans > *{flex-basis:calc(50% - 9p
 html body:not(#cpm-a):not(#cpm-b) main .price-plans .price-big strong{font-size:32px;color:#fff !important}
 html body:not(#cpm-a):not(#cpm-b) main .price-plans ul{margin:12px 0 18px;padding-left:18px}
 html body:not(#cpm-a):not(#cpm-b) main .table-wrap{overflow-x:auto}
+/* Locality FAQ: heading lines up with the full-width question list */
+html body:not(#cpm-a):not(#cpm-b) main .section[id$="-faq"] .section-head{margin-left:0;margin-right:0}
 /* Price tables (Delhi, Gurugram, Noida areas, price page): a navy card with clear rows */
 html body:not(#cpm-a):not(#cpm-b) main .table-wrap{margin:8px 0 22px;border-radius:18px;background:linear-gradient(180deg,var(--cpm-card) 0%,var(--cpm-card-2) 100%);border:1px solid var(--cpm-line);box-shadow:0 10px 28px rgba(0,0,0,.25);-webkit-overflow-scrolling:touch}
 html body:not(#cpm-a):not(#cpm-b) main .table-wrap .compare-table{width:100%;min-width:480px;border-collapse:collapse;font-size:1rem;color:#dbe4f3}
