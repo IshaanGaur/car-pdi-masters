@@ -6891,3 +6891,17 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-rail-nav{display:
   html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-rail-nav button:disabled{opacity:.35;cursor:default}
   html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-rail-nav button:focus-visible{outline:3px solid #7cb4ff;outline-offset:2px}
 }
+
+/* =========================================================
+   PAGE TOP: less empty space above the first heading, and the
+   contact strip moved from under the header to just above the
+   footer (unify-layout.js). Applies to every page.
+   ========================================================= */
+@media(min-width:761px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) :is(main,body) > :is(section.hero,section.service-hero,.hero,.page-hero):first-of-type{padding-top:44px !important}
+}
+@media(max-width:760px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) :is(main,body) > :is(section.hero,section.service-hero,.hero,.page-hero):first-of-type{padding-top:22px !important}
+}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .contact-strip{border-top:1px solid rgba(88,199,255,.16);border-bottom:0 !important;background:#071528 !important}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .contact-strip-in{min-height:52px;flex-wrap:wrap;font-size:13.5px}
