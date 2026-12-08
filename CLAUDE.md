@@ -24,6 +24,11 @@ Read this first. It replaces re-exploring the repo at the start of a session.
   - Merge: `gh api -X PUT repos/IshaanGaur/car-pdi-masters/pulls/N/merge -f merge_method=merge`
   - Deploy status: `gh api "repos/IshaanGaur/car-pdi-masters/actions/workflows/deploy-website.yml/runs?branch=main&per_page=1"`
 
+## Admin panel (car-pdi-masters-admin.web.app)
+- There is no source repo for it: it is the built bundle on branch `admin-panel-ev-luxury` (`admin-panel/assets/index-cpmNcr1.js`), patched by string replacement. Pushing that branch runs `.github/workflows/admin-panel.yml`, which clones the live release and swaps in `index.html` and the bundle. Rename the bundle on each change (cache is 1 hour) and update `index.html` and the workflow.
+- Locations (Firestore `locations`): the booking form lists docs with `status == ACTIVE` and `enabledForOrders == true` as "Area, City". IDs are the area slug for Delhi and `city-area` for other cities.
+- "Sync All 99 NCR Locations" (2026-12-08) writes 74 Delhi areas (`nC`) plus Gurugram 14, Noida 7, Greater Noida, Ghaziabad 2 and Faridabad (`nCX`). Existing docs keep their status, so paused or removed areas stay that way. Add a city's areas to `nCX` when new locality pages go live.
+
 ## Prices (GST included)
 - Standard PDI ₹1,999 (book ₹499, balance ₹1,500).
 - Comprehensive 360° PDI ₹2,499 (book ₹499, balance ₹2,000).
