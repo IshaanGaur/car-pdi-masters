@@ -6918,3 +6918,17 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-card-
 @media(max-width:640px){
   html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-card > p{display:none !important}
 }
+
+/* Home location cards, desktop: three cards in view, compact text,
+   no stretched empty space under shorter cards. */
+@media(min-width:641px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-grid{align-items:flex-start !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-grid > *{flex:0 0 calc((100% - 36px) / 3.15) !important;padding:20px 20px 18px !important;height:auto !important;min-height:0 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-card-head{display:block !important;padding-bottom:10px !important;margin-bottom:10px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-card-kicker{font-size:10.5px !important;letter-spacing:.1em}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-card h3{font-size:22px !important;margin:2px 0 4px !important;line-height:1.2 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-card-link{font-size:12.5px !important;display:inline-block}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-card > p{font-size:13.5px !important;line-height:1.5 !important;margin:0 0 12px !important;display:-webkit-box !important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-chips{gap:7px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-chip{font-size:12.5px !important;padding:6px 11px !important;min-height:0 !important}
+}
