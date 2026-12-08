@@ -114,6 +114,11 @@ for (const f of files) {
   if (!label) label = defaultLabel(f);
 
   html = html.replace(/<header class="nav">[\s\S]*?<\/header>/, header(isHome) + '\n' + strip(label));
+  // Skip link for keyboard and screen-reader users, pointing at the page's <main>.
+  html = html.replace(/<a class="skip-link"[^>]*>[^<]*<\/a>\s*/g, '');
+  html = html.replace(/<main(?![^>]*\bid=)([^>]*)>/, '<main id="main"$1>');
+  const mainId = (html.match(/<main[^>]*\bid="([^"]+)"/) || [])[1];
+  if (mainId) html = html.replace('<header class="nav">', `<a class="skip-link" href="#${mainId}">Skip to content</a><header class="nav">`);
 
   // Breadcrumbs: one separator between items, never two in a row.
   html = html.replace(/(<span>(?:›|&#8250;)<\/span>\s*){2,}/g, '<span>›</span> ');

@@ -6782,3 +6782,20 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .video-watch li{margin:6px 0}
 /* Home "at a glance" facts block */
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .key-facts-list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:12px}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .key-facts-list li{padding:14px 16px;border:1px solid rgba(120,170,255,.22);border-radius:12px;line-height:1.6}
+
+/* Phones: Call / WhatsApp bar fixed to the bottom (added by site.js) */
+.cpm-callbar{display:none}
+@media (max-width:760px){
+  html body .cpm-callbar{position:fixed;left:0;right:0;bottom:0;z-index:1002;display:grid;grid-template-columns:1.5fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(5,12,28,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(120,170,255,.2)}
+  html body .cpm-callbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font-weight:700;font-size:16px;line-height:1;text-decoration:none;color:#fff}
+  html body .cpm-callbar .cb-call{background:#1d7cf2}
+  html body .cpm-callbar .cb-call svg{width:18px;height:18px;fill:#fff}
+  html body .cpm-callbar .cb-wa{border:1.5px solid #25d366;color:#d9ffe7}
+  html body.has-callbar{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  html body.has-callbar .float-whatsapp{display:none}
+  html body.has-callbar .back-to-top{bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+/* Keyboard users: skip link and a visible focus ring */
+.skip-link{position:absolute;left:12px;top:-80px;z-index:3000;background:#1d7cf2;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+html body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #7cb4ff;outline-offset:3px}
