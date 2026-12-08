@@ -573,11 +573,13 @@
     <loc>https://www.carmasters.co.in/car-pdi-price.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.carmasters.co.in/sample-report.html</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url><loc>https://www.carmasters.co.in/about-us.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.carmasters.co.in/contact-us.html</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>

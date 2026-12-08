@@ -1,7 +1,6 @@
 # Car PDI Masters — all search engines and AI crawlers are welcome.
 User-agent: *
 Allow: /
-Disallow: /config/README.md
 
 # Search engines
 User-agent: Googlebot

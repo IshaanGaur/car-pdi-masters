@@ -2494,7 +2494,7 @@ footer{
   width:170px;
 }
 
-.footergrid h4{
+.footergrid :is(h4,.footer-heading){
   margin:0 0 10px;
   color:#fff;
 }
@@ -4057,7 +4057,7 @@ footer{
   height:60px;
 }
 
-.footergrid h4{
+.footergrid :is(h4,.footer-heading){
   font-size:15px;
   letter-spacing:.3px;
 }
@@ -4118,7 +4118,7 @@ footer{
   border-top:3px solid #1d7cf2;
 }
 
-.footergrid h4{
+.footergrid :is(h4,.footer-heading){
   color:#fff;
 }
 

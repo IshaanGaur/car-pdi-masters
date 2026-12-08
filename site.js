@@ -242,7 +242,7 @@
     'Volkswagen':['Virtus','Taigun','Tiguan','Other'],
     'Renault':['Kwid','Triber','Kiger','Other'],
     'Nissan':['Magnite','Other'],
-    'Citroën':['C3','C3 Aircross','C3 Aircross X','Basalt','eC3','Other'],
+    'Citroën':['C3','C3 Aircross','Aircross X','Basalt','eC3','Other'],
     'Jeep':['Compass','Meridian','Other'],
     'Isuzu':['D-Max','MU-X','Other'],
     'BYD':['Atto 3','Seal','e6','Seal U','Other'],
