@@ -6665,8 +6665,8 @@ html body:not(#cpm-a):not(#cpm-b) :is(.related-grid,.coverage-grid,.area-grid,.g
 @media (max-width:640px){
   html body:not(#cpm-a):not(#cpm-b) :is(.related-grid,.coverage-grid,.grid3,.resource-grid,.location-service-grid,.delhi-service-grid) > *{flex-basis:100% !important}
 }
-/* Brand tiles stay white, so their labels stay dark */
-html body:not(#cpm-a):not(#cpm-b) main .brand-card span{color:#3b4a63 !important}
+/* Brand tiles are dark with white logos (2026-12-08), so their labels are light */
+html body:not(#cpm-a):not(#cpm-b) main .brand-card span{color:#dce6f7 !important}
 
 /* =========================================================
    SPACING: one rhythm for every section on every page.
@@ -6799,3 +6799,42 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .key-facts-list li{padding:14px 16
 .skip-link{position:absolute;left:12px;top:-80px;z-index:3000;background:#1d7cf2;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
 .skip-link:focus{top:12px}
 html body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #7cb4ff;outline-offset:3px}
+
+/* Home hero: Google rating line under the H1 (keep the number in step with the reviews section) */
+html body .hero .hero-rating{display:inline-flex;align-items:center;gap:8px;margin:2px 0 18px;color:#e8eefc;font-weight:600;font-size:15px;text-decoration:none}
+html body .hero .hero-rating:hover{text-decoration:underline}
+html body .hero .hero-rating-stars{color:#fbbf24;letter-spacing:1px;font-size:16px}
+
+/* Brand tiles: dark tiles with white logos, to match the navy theme */
+html body:not(#cpm-a):not(#cpm-b) .brands-section .brand-card{background:#0d2142;border:1px solid rgba(120,170,255,.28);box-shadow:none}
+html body:not(#cpm-a):not(#cpm-b) .brands-section .brand-card img{filter:brightness(0) invert(1);opacity:.92}
+html body:not(#cpm-a):not(#cpm-b) main .brands-section .brand-card span{color:#dce6f7 !important}
+html body:not(#cpm-a):not(#cpm-b) .brands-section .brand-card:is(:hover,:focus-visible){border-color:#4f9bff;background:#12305c}
+
+/* Phones: service and checkpoint cards two to a row, so the home page is shorter */
+@media (max-width:640px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .service-grid.service-photo-grid{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .service-grid.service-photo-grid .service-photo-card{min-height:0 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .service-grid.service-photo-grid .service-photo{height:100px !important;min-height:0 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .service-grid.service-photo-grid .service-card-body{padding:10px 12px 12px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .service-grid.service-photo-grid .service-number{display:none !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .service-grid.service-photo-grid .tag{font-size:10.5px !important;margin:0 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .service-grid.service-photo-grid h3{font-size:15.5px !important;line-height:1.25 !important;margin:4px 0 6px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .service-grid.service-photo-grid p{font-size:12.5px !important;line-height:1.45 !important;margin:0 0 8px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .service-grid.service-photo-grid :is(.card-link,.explore,span:last-child){font-size:12.5px !important;margin-top:0 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-checkpoint-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-checkpoint-photo{height:92px !important;min-height:0 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-checkpoint-content{padding:10px 12px 12px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-checkpoint-number{font-size:12px !important;margin:0 !important;line-height:1.2 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-checkpoint-content h3{font-size:15.5px !important;line-height:1.25 !important;margin:4px 0 6px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-checkpoint-content p{font-size:12.5px !important;line-height:1.45 !important;margin:0 !important}
+}
+/* Phones: tighter "How it works" steps, and the decorative hero report card is left out */
+@media (max-width:640px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #process .process-grid{gap:8px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #process .process-card{padding:14px 16px !important;min-height:0 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #process .process-card span{font-size:12px !important;margin:0 !important;line-height:1.2 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #process .process-card h3{font-size:16px !important;line-height:1.3 !important;margin:2px 0 4px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #process .process-card p{font-size:13.5px !important;line-height:1.5 !important;margin:0 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .hero .hero-visual{display:none !important}
+}
