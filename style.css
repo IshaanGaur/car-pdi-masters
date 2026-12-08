@@ -7015,3 +7015,30 @@ html body:not(.home-page):not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) main .
   html body:not(.home-page):not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) main ol.pdi-checklist > li::marker{color:#6dd5ff;font-weight:800}
   html body:not(.home-page):not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) main ol.pdi-checklist > li strong{display:block;color:#fff;margin-bottom:4px}
 }
+
+/* Sample report: the 17 pages sit in one row, swiped on phones and
+   scrolled with arrows on desktop (site.js). Tap a page for full size. */
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .report-viewer .rv-pages{
+  display:flex !important;flex-wrap:nowrap !important;gap:18px !important;max-width:none !important;
+  overflow-x:auto !important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 12px !important
+}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .report-viewer .rv-pages::-webkit-scrollbar{display:none}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .report-viewer .rv-page{flex:0 0 calc((100% - 36px)/3) !important;min-width:0 !important;scroll-snap-align:start;margin:0 !important}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .report-viewer .rv-page a{display:block;cursor:zoom-in}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .report-viewer .rv-page a:focus-visible{outline:3px solid #1677ff;outline-offset:3px;border-radius:10px}
+@media(max-width:1000px){html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .report-viewer .rv-page{flex-basis:calc((100% - 18px)/2) !important}}
+@media(max-width:640px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .report-viewer .rv-pages{gap:12px !important;margin-left:-16px !important;margin-right:-16px !important;padding:4px 16px 12px !important;scroll-padding-left:16px}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .report-viewer .rv-page{flex-basis:80% !important}
+}
+
+/* Booking form on phones: plans two to a row, date and time side by
+   side, shorter notes box. Every field stays (2026-12-09). */
+@media(max-width:640px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form .plan-picker{display:grid !important;grid-template-columns:1fr 1fr !important;gap:8px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form .plan-picker > label{margin:0 !important;padding:10px !important;min-height:0 !important;align-items:flex-start !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form .plan-picker > label b{font-size:13.5px !important;line-height:1.25 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form .plan-picker > label small{font-size:11.5px !important;line-height:1.3 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form .plan-picker > :is(legend,.plan-picker-link){grid-column:1 / -1}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form textarea#notes{min-height:64px !important;height:64px !important}
+}
