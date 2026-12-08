@@ -37,6 +37,11 @@ Read this first. It replaces re-exploring the repo at the start of a session.
 
 The source of truth is Firestore `pricing/current`, edited in the admin panel (car-pdi-masters-admin.web.app). `site.js` fills every `data-price="…"` element from it, and `config/pricing.json` is the fallback. Price page: `/car-pdi-price.html`.
 
+## Firestore rules
+- `firestore.rules` in this repo is the live rules file (copied from the console on 8 Dec 2026, owner approved). Edit it here, not in the console, or the next deploy will overwrite the console change.
+- `.github/workflows/deploy-firestore-rules.yml` runs `scripts/firestore-rules-test.mjs` in the emulator and deploys only if every test passes.
+- A website booking is accepted only if its plan and prices match `pricing/current` (`validPlanPrice`). New plan or packageId on the site = add it to `validPlanPrice` and the test, or bookings for it are refused. Before 8 Dec 2026 Luxury and EV bookings were refused this way.
+
 ## Booking form
 - The form is injected by `site.js`.
 - Car make, model and variant come from `assets/car-data.js` (luxury makes and models with flag 2 → Luxury plan; EV models with flag 1 → EV plan).
