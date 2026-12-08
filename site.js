@@ -1018,3 +1018,28 @@
   else addBookingPlatformDisclosure();
 
 })();
+// Desktop card rails (Locations, Resources, AI answers): prev/next buttons
+// beside the section heading. On phones the rows are swiped, no buttons.
+(function(){
+  function init(){
+    [['#locations','.city-grid'],['#resources','.resource-grid'],['#ai-answers','.resource-grid']].forEach(function(pair){
+      var sec=document.querySelector(pair[0]); if(!sec) return;
+      var rail=sec.querySelector(pair[1]); var head=sec.querySelector('.section-head');
+      if(!rail||!head||head.parentNode.querySelector('.cpm-rail-nav')) return;
+      var wrap=document.createElement('div'); wrap.className='cpm-rail-head';
+      head.parentNode.insertBefore(wrap,head); wrap.appendChild(head);
+      var nav=document.createElement('div'); nav.className='cpm-rail-nav';
+      var arrow=function(d){return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
+      nav.innerHTML='<button type="button" aria-label="Show previous cards">'+arrow(-1)+'</button><button type="button" aria-label="Show more cards">'+arrow(1)+'</button>';
+      wrap.appendChild(nav);
+      var prev=nav.children[0], next=nav.children[1];
+      var smooth=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+      function step(){var c=rail.firstElementChild;return c?c.getBoundingClientRect().width+18:rail.clientWidth*0.8}
+      function update(){var max=rail.scrollWidth-rail.clientWidth-2;nav.hidden=max<=0;prev.disabled=rail.scrollLeft<=2;next.disabled=rail.scrollLeft>=max}
+      prev.addEventListener('click',function(){rail.scrollBy({left:-step(),behavior:smooth?'smooth':'auto'})});
+      next.addEventListener('click',function(){rail.scrollBy({left:step(),behavior:smooth?'smooth':'auto'})});
+      rail.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
