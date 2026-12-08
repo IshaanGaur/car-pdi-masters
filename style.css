@@ -7001,3 +7001,17 @@ html body:not(.home-page):not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) main .
 html body:not(.home-page):not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) main .faq-grid > details > summary:focus-visible{outline:3px solid #7cb4ff;outline-offset:2px;border-radius:14px}
 html body:not(.home-page):not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) main .faq-grid > details > :not(summary){margin:0 !important;padding:0 18px 16px !important}
 html body:not(.home-page):not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) main .faq-grid > details > :not(summary) + :not(summary){padding-top:0 !important}
+
+/* Phones, inner pages: the numbered model checklist
+   is one swiped row (2026-12-08). */
+@media(max-width:640px){
+  html body:not(.home-page):not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) main ol.pdi-checklist{
+    display:flex !important;flex-wrap:nowrap !important;gap:12px !important;overflow-x:auto !important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    margin-left:-16px !important;margin-right:-16px !important;padding:4px 16px 14px !important;scroll-padding-left:16px;scrollbar-width:none;grid-template-columns:none !important;list-style-position:inside !important
+  }
+  html body:not(.home-page):not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) main ol.pdi-checklist::-webkit-scrollbar{display:none}
+  html body:not(.home-page):not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) main ol.pdi-checklist > *{flex:0 0 80% !important;width:80% !important;min-width:0 !important;scroll-snap-align:start;margin:0 !important}
+  html body:not(.home-page):not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) main ol.pdi-checklist > li{padding:14px 16px !important;border:1px solid rgba(88,199,255,.22);border-radius:14px;background:#0d2a52;color:#d5e2f0;font-size:14px;line-height:1.5}
+  html body:not(.home-page):not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) main ol.pdi-checklist > li::marker{color:#6dd5ff;font-weight:800}
+  html body:not(.home-page):not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) main ol.pdi-checklist > li strong{display:block;color:#fff;margin-bottom:4px}
+}
