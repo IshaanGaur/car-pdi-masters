@@ -6905,3 +6905,16 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-rail-nav{display:
 }
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .contact-strip{border-top:1px solid rgba(88,199,255,.16);border-bottom:0 !important;background:#071528 !important}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .contact-strip-in{min-height:52px;flex-wrap:wrap;font-size:13.5px}
+
+/* Home location cards: first 5 areas plus "Explore all <city> areas".
+   The other area links stay in the page for search engines. */
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-chips .city-chip:not(.more):nth-child(n+6){display:none !important}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-chips .city-chip.more{background:#1677ff !important;border-color:#1677ff !important;color:#fff !important}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-card-link{border:0 !important;outline:0;box-shadow:none !important;background:none !important;padding:0 !important;color:#6dd5ff !important;font-size:13px}
+@media(max-width:640px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-chips{flex-wrap:wrap !important;overflow:visible !important;gap:8px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-card-head{flex-direction:column;align-items:flex-start;gap:6px}
+}
+@media(max-width:640px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-card > p{display:none !important}
+}
