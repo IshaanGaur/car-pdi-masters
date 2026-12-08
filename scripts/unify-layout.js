@@ -125,6 +125,9 @@ for (const f of files) {
   // Breadcrumbs: one separator between items, never two in a row.
   html = html.replace(/(<span>(?:›|&#8250;)<\/span>\s*){2,}/g, '<span>›</span> ');
 
+  // Inner pages: FAQ cards open and close (question visible, answer on tap) so pages are shorter.
+  // The answer text stays in the HTML; FAQPage schema is untouched.
+  if (!isHome) html = html.replace(/<article class="faq-item">\s*<h3>([\s\S]*?)<\/h3>([\s\S]*?)<\/article>/g, '<details class="faq-item"><summary><h3>$1</h3></summary>$2</details>');
   html = html.replace(/<footer[\s\S]*?<\/footer>/, strip(label) + '\n' + FOOTER);
   // X (Twitter) card: pages with an Open Graph image get a large preview card.
   if (/property="og:image"/.test(html) && !/name="twitter:card"/.test(html)) html = html.replace('</head>', '<meta name="twitter:card" content="summary_large_image"></head>');
