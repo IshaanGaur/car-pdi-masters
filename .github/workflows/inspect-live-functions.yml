@@ -1,0 +1,34 @@
+name: Inspect live payment functions (read-only)
+on:
+  push:
+    branches:
+      - inspect/live-functions
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_CAR_PDI_MASTERS }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Download live source and compare with repo
+        run: |
+          set -u
+          TOKEN=$(gcloud auth print-access-token)
+          for F in cpmConfirmBookingRazorpayPaymentV1 cpmRazorpayPaymentWebhookV1 cpmCreateBookingRazorpayOrderV1; do
+            echo "=================== $F"
+            curl -s -H "Authorization: Bearer $TOKEN" "https://cloudfunctions.googleapis.com/v2/projects/car-pdi-masters/locations/asia-south1/functions/$F" \
+              | python3 -c "import json,sys;d=json.load(sys.stdin);print('updateTime',d.get('updateTime'),'state',d.get('state'),'runtime',d.get('buildConfig',{}).get('runtime'),'error',d.get('error'))"
+            URL=$(curl -s -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{}' \
+              "https://cloudfunctions.googleapis.com/v2/projects/car-pdi-masters/locations/asia-south1/functions/$F:generateDownloadUrl" \
+              | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('downloadUrl') or ('ERR '+json.dumps(d)))")
+            case "$URL" in ERR*) echo "$URL"; continue;; esac
+            mkdir -p live/$F && curl -s -o live/$F/src.zip "$URL" && (cd live/$F && unzip -q -o src.zip)
+            ls live/$F
+            for f in index.js pricing-guard.js package.json; do
+              if [ -f live/$F/$f ]; then echo "--- diff $f (live vs repo)"; diff live/$F/$f functions/$f && echo "IDENTICAL $f"; else echo "missing in live: $f"; fi
+            done
+          done
