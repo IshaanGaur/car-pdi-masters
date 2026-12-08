@@ -8,6 +8,8 @@ Read this first. It replaces re-exploring the repo at the start of a session.
 - Goal: rank #1 for car PDI searches in Delhi NCR, a premium professional site, more bookings.
 - Work in small shippable steps (branch → PR → merge → deploy → verify live), so a usage limit never leaves work half-done.
 - Experience claim: "5,000+ cars inspected" and "inspecting cars since 2018". Never write "10+ years".
+- **Never risk a penalty or spam (owner, 2026-12-08, standing rule).** No fake/paid/incentivised or family reviews, no paid or spam backlinks, no hidden text or keyword stuffing, no doorway or copy-paste pages, no cloaking, no fake stats or claims, no bulk or unsolicited messages to customers, nothing that breaks Google, Google Cloud or Indian IT Rules. If a request would risk a penalty, say so plainly and offer a safe way.
+- Google Cloud emails: the quarterly "[Legal Update] … Terms and Policies" reminder is general and needs no action. Essential Contacts on My First Project (project-8b3a3275-…) is set (All = owner's Gmail). Billing account verification was submitted 2026-12-08 and is under review.
 - Phone is always 99711 16411. "Book" buttons go to `/#booking`. See `DEPLOY-WEBSITE.md`. Never edit `scripts/check-website.js` just to make it pass.
 
 ## Site and deploy
