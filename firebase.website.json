@@ -97,6 +97,81 @@
     ],
     "redirects": [
       {
+        "source": "/locations/rohini.html",
+        "destination": "/locations/delhi/rohini.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/vasant-kunj.html",
+        "destination": "/locations/delhi/vasant-kunj.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/najafgarh.html",
+        "destination": "/locations/delhi/najafgarh.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/subash-nagar.html",
+        "destination": "/locations/delhi/subash-nagar.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/rithala.html",
+        "destination": "/locations/delhi/rithala.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/saket.html",
+        "destination": "/locations/delhi/saket.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/dwarka.html",
+        "destination": "/locations/delhi/dwarka.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/moti-bagh.html",
+        "destination": "/locations/delhi/moti-bagh.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/moti-nagar.html",
+        "destination": "/locations/delhi/moti-nagar.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/janakpuri.html",
+        "destination": "/locations/delhi/janakpuri.html",
+        "type": 301
+      },
+      {
+        "source": "/locations/chhatarpur.html",
+        "destination": "/locations/delhi/chhatarpur.html",
+        "type": 301
+      },
+      {
+        "source": "/used-car-inspection.html",
+        "destination": "/services/used-car-pdi.html",
+        "type": 301
+      },
+      {
+        "source": "/pre-purchase-inspection.html",
+        "destination": "/services/used-car-pdi.html",
+        "type": 301
+      },
+      {
+        "source": "/new-car-pdi.html",
+        "destination": "/services/new-car-pdi.html",
+        "type": 301
+      },
+      {
+        "source": "/delhi.html",
+        "destination": "/locations/delhi.html",
+        "type": 301
+      },
+      {
         "source": "/car-pdi/skoda/superb/",
         "destination": "/car-pdi/skoda/",
         "type": 301
