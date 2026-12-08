@@ -5,8 +5,8 @@
     "focus": [
       "On CNG versions: the cylinder mounting in the boot, the CNG filling valve, the CNG/petrol switch and that the fuel type is shown correctly on the invoice",
       "On AGS versions: smooth creep in traffic, gear changes on a slope and the gear indicator",
-      "Tall-body panels and the long roof line for transit scratches and touch-up paint",
-      "Rear seat folding, all four power windows and the central locking"
+      "Body and paint: Tall-body panels and the long roof line for transit scratches and touch-up paint",
+      "Seats, windows and locks: Rear seat folding, all four power windows and the central locking"
     ]
   },
   "maruti-suzuki/alto-k10": {
@@ -15,16 +15,16 @@
       "Variant check: the lower variants have fewer features, so match what is fitted to the variant on your invoice",
       "On CNG versions: cylinder mounting in the boot, filling valve and the fuel switch",
       "On AGS versions: creep, shift quality and the gear indicator",
-      "Thin bumper and door edges for transit scratches and dents"
+      "Bumpers and door edges: Thin bumper and door edges for transit scratches and dents"
     ]
   },
   "maruti-suzuki/swift": {
     "intro": "The Swift is a sporty hatchback with a 1.2-litre three-cylinder petrol or S-CNG engine and a manual or AGS gearbox. With many variants, getting exactly the variant you paid for matters.",
     "focus": [
-      "Variant and feature match between the invoice and the car (LXi, VXi, VXi (O), ZXi, ZXi+)",
+      "Variant match: Variant and feature match between the invoice and the car (LXi, VXi, VXi (O), ZXi, ZXi+)",
       "On CNG versions, including CNG AGS: cylinder mounting, filling valve and fuel switch",
       "On AGS versions: creep and shift quality in slow traffic",
-      "Infotainment, reverse camera and steering controls on the variants that have them"
+      "Infotainment and camera: Infotainment, reverse camera and steering controls on the variants that have them"
     ]
   },
   "maruti-suzuki/dzire": {
@@ -33,7 +33,7 @@
       "On CNG versions: cylinder mounting and the boot floor around it, the filling valve and the fuel switch",
       "On AGS versions: creep and gear changes in traffic",
       "On the top variant: the sunroof opening, closing and seals",
-      "The boot lid alignment and gaps, which are easily disturbed in transit"
+      "Boot lid: The boot lid alignment and gaps, which are easily disturbed in transit"
     ]
   },
   "maruti-suzuki/baleno": {
@@ -42,7 +42,7 @@
       "On the top variant: the 360-degree camera views and the head-up display",
       "On AGS versions: creep and shift quality",
       "On CNG versions: cylinder mounting, filling valve and fuel switch",
-      "Wide front bumper and alloy wheels for scuffs from the stockyard"
+      "Bumper and alloy wheels: Wide front bumper and alloy wheels for scuffs from the stockyard"
     ]
   },
   "maruti-suzuki/fronx": {
@@ -51,13 +51,13 @@
       "Engine check: confirm whether your car is the 1.2 petrol or the 1.0 turbo, as on the invoice",
       "On the 6-speed automatic: smooth shifts and no warning lights",
       "On AGS versions: creep and shift quality",
-      "Cladding, roof and wheel arches for scratches and loose trim"
+      "Cladding and wheel arches: Cladding, roof and wheel arches for scratches and loose trim"
     ]
   },
   "maruti-suzuki/brezza": {
     "intro": "The Brezza is a compact SUV with a 1.5-litre petrol or S-CNG engine and a manual or 6-speed automatic gearbox. It is one of the most-sold SUVs, so dealers often deliver from older stock; checking the build month matters.",
     "focus": [
-      "Build month from the VIN plate against the invoice, to spot old stock",
+      "Build month: Build month from the VIN plate against the invoice, to spot old stock",
       "On sunroof variants: opening, closing, seals and drain channels",
       "On the 6-speed automatic: smooth shifts and no warning lights",
       "On CNG versions: cylinder mounting, filling valve and fuel switch"
@@ -69,7 +69,7 @@
       "On strong hybrid versions: the READY indicator, electric-only running at low speed, and hybrid system warnings",
       "On sunroof variants: the panoramic roof opening, closing and seals",
       "On CNG versions: cylinder mounting, filling valve and fuel switch",
-      "Camera, infotainment and connected features on the variants that have them"
+      "Camera and infotainment: Camera, infotainment and connected features on the variants that have them"
     ]
   },
   "maruti-suzuki/victoris": {
@@ -77,15 +77,15 @@
     "focus": [
       "On strong hybrid versions: READY indicator, electric running at low speed and hybrid warnings",
       "On CNG versions: the tank mounting, filling valve and fuel switch",
-      "Top-variant electronics such as cameras, driver-assist warnings and the infotainment, tested one by one",
-      "Panel gaps and paint across all panels, common on early-production batches"
+      "Top-variant electronics: Top-variant electronics such as cameras, driver-assist warnings and the infotainment, tested one by one",
+      "Panel gaps and paint: Panel gaps and paint across all panels, common on early-production batches"
     ]
   },
   "maruti-suzuki/ertiga": {
     "intro": "The Ertiga is a 7-seater MPV with a 1.5-litre petrol (Smart Hybrid) or S-CNG engine and a manual or 6-speed automatic gearbox. With three rows, more of the interior needs checking than in a hatchback.",
     "focus": [
       "Second and third-row seats: folding, sliding and reclining where fitted, and the seat belts in every row",
-      "Roof-mounted rear AC vents and blower in the second and third rows",
+      "Rear AC: Roof-mounted rear AC vents and blower in the second and third rows",
       "On CNG versions: cylinder mounting, filling valve and fuel switch",
       "On the automatic: smooth shifts and no warning lights"
     ]
@@ -93,19 +93,19 @@
   "hyundai/creta": {
     "intro": "The Creta is a mid-size SUV with a 1.5 petrol, 1.5 turbo petrol or 1.5 diesel engine and manual, IVT, automatic or DCT gearboxes, across many variants. Getting the exact engine, gearbox and variant right is the first check.",
     "focus": [
-      "Engine, gearbox and variant match against the invoice (for example IVT petrol versus DCT turbo)",
+      "Engine and gearbox match: Engine, gearbox and variant match against the invoice (for example IVT petrol versus DCT turbo)",
       "On the DCT turbo: smooth low-speed take-off with no judder or warning",
       "On sunroof variants: the panoramic roof opening, closing and seals",
-      "Driver-assist (ADAS) camera and radar warnings on the variants that have it"
+      "ADAS warnings: Driver-assist (ADAS) camera and radar warnings on the variants that have it"
     ]
   },
   "hyundai/venue": {
     "intro": "The Venue is a compact SUV with a 1.2 petrol, 1.0 turbo petrol or 1.5 diesel engine, with manual or DCT and automatic options depending on the engine.",
     "focus": [
-      "Engine and gearbox match against the invoice",
+      "Engine and gearbox match: Engine and gearbox match against the invoice",
       "On the turbo DCT: low-speed take-off and creep without judder",
       "On sunroof variants: opening, closing and seals",
-      "Front bumper and alloy wheels for stockyard scuffs"
+      "Bumper and alloy wheels: Front bumper and alloy wheels for stockyard scuffs"
     ]
   },
   "hyundai/exter": {
@@ -114,34 +114,34 @@
       "On CNG versions: both cylinders, their mounting under the boot floor, the filling valve and fuel switch",
       "On sunroof variants: opening, closing and seals",
       "On the AMT: creep and shift quality",
-      "The dashcam and infotainment on the variants that have them"
+      "Dashcam and infotainment: The dashcam and infotainment on the variants that have them"
     ]
   },
   "hyundai/aura": {
     "intro": "The Aura is a compact sedan with a 1.2-litre petrol or petrol plus CNG engine and a manual or AMT gearbox.",
     "focus": [
       "On CNG versions: cylinder mounting in the boot, filling valve and fuel switch",
-      "Boot lid alignment and gaps",
+      "Boot lid: Boot lid alignment and gaps",
       "On the AMT: creep and shift quality",
-      "Rear AC vents and power windows"
+      "Rear AC and windows: Rear AC vents and power windows"
     ]
   },
   "kia/seltos": {
     "intro": "The Seltos is a mid-size SUV with petrol, turbo petrol and diesel engines and several gearbox types, including DCT, IVT and torque-converter automatics, depending on the engine.",
     "focus": [
-      "Engine, gearbox and variant match against the invoice",
+      "Engine and gearbox match: Engine, gearbox and variant match against the invoice",
       "On the DCT turbo: smooth low-speed take-off and no warning lights",
-      "Driver-assist (ADAS) and camera warnings on the variants that have them",
+      "ADAS and cameras: Driver-assist (ADAS) and camera warnings on the variants that have them",
       "On sunroof variants: the roof opening, closing and seals"
     ]
   },
   "kia/sonet": {
     "intro": "The Sonet is a compact SUV with 1.2 petrol, 1.0 turbo petrol and 1.5 diesel engines, and manual, iMT, DCT or automatic gearboxes. The iMT has a clutch-less manual, which is checked differently.",
     "focus": [
-      "Engine and gearbox match against the invoice",
+      "Engine and gearbox match: Engine and gearbox match against the invoice",
       "On the iMT: clutch-less gear changes and the gear indicator",
       "On the DCT: low-speed take-off without judder",
-      "Sunroof and connected features on the variants that have them"
+      "Sunroof and connected features: Sunroof and connected features on the variants that have them"
     ]
   },
   "tata/nexon": {
@@ -149,8 +149,8 @@
     "focus": [
       "On CNG versions: the twin cylinders under the boot floor, the filling valve and the fuel switch",
       "On the DCA: smooth low-speed take-off and no warning lights",
-      "Touchscreen, digital cluster and 360-degree camera on the variants that have them",
-      "Panel gaps around the bonnet, tailgate and doors"
+      "Screens and 360° camera: Touchscreen, digital cluster and 360-degree camera on the variants that have them",
+      "Panel gaps: Panel gaps around the bonnet, tailgate and doors"
     ]
   },
   "tata/punch": {
@@ -159,7 +159,7 @@
       "On CNG versions: the twin cylinders under the boot floor, the filling valve and the fuel switch",
       "On the electric version: charging port, charging cable, state of charge and any battery or drive warnings",
       "On the AMT: creep and shift quality",
-      "Front-end fitment, fasteners and bonnet alignment, as in our real Punch PDI video"
+      "Front-end fitment: Front-end fitment, fasteners and bonnet alignment, as in our real Punch PDI video"
     ]
   },
   "tata/tiago": {
@@ -167,70 +167,70 @@
     "focus": [
       "On CNG versions: cylinder mounting, filling valve and fuel switch",
       "On the AMT: creep and shift quality",
-      "Infotainment and steering controls on the variants that have them",
-      "Door edges and bumpers for transit scratches"
+      "Infotainment: Infotainment and steering controls on the variants that have them",
+      "Doors and bumpers: Door edges and bumpers for transit scratches"
     ]
   },
   "mahindra/scorpio": {
     "intro": "The Scorpio Classic is a body-on-frame diesel SUV with a 2.2-litre mHawk engine. It is chosen for toughness, so the underbody and running gear need as much attention as the paint.",
     "focus": [
-      "Underbody, chassis and suspension areas for damage from transport",
-      "Seating layout and the rear seats against the variant ordered",
-      "Clutch feel and gear changes on the manual",
-      "Paint and panels on the tall body, including the roof"
+      "Underbody and chassis: Underbody, chassis and suspension areas for damage from transport",
+      "Seating layout: Seating layout and the rear seats against the variant ordered",
+      "Clutch and gears: Clutch feel and gear changes on the manual",
+      "Body and roof paint: Paint and panels on the tall body, including the roof"
     ]
   },
   "mahindra/scorpio-n": {
     "intro": "The Scorpio-N is a body-on-frame SUV with a 2.0 turbo petrol or 2.2 diesel engine and a manual or automatic gearbox, with 4x4 on selected diesel variants.",
     "focus": [
       "On 4x4 versions: the 4WD selector, drive modes and matching tyres",
-      "Seating layout (6 or 7 seats) against the variant ordered",
+      "Seating layout: Seating layout (6 or 7 seats) against the variant ordered",
       "On the automatic: smooth shifts and no warning lights",
-      "Underbody and suspension areas for damage from transport"
+      "Underbody and suspension: Underbody and suspension areas for damage from transport"
     ]
   },
   "mahindra/thar": {
     "intro": "The Thar is an off-roader with diesel and turbo petrol engines and manual or automatic gearboxes, in rear-wheel-drive and 4x4 versions. Roof, seals and 4x4 hardware need checks that ordinary cars do not.",
     "focus": [
       "On 4x4 versions: the transfer case lever or selector and 4WD engagement",
-      "Roof seals, door seals and the tailgate for water leak points",
+      "Seals and leak points: Roof seals, door seals and the tailgate for water leak points",
       "Tyres and spare wheel: same make, size and manufacturing date",
-      "Underbody and suspension for damage from transport"
+      "Underbody and suspension: Underbody and suspension for damage from transport"
     ]
   },
   "mahindra/thar-roxx": {
     "intro": "The Thar Roxx is the five-door Thar with a 2.0 turbo petrol or 2.2 diesel engine and a manual or automatic gearbox. It carries far more electronics and comfort features than the three-door Thar.",
     "focus": [
       "On 4x4 versions: 4WD engagement and the drive modes",
-      "Sunroof, cameras and infotainment on the variants that have them",
-      "Roof and door seals and the tailgate",
+      "Sunroof and cameras: Sunroof, cameras and infotainment on the variants that have them",
+      "Roof and door seals: Roof and door seals and the tailgate",
       "Tyres and spare wheel: same make, size and manufacturing date"
     ]
   },
   "mahindra/bolero": {
     "intro": "The Bolero is a rugged diesel utility SUV with a 1.5-litre mHawk engine and a 5-speed manual, popular for its simplicity and durability.",
     "focus": [
-      "Underbody, chassis and suspension areas for damage from transport",
-      "Clutch feel and gear changes",
-      "Rear seating, doors and tailgate operation",
-      "Paint and panels for transit scratches and touch-ups"
+      "Underbody and chassis: Underbody, chassis and suspension areas for damage from transport",
+      "Clutch and gears: Clutch feel and gear changes",
+      "Rear seats and tailgate: Rear seating, doors and tailgate operation",
+      "Paint and panels: Paint and panels for transit scratches and touch-ups"
     ]
   },
   "mahindra/bolero-neo": {
     "intro": "The Bolero Neo is a compact rugged SUV with a 1.5-litre mHawk100 diesel and a 5-speed manual.",
     "focus": [
-      "Underbody and suspension for damage from transport",
-      "Clutch feel and gear changes",
-      "Rear jump seats and their seat belts",
-      "Infotainment and electricals on the variants that have them"
+      "Underbody and suspension: Underbody and suspension for damage from transport",
+      "Clutch and gears: Clutch feel and gear changes",
+      "Rear jump seats: Rear jump seats and their seat belts",
+      "Infotainment and electricals: Infotainment and electricals on the variants that have them"
     ]
   },
   "mahindra/xuv-3xo": {
     "intro": "The XUV 3XO is a compact SUV with petrol and diesel engines and manual or automatic gearboxes. Higher variants carry a panoramic sunroof and more electronics.",
     "focus": [
-      "Engine and gearbox match against the invoice",
+      "Engine and gearbox match: Engine and gearbox match against the invoice",
       "On sunroof variants: the panoramic roof opening, closing and seals",
-      "Driver-assist and camera warnings on the variants that have them",
+      "Driver-assist and cameras: Driver-assist and camera warnings on the variants that have them",
       "On the automatic: smooth shifts and no warning lights"
     ]
   },
@@ -238,27 +238,27 @@
     "intro": "The XUV 7XO is a large SUV with a 2.0 turbo petrol or 2.2 diesel engine, manual or automatic gearboxes and AWD on selected diesel variants. Its top trims are loaded with electronics.",
     "focus": [
       "On AWD versions: the drive modes and matching tyres",
-      "Driver-assist (ADAS) camera and radar warnings on the variants that have them",
-      "Third-row seats and their seat belts on 7-seat versions",
-      "Large screens, cameras and the panoramic sunroof on the variants that have them"
+      "ADAS warnings: Driver-assist (ADAS) camera and radar warnings on the variants that have them",
+      "Third-row seats: Third-row seats and their seat belts on 7-seat versions",
+      "Screens and sunroof: Large screens, cameras and the panoramic sunroof on the variants that have them"
     ]
   },
   "toyota/innova-hycross": {
     "intro": "The Innova Hycross is a large MPV with a 2.0-litre petrol or a self-charging strong hybrid, and a CVT or e-drive transmission.",
     "focus": [
       "On hybrid versions: the READY indicator, electric running at low speed and hybrid warnings",
-      "Second and third-row seats, captain-seat functions where fitted, and all seat belts",
-      "Roof-mounted rear AC vents in every row",
+      "Second and third rows: Second and third-row seats, captain-seat functions where fitted, and all seat belts",
+      "Rear AC: Roof-mounted rear AC vents in every row",
       "On top variants: the panoramic sunroof, cameras and powered seats where fitted"
     ]
   },
   "toyota/innova-crysta": {
     "intro": "The Innova Crysta is a body-on-frame MPV with a 2.4-litre diesel and a 5-speed manual, widely used by families and fleet operators.",
     "focus": [
-      "Clutch feel and gear changes on the manual",
-      "Second and third-row seats and all seat belts",
-      "Rear AC vents and blower in every row",
-      "Underbody and suspension for damage from transport"
+      "Clutch and gears: Clutch feel and gear changes on the manual",
+      "Second and third rows: Second and third-row seats and all seat belts",
+      "Rear AC: Rear AC vents and blower in every row",
+      "Underbody and suspension: Underbody and suspension for damage from transport"
     ]
   },
   "toyota/urban-cruiser-hyryder": {
