@@ -6838,3 +6838,15 @@ html body:not(#cpm-a):not(#cpm-b) .brands-section .brand-card:is(:hover,:focus-v
   html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #process .process-card p{font-size:13.5px !important;line-height:1.5 !important;margin:0 !important}
   html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .hero .hero-visual{display:none !important}
 }
+/* Phones: shorter locations and pricing on the home page (2026-12-08, owner approved) */
+@media (max-width:640px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-grid{gap:12px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-card{padding:16px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-card > p{font-size:13.5px !important;line-height:1.5 !important;margin:6px 0 10px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-chips{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;gap:8px !important;padding:2px 2px 8px !important;margin:0 -2px !important;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-chip{flex:0 0 auto !important;white-space:nowrap !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #pricing .plan-card{padding:18px 16px !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #pricing .plan-list{display:grid !important;grid-template-columns:1fr 1fr !important;column-gap:12px !important;row-gap:6px !important;margin:12px 0 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #pricing .plan-list li{font-size:12.5px !important;line-height:1.35 !important;margin:0 !important;padding-top:0 !important;padding-bottom:0 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #pricing :is(.plan-desc,.plan-pay){font-size:13.5px !important;line-height:1.5 !important;margin:6px 0 !important}
+}
