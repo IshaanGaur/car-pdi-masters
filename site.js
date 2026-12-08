@@ -419,7 +419,7 @@
       const params=new URLSearchParams({bookingId:code,bookingDocId:ref.id,bookingAmount:String(booking)});
       if(typeof window.gtag==='function') window.gtag('event','payment_start',{event_category:'conversion',payment_stage:'booking_to_payment',booking_plan:plan,page_location:window.location.href});
       setTimeout(()=>location.href='/payment.html?'+params.toString(),250);
-    }catch(err){if(msg)msg.textContent=err.message||'Booking could not be created. Please call or WhatsApp us.';if(btn){btn.disabled=false;btn.textContent=`Continue to \u20B9${Number(window.CPM_PRICING?.bookingAmount||0).toLocaleString('en-IN')} Payment`}}
+    }catch(err){const denied=err&&(err.code==='permission-denied'||/permission/i.test(String(err.message||'')));if(typeof window.gtag==='function'&&denied) window.gtag('event','booking_blocked',{event_category:'lead',inspection_type:String(document.getElementById('type')?.value||''),page_location:window.location.href});if(msg)msg.textContent=denied?'This booking could not be saved online. No payment was taken. Please call or WhatsApp 99711 16411 and we will book it for you.':(err.message||'Booking could not be created. Please call or WhatsApp us.');if(btn){btn.disabled=false;btn.textContent=`Continue to \u20B9${Number(window.CPM_PRICING?.bookingAmount||0).toLocaleString('en-IN')} Payment`}}
     return false;
   };
   
