@@ -6837,3 +6837,9 @@ html body:not(#cpm-a):not(#cpm-b) .brands-section .brand-card:is(:hover,:focus-v
     content:"Swipe for more \2192";display:block;margin-top:8px;color:#8fb4d9;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none
   }
 }
+
+/* Booking form date: the chosen date was dark text on the navy field
+   (old light-theme rule). Show it in white, with a dark calendar popup. */
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form input[type="date"]{color:#fff !important;-webkit-text-fill-color:#fff !important;color-scheme:dark !important}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form input[type="date"]::-webkit-datetime-edit,
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form input[type="date"]::-webkit-datetime-edit-fields-wrapper{color:#fff !important;-webkit-text-fill-color:#fff !important}
