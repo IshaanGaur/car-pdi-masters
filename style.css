@@ -6813,3 +6813,27 @@ html body:not(#cpm-a):not(#cpm-b) .brands-section .brand-card:is(:hover,:focus-v
   html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #pricing .plan-list li{font-size:12.5px !important;line-height:1.35 !important;margin:0 !important;padding-top:0 !important;padding-bottom:0 !important}
   html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #pricing :is(.plan-desc,.plan-pay){font-size:13.5px !important;line-height:1.5 !important;margin:6px 0 !important}
 }
+
+/* =========================================================
+   PHONE: SWIPE ROWS FOR LONG CARD LISTS ON THE HOME PAGE
+   Reviews, guides, inspection media, AI answers, experience and
+   city cards sit in one row the visitor swipes sideways, so the
+   page is shorter. Every card stays in the HTML.
+   ========================================================= */
+@media(max-width:640px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) :is(#home-reviews .review-grid,#resources .resource-grid,#inspection-media .resource-grid,#ai-answers .resource-grid,#inspection-experience .service-grid,#locations .city-grid){
+    display:flex !important;flex-wrap:nowrap !important;gap:12px !important;
+    overflow-x:auto !important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    margin-left:-16px !important;margin-right:-16px !important;padding:4px 16px 14px !important;
+    scroll-padding-left:16px;scrollbar-width:none;grid-template-columns:none !important;
+  }
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) :is(#home-reviews .review-grid,#resources .resource-grid,#inspection-media .resource-grid,#ai-answers .resource-grid,#inspection-experience .service-grid,#locations .city-grid)::-webkit-scrollbar{display:none}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) :is(#home-reviews .review-grid,#resources .resource-grid,#inspection-media .resource-grid,#ai-answers .resource-grid,#inspection-experience .service-grid,#locations .city-grid) > *{
+    flex:0 0 84% !important;width:84% !important;min-width:0 !important;max-width:none !important;
+    scroll-snap-align:start;margin:0 !important;
+  }
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #home-reviews .review-card p:not(.review-stars){font-size:14.5px !important;line-height:1.5 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) :is(#home-reviews,#resources,#inspection-media,#ai-answers,#inspection-experience,#locations) .section-head::after{
+    content:"Swipe for more \2192";display:block;margin-top:8px;color:#8fb4d9;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none
+  }
+}
