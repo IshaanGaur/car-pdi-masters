@@ -38,7 +38,7 @@ jobs:
           python3 - <<'PY'
           import gzip,hashlib,json,os
           files={}
-          for path in ['index.html','assets/index-cpmCities1.js']:
+          for path in ['index.html','assets/index-cpmNcr1.js']:
               data=gzip.compress(open('admin-panel/'+path,'rb').read(),mtime=0)
               h=hashlib.sha256(data).hexdigest()
               os.makedirs('gz',exist_ok=True); open('gz/'+h,'wb').write(data)
@@ -51,11 +51,11 @@ jobs:
             curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/octet-stream" --data-binary @gz/$h "$URL/$h" >/dev/null
           done
           curl -fsS "${H[@]}" -X PATCH "$API/$NEW?update_mask=status" -d '{"status":"FINALIZED"}' | jq '{name,status,fileCount}'
-          curl -fsS "${H[@]}" -X POST "$API/$SITE/releases?versionName=$NEW" -d '{"message":"Admin locations: add Noida, Greater Noida, Ghaziabad, Faridabad cities"}' | jq '{name,releaseTime}'
+          curl -fsS "${H[@]}" -X POST "$API/$SITE/releases?versionName=$NEW" -d '{"message":"Admin locations: one sync for all Delhi NCR locations"}' | jq '{name,releaseTime}'
       - name: Verify live admin
         run: |
           sleep 10
-          curl -fsS https://car-pdi-masters-admin.web.app/ | grep -q index-cpmCities1.js
-          curl -fsS https://car-pdi-masters-admin.web.app/assets/index-cpmCities1.js | grep -q "Greater Noida"
-          curl -fsS https://car-pdi-masters-admin.web.app/assets/index-cpmCities1.js | grep -q "EV Car PDI Booking Amount"
+          curl -fsS https://car-pdi-masters-admin.web.app/ | grep -q index-cpmNcr1.js
+          curl -fsS https://car-pdi-masters-admin.web.app/assets/index-cpmNcr1.js | grep -q "NCR Locations"
+          curl -fsS https://car-pdi-masters-admin.web.app/assets/index-cpmNcr1.js | grep -q "EV Car PDI Booking Amount"
           echo "Live admin has the new cities and the EV & Luxury pricing fields"
