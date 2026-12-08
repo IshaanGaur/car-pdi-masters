@@ -808,6 +808,16 @@
     top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
     document.body.appendChild(wa);
     document.body.appendChild(top);
+    // Phones: a bar fixed to the bottom with Call and WhatsApp, so calling is one tap from anywhere.
+    if(!/\/payment/.test(location.pathname) && !document.querySelector('.cpm-callbar')){
+      const bar=document.createElement('nav');
+      bar.className='cpm-callbar';
+      bar.setAttribute('aria-label','Call or WhatsApp Car PDI Masters');
+      bar.innerHTML='<a class="cb-call" href="tel:+919971116411"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call 99711 16411</a>'+
+        '<a class="cb-wa" href="'+wa.href+'" target="_blank" rel="noopener">WhatsApp</a>';
+      document.body.appendChild(bar);
+      document.body.classList.add('has-callbar');
+    }
     const toggle=()=>top.classList.toggle('show',window.scrollY>400);
     window.addEventListener('scroll',toggle,{passive:true});
     toggle();
