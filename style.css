@@ -6843,3 +6843,51 @@ html body:not(#cpm-a):not(#cpm-b) .brands-section .brand-card:is(:hover,:focus-v
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form input[type="date"]{color:#fff !important;-webkit-text-fill-color:#fff !important;color-scheme:dark !important}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form input[type="date"]::-webkit-datetime-edit,
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form input[type="date"]::-webkit-datetime-edit-fields-wrapper{color:#fff !important;-webkit-text-fill-color:#fff !important}
+
+/* =========================================================
+   SOCIAL BUTTONS (home "Guides & proof" section + footer)
+   One compact row instead of separate social cards.
+   ========================================================= */
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social-label{color:#b9cce0 !important;font-size:14px;font-weight:600;margin-right:4px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 10px;border:1px solid rgba(88,199,255,.28) !important;border-radius:999px;background:#0d2a52 !important;color:#fff !important;font-size:14px;font-weight:700;text-decoration:none !important;line-height:1}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social-btn svg{flex:0 0 auto;width:28px;height:28px;padding:5px;border-radius:50%;background:#fff;box-sizing:border-box}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social-btn.yt svg{color:#ff0000}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social-btn.ig svg{color:#d6249f}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social-btn.fb svg{color:#1877f2}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social-btn.li svg{color:#0a66c2}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social-btn:hover{border-color:#6dd5ff !important;background:#113563 !important}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social-btn:focus-visible{outline:3px solid #7cb4ff;outline-offset:2px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social-footer{margin-top:14px;gap:8px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social-footer .cpm-social-btn{padding:0;border:0 !important;background:transparent !important}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social-footer .cpm-social-btn svg{width:36px;height:36px;padding:8px}
+@media(max-width:640px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-social-label{flex-basis:100%}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #inspection-media .cpm-social{display:grid;grid-template-columns:1fr 1fr}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #inspection-media .cpm-social-label{grid-column:1/-1}
+}
+
+/* =========================================================
+   DESKTOP CARD RAILS: Locations, Resources, AI answers
+   Cards sit in one row; the next card peeks in; arrow buttons
+   (added by site.js) next to the heading move the row.
+   ========================================================= */
+@media(min-width:641px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) :is(#locations .city-grid,#resources .resource-grid,#ai-answers .resource-grid){
+    display:flex !important;flex-wrap:nowrap !important;gap:18px !important;grid-template-columns:none !important;
+    overflow-x:auto !important;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px !important;
+  }
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) :is(#locations .city-grid,#resources .resource-grid,#ai-answers .resource-grid)::-webkit-scrollbar{display:none}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) :is(#resources .resource-grid,#ai-answers .resource-grid) > *{flex:0 0 calc((100% - 36px) / 3.15) !important;max-width:none !important;min-width:0 !important;scroll-snap-align:start;margin:0 !important}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-grid > *{flex:0 0 calc((100% - 18px) / 2.15) !important;max-width:none !important;min-width:0 !important;scroll-snap-align:start;margin:0 !important}
+}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-rail-nav{display:none}
+@media(min-width:641px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-rail-nav{display:flex;gap:10px;flex:0 0 auto;margin-bottom:6px}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-rail-nav[hidden]{display:none}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-rail-nav button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(88,199,255,.4);background:#0d2a52;color:#fff;cursor:pointer;padding:0}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-rail-nav button:hover:not(:disabled){background:#1677ff;border-color:#1677ff}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-rail-nav button:disabled{opacity:.35;cursor:default}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .cpm-rail-nav button:focus-visible{outline:3px solid #7cb4ff;outline-offset:2px}
+}
