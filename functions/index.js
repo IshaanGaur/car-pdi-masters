@@ -239,6 +239,9 @@ async function recordCapturedPayment(orderId, payment, source) {
         bookingPaymentUtr: payment.id, bookingPaymentRemarks: 'Razorpay captured payment verified',
         razorpayOrderId: orderId, razorpayPaymentId: payment.id,
         bookingFullyPaid: ['PAID', 'APPROVED'].includes(booking.balancePaymentStatus),
+        // Same rule as the Admin panel: a paid booking moves to CONFIRMED.
+        // The balance payment is tracked separately (balancePaymentStatus).
+        ...(['NEW', 'PAYMENT_PENDING'].includes(booking.bookingStatus) ? { bookingStatus: 'CONFIRMED' } : {}),
         updatedAt: FieldValue.serverTimestamp()
       });
     }
@@ -247,6 +250,22 @@ async function recordCapturedPayment(orderId, payment, source) {
       paymentCapturedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp()
     }, { merge: true });
     tx.set(lockRef, { status: 'PAID', orderId, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+  });
+}
+
+// A booking whose booking payment is already recorded as paid moves from
+// NEW/PAYMENT_PENDING to CONFIRMED (Admin panel rule). Safe to call twice.
+// Covers payments recorded by the webhook before this function ran.
+async function confirmPaidBooking(bookingDocId) {
+  if (!bookingDocId) return;
+  const ref = db.doc(`bookings/${bookingDocId}`);
+  await db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    if (!snap.exists) return;
+    const b = snap.data();
+    if (['PAID', 'APPROVED'].includes(b.bookingPaymentStatus) && ['NEW', 'PAYMENT_PENDING'].includes(b.bookingStatus)) {
+      tx.update(ref, { bookingStatus: 'CONFIRMED', updatedAt: FieldValue.serverTimestamp() });
+    }
   });
 }
 
@@ -272,6 +291,7 @@ exports.cpmConfirmBookingRazorpayPaymentV1 = onCall({ region: REGION, secrets: v
   const expected = crypto.createHmac('sha256', auth.keySecret).update(`${orderId}|${paymentId}`).digest('hex');
   if (!safeEqualHex(expected, signature)) throw new HttpsError('permission-denied', 'Razorpay payment signature could not be verified.');
   if (booking?.bookingPaymentStatus === 'PAID' && booking.razorpayPaymentId === paymentId) {
+    await confirmPaidBooking(bookingDocId).catch((e) => console.error('Booking status update failed:', e.message));
     return { paid: true, bookingId: bookingCode };
   }
   validateBooking(booking, bookingCode, phone);
@@ -289,6 +309,7 @@ exports.cpmConfirmBookingRazorpayPaymentV1 = onCall({ region: REGION, secrets: v
     console.error('Captured payment could not be recorded:', error.message);
     throw new HttpsError('internal', 'Razorpay captured the payment; the booking update is being reconciled. Please contact support if it does not update.');
   }
+  await confirmPaidBooking(bookingDocId).catch((e) => console.error('Booking status update failed:', e.message));
   return { paid: true, bookingId: bookingCode };
 });
 
