@@ -51,7 +51,7 @@ const FOOTER = '<footer><div class="container footergrid">' +
   '<div class="footer-about"><a class="brand footer-brand" href="/" aria-label="Car PDI Masters home"><img src="/assets/cpm-logo.png" alt="Car PDI Masters"></a>' +
   '<p>Independent new car PDI, used car PDI, EV car PDI and luxury car inspection across Delhi NCR: Delhi, Gurugram, Noida, Greater Noida, Ghaziabad and Faridabad.</p>' +
   `<p class="footer-contact"><a href="tel:+919971116411">📞 99711 16411</a><a href="${WA}" target="_blank" rel="noopener">WhatsApp Us</a><a href="mailto:admin@carmasters.co.in">✉ admin@carmasters.co.in</a></p></div>` +
-  '<div><h4>Services</h4><ul class="footer-links">' +
+  '<div><h2 class="footer-heading">Services</h2><ul class="footer-links">' +
   '<li><a href="/services/new-car-pdi.html">New Car PDI</a></li>' +
   '<li><a href="/services/used-car-pdi.html">Used Car PDI</a></li>' +
   '<li><a href="/services/ev-car-pdi.html">EV Car PDI</a></li>' +
@@ -59,7 +59,7 @@ const FOOTER = '<footer><div class="container footergrid">' +
   '<li><a href="/services/360-degree-car-inspection.html">360° Car Inspection</a></li>' +
   '<li><a href="/car-pdi/">Car PDI by Brand &amp; Model</a></li>' +
   '</ul></div>' +
-  '<div><h4>Locations</h4><ul class="footer-links">' +
+  '<div><h2 class="footer-heading">Locations</h2><ul class="footer-links">' +
   '<li><a href="/locations/delhi.html">Car PDI Service in Delhi</a></li>' +
   '<li><a href="/locations/gurugram.html">Car PDI Service in Gurgaon</a></li>' +
   '<li><a href="/locations/noida.html">Car PDI in Noida</a></li>' +
@@ -68,7 +68,7 @@ const FOOTER = '<footer><div class="container footergrid">' +
   '<li><a href="/locations/faridabad.html">Car PDI in Faridabad</a></li>' +
   '<li><a href="/site-map.html">All Locations</a></li>' +
   '</ul></div>' +
-  '<div><h4>Company</h4><ul class="footer-links">' +
+  '<div><h2 class="footer-heading">Company</h2><ul class="footer-links">' +
   '<li><a href="/about-us.html">About Us</a></li>' +
   '<li><a href="/#process">How It Works</a></li>' +
   '<li><a href="/car-pdi-price.html">Car PDI Price</a></li>' +

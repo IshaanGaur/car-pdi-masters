@@ -21,6 +21,7 @@
       "package.json",
       "package-lock.json",
       "config/README*",
+      "**/README.md",
       "config/cms-import*.json",
       "assets/cpm-favicon-test*",
       "DEPLOY-WEBSITE.md",
