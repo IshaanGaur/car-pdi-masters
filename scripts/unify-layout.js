@@ -31,7 +31,7 @@ function header(isHome) {
     [p + '#contact', 'Contact']
   ].map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
   return '<header class="nav"><div class="container navin">' +
-    '<a class="brand" href="/" aria-label="Car PDI Masters home"><img src="/assets/cpm-logo.png" alt="Car PDI Masters"></a>' +
+    '<a class="brand" href="/" aria-label="Car PDI Masters home"><img src="/assets/cpm-logo.png" width="193" height="240" alt="Car PDI Masters"></a>' +
     '<button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">☰</button>' +
     `<nav class="links" id="main-navigation" aria-label="Main navigation">${links}</nav>` +
     `<div class="nav-actions"><a class="whatsapp-link" href="${WA_TEXT}" target="_blank" rel="noopener">WhatsApp</a>` +
@@ -48,7 +48,7 @@ function strip(label) {
 }
 
 const FOOTER = '<footer><div class="container footergrid">' +
-  '<div class="footer-about"><a class="brand footer-brand" href="/" aria-label="Car PDI Masters home"><img src="/assets/cpm-logo.png" alt="Car PDI Masters"></a>' +
+  '<div class="footer-about"><a class="brand footer-brand" href="/" aria-label="Car PDI Masters home"><img src="/assets/cpm-logo.png" width="193" height="240" alt="Car PDI Masters"></a>' +
   '<p>Independent new car PDI, used car PDI, EV car PDI and luxury car inspection across Delhi NCR: Delhi, Gurugram, Noida, Greater Noida, Ghaziabad and Faridabad.</p>' +
   `<p class="footer-contact"><a href="tel:+919971116411">📞 99711 16411</a><a href="${WA}" target="_blank" rel="noopener">WhatsApp Us</a><a href="mailto:admin@carmasters.co.in">✉ admin@carmasters.co.in</a></p></div>` +
   '<div><h2 class="footer-heading">Services</h2><ul class="footer-links">' +
