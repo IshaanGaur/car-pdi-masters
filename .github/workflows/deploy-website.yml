@@ -54,6 +54,9 @@ jobs:
         continue-on-error: true
         run: firebase deploy --debug --config firebase.website.json --only functions:payments:cpmSubmitWebsiteEnquiryV1 --project car-pdi-masters --non-interactive
 
+      - name: Deploy booking payment order Cloud Function
+        run: firebase deploy --config firebase.website.json --only functions:payments:cpmCreateBookingRazorpayOrderV1 --project car-pdi-masters --non-interactive
+
       - name: Verify DLF Phase 1 on deployed hosts
         run: |
           set -euo pipefail

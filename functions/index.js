@@ -3,6 +3,7 @@ const { initializeApp } = require('firebase-admin/app');
 const { getFirestore, FieldValue } = require('firebase-admin/firestore');
 const { onCall, onRequest, HttpsError } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
+const { checkAgainstAdminPricing } = require('./pricing-guard');
 
 initializeApp();
 const db = getFirestore();
@@ -41,7 +42,7 @@ function normalizePhone(value) {
   return String(value || '').replace(/\D/g, '').slice(-10);
 }
 
-function validateBooking(booking, bookingCode, phone) {
+function validateBooking(booking, bookingCode, phone, adminPricing) {
   if (!booking || booking.bookingId !== bookingCode) {
     throw new HttpsError('not-found', 'Booking could not be verified. Reopen your booking link.');
   }
@@ -60,10 +61,20 @@ function validateBooking(booking, bookingCode, phone) {
   if (!Number.isFinite(amount) || amount <= 0 || !Number.isFinite(total) || amount > total || Math.abs(total - amount - balance) > 0.01) {
     throw new HttpsError('failed-precondition', 'The saved Admin pricing for this booking is invalid.');
   }
-  if (booking.currency !== 'INR' || !['TEST', 'LIVE'].includes(booking.paymentMode)) {
-    throw new HttpsError('failed-precondition', 'The booking currency or Admin payment mode is not configured.');
+  if (booking.currency !== 'INR') {
+    throw new HttpsError('failed-precondition', 'The booking currency is not configured.');
   }
-  return { amountPaise: Math.round(amount * 100), amount, mode: booking.paymentMode };
+  // When creating an order: the browser writes the booking, so the charged
+  // amount must be one of the booking amounts set in Admin pricing, and the
+  // mode always comes from Admin. After payment (no adminPricing passed) the
+  // order itself is the record, so a later price change never blocks a paid customer.
+  if (adminPricing === undefined) return { amountPaise: Math.round(amount * 100), amount, mode: booking.paymentMode };
+  const guard = checkAgainstAdminPricing(amount, adminPricing);
+  if (!guard.ok) {
+    console.error('Booking amount not in Admin pricing:', bookingCode, amount);
+    throw new HttpsError('failed-precondition', 'This booking amount could not be verified. No payment was taken. Please call or WhatsApp 99711 16411.');
+  }
+  return { amountPaise: Math.round(amount * 100), amount, mode: guard.mode };
 }
 
 async function razorpayRequest(path, method, data, auth) {
@@ -112,10 +123,12 @@ exports.cpmCreateBookingRazorpayOrderV1 = onCall({ region: REGION, secrets: orde
   const bookingRef = db.doc(`bookings/${bookingDocId}`);
   const lockRef = db.doc(`razorpayBookingOrders/${bookingDocId}`);
   const lockToken = crypto.randomUUID();
+  const pricingRef = db.doc('pricing/current');
   const reservation = await db.runTransaction(async (tx) => {
-    const [bookingSnap, lockSnap] = await Promise.all([tx.get(bookingRef), tx.get(lockRef)]);
+    const [bookingSnap, lockSnap, pricingSnap] = await Promise.all([tx.get(bookingRef), tx.get(lockRef), tx.get(pricingRef)]);
     const booking = bookingSnap.exists ? bookingSnap.data() : null;
-    const pricing = validateBooking(booking, bookingCode, phone);
+    const adminPricing = pricingSnap.exists ? pricingSnap.data() : {};
+    const pricing = validateBooking(booking, bookingCode, phone, adminPricing);
     const lock = lockSnap.exists ? lockSnap.data() : null;
     if (lock?.status === 'CREATED' && lock.orderId) return { existingOrderId: lock.orderId, booking, pricing };
     if (lock?.status === 'CREATING' && Number(lock.leaseUntil || 0) > Date.now()) {
@@ -126,7 +139,7 @@ exports.cpmCreateBookingRazorpayOrderV1 = onCall({ region: REGION, secrets: orde
       amountPaise: pricing.amountPaise, lockToken, leaseUntil: Date.now() + 90000,
       updatedAt: FieldValue.serverTimestamp()
     }, { merge: true });
-    return { booking, pricing };
+    return { booking, pricing, adminPricing };
   });
 
   if (reservation.existingOrderId) {
@@ -153,7 +166,7 @@ exports.cpmCreateBookingRazorpayOrderV1 = onCall({ region: REGION, secrets: orde
         throw new HttpsError('aborted', 'Payment setup changed. Please try again.');
       }
       const current = bookingSnap.data();
-      validateBooking(current, bookingCode, phone);
+      validateBooking(current, bookingCode, phone, reservation.adminPricing);
       tx.set(orderRef, {
         bookingDocId, bookingCode, amountPaise: reservation.pricing.amountPaise,
         currency: 'INR', paymentMode: reservation.pricing.mode, status: 'CREATED',
