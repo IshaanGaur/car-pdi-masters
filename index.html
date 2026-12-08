@@ -121,7 +121,7 @@
     </div>
     <div class="hero-visual">
       <div class="hero-car-wrap" aria-hidden="true">
-        <img class="hero-car-image" src="https://images.pexels.com/photos/13982780/pexels-photo-13982780.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/13982780/pexels-photo-13982780.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/13982780/pexels-photo-13982780.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/13982780/pexels-photo-13982780.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w" sizes="(max-width: 768px) 100vw, 55vw" alt="Car PDI inspection across Delhi NCR by Car PDI Masters" width="1600" height="1067" fetchpriority="high">
+        <img class="hero-car-image" src="https://images.pexels.com/photos/13982780/pexels-photo-13982780.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/13982780/pexels-photo-13982780.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/13982780/pexels-photo-13982780.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/13982780/pexels-photo-13982780.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w" sizes="(max-width: 768px) 100vw, 55vw" alt="" width="1600" height="1067" fetchpriority="high">
       </div>
             <div class="hero-panel">
         <div class="panel-top"><span class="live-dot"></span><span>Inspection Coverage</span><b>DELHI NCR</b></div>
@@ -1042,12 +1042,12 @@
         </div>
         <p>New car PDI, used car PDI and car inspection across major Noida showroom, residential and commercial corridors.</p>
         <div class="city-chips">
-          <span class="city-chip">Central &amp; Established Noida</span>
-          <span class="city-chip">Central &amp; South Noida</span>
-          <span class="city-chip">IT, Industrial &amp; Electronic City</span>
-          <span class="city-chip">Central High-Rise &amp; Residential Noida</span>
-          <span class="city-chip">Phase 2, NSEZ &amp; Mid-Noida</span>
-          <span class="city-chip">Expressway &amp; South Noida</span>
+          <a class="city-chip" href="/locations/noida/sector-18.html">Sector 18</a>
+          <a class="city-chip" href="/locations/noida/sector-62.html">Sector 62</a>
+          <a class="city-chip" href="/locations/noida/sector-63.html">Sector 63</a>
+          <a class="city-chip" href="/locations/noida/sector-76.html">Sector 76</a>
+          <a class="city-chip" href="/locations/noida/sector-137.html">Sector 137</a>
+          <a class="city-chip" href="/locations/noida/sector-150.html">Sector 150</a>
         </div>
       </div>
 
@@ -1094,7 +1094,6 @@
           <span class="city-chip">Surajkund &amp; South Faridabad</span>
         </div>
       </div>
-    </div>
     </div>
   </div>
 </section>
@@ -1244,6 +1243,8 @@
       <label><span>Customer Name *</span><input id="name" autocomplete="name" placeholder="Your name" required></label>
       <label><span>Mobile Number *</span><input id="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp / mobile number" required></label>
       <label class="full"><span>Email *</span><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="For your booking details and inspection report" required></label>
+      <label class="full booking-lead-consent"><span><input id="bookingLeadConsent" type="checkbox" required> <b>I agree to be contacted by phone or WhatsApp about this inspection.</b></span></label>
+      <p class="form-msg full" id="bookingLeadMsg" aria-live="polite"></p>
       <label><span>Inspection Type *</span><select id="type" required><option value="">Select inspection type</option><option>New Car PDI</option><option>New Car Inspection</option><option>Used Car PDI</option><option>Used Car Inspection</option><option>Pre-Purchase Car Inspection</option><option>Luxury Car PDI</option><option>EV Car PDI</option></select></label>
       <label><span>Inspection Location *</span><select id="location" required><option value="">Loading active locations…</option></select></label>
       <p class="form-msg full" id="locationMsg">Loading active locations…</p>
