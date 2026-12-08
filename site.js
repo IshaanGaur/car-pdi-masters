@@ -354,7 +354,9 @@
       const snap=await fs.getDocs(fs.query(fs.collection(firestoreDb,'locations'),fs.where('status','==','ACTIVE'),fs.where('enabledForOrders','==',true)));
       const rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.name).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
       select.innerHTML='<option value="">Inspection Location</option>';
-      rows.forEach(x=>{const city=x.city||'Delhi';const o=document.createElement('option');o.value=city==='Delhi'?x.name:`${x.name}, ${city}`;o.dataset.slug=x.id;o.textContent=`${x.name}, ${city}`;select.appendChild(o)});
+      const cityOrder=['Delhi','Gurugram','Noida','Greater Noida','Ghaziabad','Faridabad'],rank=c=>{const i=cityOrder.indexOf(c);return i<0?cityOrder.length:i},groups={};
+      rows.forEach(x=>{const city=x.city||'Delhi';(groups[city]=groups[city]||[]).push(x)});
+      Object.keys(groups).sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b)).forEach(city=>{const g=document.createElement('optgroup');g.label=city;groups[city].sort((a,b)=>{const o=n=>/^(other|all) /i.test(String(n))?1:0;return o(a.name)-o(b.name)||String(a.name).localeCompare(String(b.name),undefined,{numeric:true})}).forEach(x=>{const o=document.createElement('option');o.value=city==='Delhi'?x.name:`${x.name}, ${city}`;o.dataset.slug=x.id;o.textContent=`${x.name}, ${city}`;g.appendChild(o)});select.appendChild(g)});
       select.disabled=rows.length===0;
       if(!rows.length) select.innerHTML='<option value="">No locations currently accepting orders</option>';
       const note=document.getElementById('locationMsg'); if(note) note.textContent=rows.length?`${rows.length} Delhi NCR locations currently accepting new bookings.`:'No location is currently accepting new bookings. Please call or WhatsApp us.';
