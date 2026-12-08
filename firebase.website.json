@@ -22,6 +22,7 @@
       "package-lock.json",
       "config/README*",
       "**/README.md",
+      "firestore.rules",
       "config/cms-import*.json",
       "assets/cpm-favicon-test*",
       "DEPLOY-WEBSITE.md",

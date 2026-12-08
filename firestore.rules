@@ -1,0 +1,411 @@
+rules_version = '2';
+
+// Car PDI Masters - Firestore rules. Live since 25 Oct 2026; Luxury/EV plans added 8 Dec 2026.
+// Based on the live rules pasted on 15 Oct 2026, which match
+// D:\Car PDI Masters\Car PDI Masters_21-13\admin\firestore.rules. Every change is marked "CHANGED".
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSuperAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'admin@carmasters.co.in';
+    }
+
+    function accessDoc() {
+      return get(
+        /databases/$(database)/documents/admin_access/$(request.auth.uid)
+      );
+    }
+
+    function hasRole(role) {
+      return signedIn()
+        && accessDoc().data.role == role
+        && accessDoc().data.status == 'ACTIVE';
+    }
+
+    function isSeoAdmin() {
+      return hasRole('SEO_ADMIN');
+    }
+
+    function isInspectionAdmin() {
+      return hasRole('INSPECTION_ADMIN');
+    }
+
+    function isOpsAdmin() {
+      return isSuperAdmin() || isInspectionAdmin();
+    }
+
+    function isSeoEditor() {
+      return isSuperAdmin() || isSeoAdmin();
+    }
+
+    function inspectorEmail() {
+      return signedIn() && request.auth.token.email != null
+        ? request.auth.token.email
+        : '';
+    }
+
+    function approvedInspector() {
+      return signedIn()
+        && exists(
+          /databases/$(database)/documents/inspectors/$(request.auth.uid)
+        )
+        && (
+          get(
+            /databases/$(database)/documents/inspectors/$(request.auth.uid)
+          ).data.approved == true
+          || get(
+            /databases/$(database)/documents/inspectors/$(request.auth.uid)
+          ).data.enabled == true
+          || get(
+            /databases/$(database)/documents/inspectors/$(request.auth.uid)
+          ).data.active == true
+        );
+    }
+
+    function isInspectorRecord(id) {
+      return signedIn()
+        && resource.data.email is string
+        && resource.data.email == inspectorEmail();
+    }
+
+    function isInspectorAssignment() {
+      return signedIn()
+        && (
+          (
+            resource.data.inspectorId is string
+            && resource.data.inspectorId == request.auth.uid
+          )
+          || (
+            resource.data.inspectorEmail is string
+            && resource.data.inspectorEmail == inspectorEmail()
+          )
+        );
+    }
+
+    function isNewInspectorAssignment() {
+      return approvedInspector()
+        && (
+          (
+            request.resource.data.inspectorId is string
+            && request.resource.data.inspectorId == request.auth.uid
+          )
+          || (
+            request.resource.data.inspectorEmail is string
+            && request.resource.data.inspectorEmail == inspectorEmail()
+          )
+        );
+    }
+
+    // CHANGED: a new report must belong to an assignment that is really
+    // assigned to this inspector (same document ID as the assignment).
+    function ownsAssignment(id) {
+      return exists(
+          /databases/$(database)/documents/inspector_assignments/$(id)
+        )
+        && get(
+          /databases/$(database)/documents/inspector_assignments/$(id)
+        ).data.inspectorId == request.auth.uid;
+    }
+
+    // CHANGED: the only booking fields an Inspection Admin may change
+    // (assigning inspectors, creating inspections, approving reports).
+    function inspectionAdminBookingFieldsOnly() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'bookingStatus', 'currentInspectorId', 'currentInspectorName',
+        'currentAssignmentId', 'inspectionId', 'reportReviewStatus',
+        'reportApprovedAt', 'updatedAt', 'updatedBy'
+      ]);
+    }
+
+    match /admin_access/{uid} {
+      allow read: if isSuperAdmin()
+        || (signedIn() && request.auth.uid == uid);
+
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email is string
+        && request.resource.data.role in [
+          'SEO_ADMIN',
+          'INSPECTION_ADMIN'
+        ]
+        && request.resource.data.requestedRole == request.resource.data.role
+        && request.resource.data.status == 'PENDING';
+
+      allow update, delete: if isSuperAdmin();
+    }
+
+    match /pricing/current {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    match /locations/{locationId} {
+      allow read: if (
+        resource.data.status == 'ACTIVE'
+        && resource.data.enabledForOrders == true
+      ) || isSuperAdmin();
+
+      allow write: if isSuperAdmin();
+    }
+
+    // A website booking's plan and price must agree with Admin pricing.
+    // Bookings without a plan (older website code) count as Standard.
+    function validPlanPrice(p) {
+      let plan = request.resource.data.get('packageId', 'standard-pdi');
+      return (
+          plan == 'standard-pdi'
+          && request.resource.data.totalServicePrice == p.finalAmount
+          && request.resource.data.bookingAmount == p.bookingAmount
+          && request.resource.data.balanceAmount == p.balanceAmount
+        ) || (
+          plan == 'comprehensive-360-pdi'
+          && p.get('comprehensiveFinalAmount', null) is number
+          && request.resource.data.totalServicePrice == p.comprehensiveFinalAmount
+          && request.resource.data.bookingAmount
+            == p.get('comprehensiveBookingAmount', p.bookingAmount)
+          && request.resource.data.balanceAmount == p.comprehensiveBalanceAmount
+        ) || (
+          // CHANGED 2026-12-08: Luxury and EV Car PDI packages. Same
+          // defaults as the website (Luxury 4,999 / 1,999 booking,
+          // EV 2,999 / 499 booking) unless Admin pricing sets services.*.
+          plan == 'luxury-car-pdi'
+          && request.resource.data.totalServicePrice
+            == p.get('services', {}).get('luxuryCarPdi', {}).get('price', 4999)
+          && request.resource.data.bookingAmount
+            == p.get('services', {}).get('luxuryCarPdi', {}).get('bookingAmount', 1999)
+          && request.resource.data.balanceAmount
+            == request.resource.data.totalServicePrice - request.resource.data.bookingAmount
+        ) || (
+          plan == 'ev-car-pdi'
+          && request.resource.data.totalServicePrice
+            == p.get('services', {}).get('evCarPdi', {}).get('price', 2999)
+          && request.resource.data.bookingAmount
+            == p.get('services', {}).get('evCarPdi', {}).get('bookingAmount', 499)
+          && request.resource.data.balanceAmount
+            == request.resource.data.totalServicePrice - request.resource.data.bookingAmount
+        );
+    }
+
+    match /bookings/{bookingId} {
+      allow create: if
+        request.resource.data.source == 'WEBSITE'
+        && request.resource.data.bookingStatus == 'PAYMENT_PENDING'
+        && request.resource.data.bookingPaymentStatus == 'PENDING'
+        && request.resource.data.balancePaymentStatus == 'PENDING'
+        && request.resource.data.currency == 'INR'
+        // CHANGED: payment mode must match the Admin pricing record, so a
+        // booking cannot switch itself to TEST and be "paid" with a test card.
+        && request.resource.data.paymentMode
+          == get(
+            /databases/$(database)/documents/pricing/current
+          ).data.paymentMode
+        && request.resource.data.inspectionLocation is string
+        && request.resource.data.locationSlug is string
+        && request.resource.data.inspectionDate is string
+        && request.resource.data.customerName is string
+        && request.resource.data.customerPhone is string
+        // CHANGED 2026-10-25: two plans. The booking's prices (total,
+        // online booking amount, balance) must match the Admin pricing
+        // record for the plan it chose (Standard or Comprehensive).
+        && validPlanPrice(
+          get(/databases/$(database)/documents/pricing/current).data
+        )
+        && get(
+          /databases/$(database)/documents/locations/$(request.resource.data.locationSlug)
+        ).data.status == 'ACTIVE'
+        && get(
+          /databases/$(database)/documents/locations/$(request.resource.data.locationSlug)
+        ).data.enabledForOrders == true;
+
+      // CHANGED: Inspection Admin can now read bookings (needed for the
+      // Inspector Assignments and Inspections screens).
+      allow read: if isOpsAdmin()
+        || (
+          approvedInspector()
+          && resource.data.currentInspectorId is string
+          && resource.data.currentInspectorId == request.auth.uid
+        );
+
+      // CHANGED: Inspection Admin may change only the assignment/report fields.
+      allow update: if isSuperAdmin()
+        || (isInspectionAdmin() && inspectionAdminBookingFieldsOnly());
+
+      allow delete: if isSuperAdmin();
+    }
+
+    match /inspectors/{id} {
+      allow read, write: if isOpsAdmin();
+
+      allow read: if isInspectorRecord(id)
+        || (
+          signedIn()
+          && id == request.auth.uid
+          && approvedInspector()
+        );
+    }
+
+    match /inspector_assignments/{id} {
+      allow read, write: if isOpsAdmin();
+
+      allow read: if isInspectorAssignment()
+        && approvedInspector();
+
+      allow update: if isInspectorAssignment()
+        && approvedInspector()
+        && (
+          (
+            request.resource.data.inspectorId is string
+            && request.resource.data.inspectorId == request.auth.uid
+          )
+          || (
+            request.resource.data.inspectorEmail is string
+            && request.resource.data.inspectorEmail == inspectorEmail()
+          )
+        );
+    }
+
+    match /inspections/{id} {
+      allow read, write: if isOpsAdmin();
+
+      allow read: if isInspectorAssignment()
+        && approvedInspector();
+    }
+
+    match /inspection_reports/{id} {
+      allow read, write: if isOpsAdmin();
+
+      allow read: if isInspectorAssignment()
+        && approvedInspector();
+
+      // CHANGED: inspector may only create the report for their own assignment.
+      allow create: if isNewInspectorAssignment()
+        && (
+          request.resource.data.trainingMode == true
+          || ownsAssignment(id)
+        );
+
+      allow update: if isInspectorAssignment()
+        && approvedInspector()
+        && (
+          (
+            request.resource.data.inspectorId is string
+            && request.resource.data.inspectorId == request.auth.uid
+          )
+          || (
+            request.resource.data.inspectorEmail is string
+            && request.resource.data.inspectorEmail == inspectorEmail()
+          )
+        );
+    }
+
+    match /reports/{id} {
+      allow read, write: if isOpsAdmin();
+
+      allow read: if isInspectorAssignment()
+        && approvedInspector();
+    }
+
+    // CHANGED: new rule. Inspectors log their own travel (conveyance)
+    // entries from the app; admins can see and manage them.
+    match /conveyance_entries/{id} {
+      allow read, write: if isOpsAdmin();
+
+      allow read: if approvedInspector()
+        && resource.data.inspectorEmail == inspectorEmail();
+
+      allow create: if approvedInspector()
+        && request.resource.data.inspectorId == request.auth.uid
+        && request.resource.data.inspectorEmail == inspectorEmail();
+    }
+
+    // CHANGED: only approved inspectors and admins (not any signed-in
+    // stranger) can add to or edit the make/model/variant list.
+    match /vehicle_custom_master/{id} {
+      allow read: if signedIn();
+
+      allow create: if (approvedInspector() || isOpsAdmin())
+        && request.resource.data.type in ['make', 'model', 'variant']
+        && request.resource.data.value is string
+        && request.resource.data.normalizedValue is string
+        && request.resource.data.createdByEmail == inspectorEmail();
+
+      allow update: if (approvedInspector() || isOpsAdmin())
+        && request.resource.data.type == resource.data.type
+        && request.resource.data.value == resource.data.value
+        && request.resource.data.normalizedValue == resource.data.normalizedValue
+        && request.resource.data.createdByEmail == resource.data.createdByEmail;
+
+      allow delete: if isOpsAdmin();
+    }
+
+    match /website_pages/{id} {
+      allow read: if resource.data.status == 'PUBLISHED'
+        || isSeoEditor();
+
+      allow write: if isSeoEditor();
+    }
+
+    match /blogs/{id} {
+      allow read, write: if isSeoEditor();
+    }
+
+    match /location_content/{id} {
+      allow read: if resource.data.status == 'PUBLISHED'
+        || isSeoEditor();
+
+      allow write: if isSeoEditor();
+    }
+
+    match /reviews/{id} {
+      allow read, write: if isSeoEditor();
+    }
+
+    match /media/{id} {
+      allow read, write: if isSeoEditor();
+    }
+
+    match /seo_settings/{id} {
+      allow read, write: if isSeoEditor();
+    }
+
+    match /seo_content_plans/{id} {
+      allow read, write: if isSeoEditor();
+    }
+
+    match /service_seo/{id} {
+      allow read, write: if isSeoEditor();
+    }
+
+    // CHANGED: redirects away from the payment page can only be created
+    // by the Super Admin (an SEO admin cannot redirect /payment.html).
+    match /seo_redirects/{id} {
+      allow read: if resource.data.status == 'ACTIVE'
+        || isSeoEditor();
+
+      allow write: if isSuperAdmin()
+        || (
+          isSeoAdmin()
+          && (request.resource == null
+            || request.resource.data.fromPath != '/payment.html')
+        );
+    }
+
+    match /seo_schema/{id} {
+      allow read: if resource.data.status == 'PUBLISHED'
+        || isSeoEditor();
+
+      allow write: if isSeoEditor();
+    }
+
+    match /{document=**} {
+      allow read, write: if isSuperAdmin();
+    }
+  }
+}
