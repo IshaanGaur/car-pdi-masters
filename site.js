@@ -1043,3 +1043,34 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
+// Inner pages: arrow buttons over long desktop card rows, and a
+// "Swipe for more" line above swiped rows on phones. Layout comes
+// from style.css; this only adds controls (no layout shift).
+(function(){
+  if(document.body.classList.contains('home-page')) return;
+  var G='.coverage-grid,.related-grid:not(.price-plans),.location-service-grid,.grid3,.checkpoint-grid,.proof-grid,.resource-grid,.delhi-service-grid,.inspection-video-grid,.service-summary-grid';
+  function init(){
+    var grids; try{grids=document.querySelectorAll('main :is('+G+')')}catch(e){return}
+    var smooth=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var arrow=function(d){return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
+    Array.prototype.forEach.call(grids,function(rail){
+      if(rail.children.length<3||rail.previousElementSibling&&rail.previousElementSibling.classList.contains('cpm-rail-arrows')) return;
+      var nav=document.createElement('div'); nav.className='cpm-rail-arrows';
+      nav.innerHTML='<button type="button" aria-label="Show previous cards">'+arrow(-1)+'</button><button type="button" aria-label="Show more cards">'+arrow(1)+'</button>';
+      rail.parentNode.insertBefore(nav,rail);
+      var prev=nav.children[0], next=nav.children[1];
+      function step(){var c=rail.firstElementChild;return c?c.getBoundingClientRect().width+18:rail.clientWidth*0.8}
+      function update(){
+        var max=rail.scrollWidth-rail.clientWidth-2;
+        nav.hidden=max<=0||window.innerWidth<=640;
+        prev.disabled=rail.scrollLeft<=2; next.disabled=rail.scrollLeft>=max;
+        nav.style.setProperty('--cpm-rail-mid',Math.max(0,rail.offsetHeight/2-22)+'px');
+      }
+      prev.addEventListener('click',function(){rail.scrollBy({left:-step(),behavior:smooth?'smooth':'auto'})});
+      next.addEventListener('click',function(){rail.scrollBy({left:step(),behavior:smooth?'smooth':'auto'})});
+      rail.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
+      if(window.ResizeObserver) new ResizeObserver(update).observe(rail);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
