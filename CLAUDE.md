@@ -37,6 +37,10 @@ Read this first. It replaces re-exploring the repo at the start of a session.
 
 The source of truth is Firestore `pricing/current`, edited in the admin panel (car-pdi-masters-admin.web.app). `site.js` fills every `data-price="…"` element from it, and `config/pricing.json` is the fallback. Price page: `/car-pdi-price.html`.
 
+## Payment functions (8 Dec 2026)
+- CI deploys `cpmCreateBookingRazorpayOrderV1` and `cpmConfirmBookingRazorpayPaymentV1` from `functions/index.js`. A paid booking moves NEW/PAYMENT_PENDING → CONFIRMED (same rule as the Admin panel; inspector assignment needs CONFIRMED + PAID). Balance payment is separate (`balancePaymentStatus`).
+- `cpmRazorpayPaymentWebhookV1` is NOT deployed by CI. The live webhook (deployed 18 Oct) uses secret `LiveWebhookSecret` and returns 404 for unknown orders; the repo uses `RAZORPAY_LIVE_WEBHOOK_SECRET` and returns 200. Check which secret matches the Razorpay dashboard before ever deploying it.
+
 ## Firestore rules
 - `firestore.rules` in this repo is the live rules file (copied from the console on 8 Dec 2026, owner approved). Edit it here, not in the console, or the next deploy will overwrite the console change.
 - `.github/workflows/deploy-firestore-rules.yml` runs `scripts/firestore-rules-test.mjs` in the emulator and deploys only if every test passes.
