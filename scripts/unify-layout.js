@@ -114,7 +114,8 @@ for (const f of files) {
   }
   if (!label) label = defaultLabel(f);
 
-  html = html.replace(/<header class="nav">[\s\S]*?<\/header>/, header(isHome) + '\n' + strip(label));
+  // Header at the top; the contact strip sits just above the footer so the page starts with its content.
+  html = html.replace(/<header class="nav">[\s\S]*?<\/header>/, header(isHome));
   // Skip link for keyboard and screen-reader users, pointing at the page's <main>.
   html = html.replace(/<a class="skip-link"[^>]*>[^<]*<\/a>\s*/g, '');
   html = html.replace(/<main(?![^>]*\bid=)([^>]*)>/, '<main id="main"$1>');
@@ -124,7 +125,7 @@ for (const f of files) {
   // Breadcrumbs: one separator between items, never two in a row.
   html = html.replace(/(<span>(?:›|&#8250;)<\/span>\s*){2,}/g, '<span>›</span> ');
 
-  html = html.replace(/<footer[\s\S]*?<\/footer>/, FOOTER);
+  html = html.replace(/<footer[\s\S]*?<\/footer>/, strip(label) + '\n' + FOOTER);
   // X (Twitter) card: pages with an Open Graph image get a large preview card.
   if (/property="og:image"/.test(html) && !/name="twitter:card"/.test(html)) html = html.replace('</head>', '<meta name="twitter:card" content="summary_large_image"></head>');
   // One robots meta for every indexable page: full snippets, large image and video previews.
