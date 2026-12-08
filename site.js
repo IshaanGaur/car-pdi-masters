@@ -1048,7 +1048,7 @@
 // from style.css; this only adds controls (no layout shift).
 (function(){
   if(document.body.classList.contains('home-page')) return;
-  var G='.coverage-grid,.related-grid:not(.price-plans),.location-service-grid,.grid3,.checkpoint-grid,.proof-grid,.resource-grid,.delhi-service-grid,.inspection-video-grid,.service-summary-grid';
+  var G='.coverage-grid,.related-grid:not(.price-plans),.location-service-grid,.grid3,.checkpoint-grid,.proof-grid,.resource-grid,.delhi-service-grid,.inspection-video-grid,.service-summary-grid,.rv-pages';
   function init(){
     var grids; try{grids=document.querySelectorAll('main :is('+G+')')}catch(e){return}
     var smooth=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
