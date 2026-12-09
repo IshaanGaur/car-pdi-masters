@@ -7042,3 +7042,14 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .report-viewer .rv-pag
   html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form .plan-picker > :is(legend,.plan-picker-link){grid-column:1 / -1}
   html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) .booking-form textarea#notes{min-height:64px !important;height:64px !important}
 }
+
+/* Final audit 2026-12-09: readable text everywhere (WCAG AA contrast). */
+/* The brand strip sits outside <main> on inner pages, so its names were dark on dark. */
+html body:not(#cpm-a):not(#cpm-b) .brands-section .brand-card span,html body:not(#cpm-a):not(#cpm-b) #brands .brand-card span{color:#dce6f7 !important}
+html body:not(#cpm-a):not(#cpm-b) #brands .brands-pill,html body:not(#cpm-a):not(#cpm-b) .brands-section .brands-pill{color:#7cc4ff !important}
+html body:not(#cpm-a):not(#cpm-b) .breadcrumbs a{color:#7cc4ff !important}
+html body:not(#cpm-a):not(#cpm-b) .breadcrumbs span{color:#a9b7ca !important}
+html body .cpm-callbar .cb-call{background:#1463d6 !important}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c):not(#cpm-d) #locations .city-chips .city-chip.more{background:#1463d6 !important;border-color:#1463d6 !important}
+/* Links inside running text are underlined so they don't rely on colour alone. */
+html body:not(#cpm-a):not(#cpm-b) main :is(p,li):not(.btn) > a:not(.btn):not([class*="chip"]):not([class*="card"]){text-decoration:underline;text-underline-offset:2px}
