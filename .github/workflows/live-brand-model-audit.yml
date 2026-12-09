@@ -169,7 +169,7 @@ jobs:
             grep -Fq '300+ checkpoint' "$body_file" ||
               echo "$url | missing 300+ checkpoint content" >> audit-output/failures.txt
 
-            grep -Fq 'Photo-supported report' "$body_file" ||
+            grep -Fq 'photo report' "$body_file" ||
               echo "$url | missing photo-supported report content" >> audit-output/failures.txt
 
             grep -Fq '/sample-report.html' "$body_file" ||
@@ -187,8 +187,8 @@ jobs:
             grep -Fq 'tel:+919971116411' "$body_file" ||
               echo "$url | missing call CTA" >> audit-output/failures.txt
 
-            grep -Fq 'QUICK ANSWER' "$body_file" ||
-              echo "$url | missing quick-answer section" >> audit-output/failures.txt
+            grep -Fq 'AT A GLANCE' "$body_file" ||
+              echo "$url | missing at-a-glance section" >> audit-output/failures.txt
           done < audit-output/model-urls.txt
 
           failures="$(wc -l < audit-output/failures.txt | tr -d ' ')"
