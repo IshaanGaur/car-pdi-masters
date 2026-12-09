@@ -1,5 +1,5 @@
 {
-  "_about": "Model-specific PDI notes for the most-sold cars. Rendered by scripts/generate-brand-model-pages.js as the 'What to check on this model' section and one FAQ. Keep every point tied to the configuration in models/catalog.json; never claim a defect pattern without evidence.",
+  "_about": "Model-specific PDI notes for every published model. Rendered by scripts/generate-brand-model-pages.js as the 'What to check on this model' section and one FAQ. Keep every point tied to the configuration in models/catalog.json; never claim a defect pattern without evidence.",
   "maruti-suzuki/wagon-r": {
     "intro": "The Wagon R is a tall-boy family hatchback sold with a 1.0-litre petrol or factory S-CNG, and with a manual or AGS (AMT) gearbox. Many are bought as a first car or for daily city use, often in CNG.",
     "focus": [
@@ -268,6 +268,1005 @@
       "On CNG versions: cylinder mounting, filling valve and fuel switch",
       "On sunroof variants: the panoramic roof opening, closing and seals",
       "On the automatic: smooth shifts and no warning lights"
+    ]
+  },
+  "maruti-suzuki/s-presso": {
+    "intro": "The S-Presso is an entry hatchback with an upright, SUV-style stance, sold with a 1.0-litre petrol or factory S-CNG and a manual or AGS (AMT) gearbox. It is often a first car or a city runabout.",
+    "focus": [
+      "On S-CNG versions: the cylinder mounting in the boot, the filling valve and that CNG is shown as the fuel on the invoice and RC papers",
+      "On AGS versions: smooth creep in traffic and clean upshifts without a long pause",
+      "Centre console: The centre-mounted instrument display and the controls around it",
+      "Body and paint: Front bumper, wheel-arch cladding and the tall doors for transit marks"
+    ]
+  },
+  "maruti-suzuki/celerio": {
+    "intro": "The Celerio is a compact city hatchback with the 1.0-litre K10C petrol or factory S-CNG, and a manual or AGS (AMT) gearbox. Many buyers pick the AGS for daily traffic.",
+    "focus": [
+      "On AGS versions: creep, gear changes on a slope and the gear indicator in the cluster",
+      "On S-CNG versions: the cylinder in the boot, the filling valve and the petrol/CNG switch",
+      "Electrics: Power windows, central locking and the touchscreen on the variants that have it",
+      "Paint: Roof, bonnet and doors for touch-up paint after transit"
+    ]
+  },
+  "maruti-suzuki/xl6": {
+    "intro": "The XL6 is a six-seat MPV with captain chairs in the middle row, sold with a 1.5-litre Smart Hybrid petrol and a 5-speed manual or 6-speed torque-converter automatic.",
+    "focus": [
+      "Captain seats: Middle-row captain seats, their slide and recline, and access to the third row",
+      "Third row: Third-row seat folding, the boot floor and rear AC vents",
+      "On the automatic: smooth shifts from standstill and on a slope",
+      "Smart Hybrid: The start-stop function and no hybrid or battery warning on the cluster"
+    ]
+  },
+  "maruti-suzuki/invicto": {
+    "intro": "The Invicto is a premium MPV built with a 2.0-litre petrol strong hybrid and an e-CVT, in seven- and eight-seat layouts. The hybrid system and the many comfort features need careful checks.",
+    "focus": [
+      "Hybrid system: Ready light, EV-mode start and no hybrid system warning on the cluster",
+      "Second row: Captain seats or bench, slide, recline and any powered functions on the variants that have them",
+      "Powered tailgate and sunroof: Powered tailgate and panoramic sunroof operation where fitted",
+      "Body: Large doors, roof and rear quarter panels for transit marks"
+    ]
+  },
+  "maruti-suzuki/e-vitara": {
+    "intro": "The e Vitara is Maruti Suzuki's battery-electric SUV, with a 49 kWh or 61 kWh battery and a single-speed electric drive. The first checks are the battery, the charging and the software.",
+    "focus": [
+      "State of charge: Battery level and displayed range at handover, and no battery or EV warning",
+      "Charging: The charging port, flap, portable charger cable and that charging starts",
+      "Battery pack: The underbody battery casing for scrapes or impact marks from transport",
+      "Variant match: Battery size on the car matches the invoice (49 kWh or 61 kWh)"
+    ]
+  },
+  "hyundai/grand-i10-nios": {
+    "intro": "The Grand i10 Nios is a compact hatchback with a 1.2-litre petrol or factory CNG and a 5-speed manual or Smart Auto AMT. It is a common family city car.",
+    "focus": [
+      "On CNG versions: the cylinder in the boot, the filling valve and the fuel switch",
+      "On the AMT: smooth take-off and no long pause between gears in traffic",
+      "Touchscreen and camera: Touchscreen, steering controls and rear camera on the variants that have them",
+      "Body and paint: Bumpers, doors and roof for transit scratches"
+    ]
+  },
+  "hyundai/i20": {
+    "intro": "The i20 is a premium hatchback with a 1.2-litre petrol and a 5-speed manual or IVT (CVT-type) automatic. Top variants carry a lot of comfort and connected-car features.",
+    "focus": [
+      "On the IVT: smooth, steady pick-up with no shudder from a standstill",
+      "Sunroof and screens: Sunroof, touchscreen, digital cluster and connected-car features where fitted",
+      "Alloys and tyres: Diamond-cut alloys for kerb marks and tyre manufacturing dates",
+      "Panel gaps: Panel gaps around the bonnet, tailgate and doors"
+    ]
+  },
+  "hyundai/verna": {
+    "intro": "The Verna is a mid-size sedan with a 1.5 MPi petrol or 1.5 turbo GDi petrol, and a 6-speed manual, IVT or 7-speed DCT. Engine and gearbox pairing is the first thing to confirm.",
+    "focus": [
+      "Engine and gearbox match: Turbo GDi with DCT or manual versus MPi with IVT or manual, checked against the invoice",
+      "On the DCT: smooth low-speed take-off with no judder or warning",
+      "ADAS warnings: Driver-assist camera and radar warnings on the variants that have ADAS",
+      "Sedan body: Boot lid gaps, rear bumper and the long doors for transit marks"
+    ]
+  },
+  "hyundai/alcazar": {
+    "intro": "The Alcazar is a three-row SUV with a 1.5 turbo petrol or 1.5 diesel, and manual, 6-speed automatic or 7-speed DCT gearboxes, in six- and seven-seat layouts.",
+    "focus": [
+      "Third row: Third-row access, seat folding and rear AC vents",
+      "On the DCT turbo petrol: smooth take-off and no judder in slow traffic",
+      "Seats: Captain seats or bench in the middle row, as per the variant booked",
+      "ADAS and camera: ADAS warnings and the 360° camera on the variants that have them"
+    ]
+  },
+  "hyundai/tucson": {
+    "intro": "The Tucson is Hyundai's premium mid-size SUV with a 2.0-litre petrol or 2.0-litre diesel and automatic gearboxes, with all-wheel drive on some diesel versions.",
+    "focus": [
+      "On AWD versions: the drive mode selector and no AWD warning",
+      "ADAS and camera: ADAS sensors, 360° camera and parking sensors with no warnings",
+      "Electrics: Powered seats, powered tailgate and panoramic sunroof where fitted",
+      "Underbody: Underbody and diesel exhaust area for transport damage"
+    ]
+  },
+  "tata/tigor": {
+    "intro": "The Tigor is a compact sedan built on the Tiago, with a 1.2-litre petrol or factory iCNG and a 5-speed manual or AMT. Many are bought in CNG for city use.",
+    "focus": [
+      "On iCNG versions: the twin cylinders under the boot floor, the filling valve and the fuel switch",
+      "On the AMT: creep, gear changes on a slope and the gear indicator",
+      "Boot: Boot lid alignment, boot seal and the spare wheel",
+      "Paint: Roof, bonnet and boot lid for touch-up paint"
+    ]
+  },
+  "tata/altroz": {
+    "intro": "The Altroz is a premium hatchback offered in petrol, CNG and diesel, with manual and DCA (dual-clutch) automatic gearboxes depending on the engine.",
+    "focus": [
+      "Fuel and gearbox match: Petrol, CNG or diesel and manual or DCA, checked against the invoice",
+      "On CNG versions: the twin cylinders under the boot floor and the filling valve",
+      "On the DCA: smooth low-speed take-off with no warning",
+      "Doors: The 90-degree opening doors, their hinges and seals"
+    ]
+  },
+  "tata/curvv": {
+    "intro": "The Curvv is a coupe-style SUV with a 1.2 Revotron petrol, 1.2 Hyperion turbo petrol or 1.5 Kryojet diesel, and a 6-speed manual or 7-speed DCA.",
+    "focus": [
+      "Engine match: Revotron, Hyperion turbo or Kryojet diesel, checked against the invoice",
+      "On the DCA: smooth take-off and gear changes in slow traffic",
+      "Sloping roof: Tailgate gaps, rear glass and the sloping roof line for transit marks",
+      "Screens and camera: Touchscreen, digital cluster and 360° camera on the variants that have them"
+    ]
+  },
+  "tata/harrier": {
+    "intro": "The Harrier is a mid-size five-seat SUV with a 2.0-litre diesel and a 6-speed manual or 6-speed automatic. Top variants carry ADAS and many screens.",
+    "focus": [
+      "Diesel engine: Cold-start behaviour, idle smoothness and no engine or emission warning",
+      "On the automatic: smooth shifts from standstill and on a slope",
+      "ADAS and camera: ADAS warnings and 360° camera on the variants that have them",
+      "Panoramic sunroof: Opening, closing and the seals"
+    ]
+  },
+  "tata/safari": {
+    "intro": "The Safari is Tata's three-row SUV with a 2.0-litre diesel and a 6-speed manual or 6-speed automatic, in six- and seven-seat layouts.",
+    "focus": [
+      "Third row: Third-row access, seat folding and rear AC vents",
+      "Middle row: Captain seats or bench as per the variant booked",
+      "Diesel engine: Cold start, idle and no engine or emission warning",
+      "Long body: Rear quarter panels, tailgate and roof rails for transit marks"
+    ]
+  },
+  "tata/sierra": {
+    "intro": "The Sierra is Tata's new SUV with a 1.5 petrol, 1.5 turbo petrol or 1.5 diesel, with manual and automatic or DCT gearboxes depending on the engine. It is new to the market, so variant details matter.",
+    "focus": [
+      "Engine and gearbox match: Engine and gearbox on the car checked against the invoice and brochure",
+      "Glass and roof: Large glass areas and roof panels for chips and seal fit",
+      "Screens: Every screen and the infotainment on the variant booked",
+      "Early-production fit: Panel gaps and trim fit, since early-production cars can vary"
+    ]
+  },
+  "mahindra/xuv700": {
+    "intro": "The XUV700 is a large SUV with a 2.0 turbo petrol or 2.2 diesel, manual or automatic gearboxes and AWD on some diesel versions. Most buyers today are looking at used examples.",
+    "focus": [
+      "Service history: Service records, software updates done and the odometer against the records",
+      "On AWD versions: the drive mode selector and no AWD warning",
+      "ADAS: ADAS camera and radar warnings on the variants that have them",
+      "Panoramic sunroof: Opening, closing, seals and drain points"
+    ]
+  },
+  "mahindra/marazzo": {
+    "intro": "The Marazzo is a seven- or eight-seat MPV with a 1.5 turbo diesel and a 6-speed manual. It is now bought mostly as a used car.",
+    "focus": [
+      "Clutch and gearbox: Clutch bite point and smooth gear changes",
+      "Rear AC: The roof-mounted rear AC vents and blower",
+      "Third row: Third-row seats, folding and the boot floor",
+      "Diesel engine: Cold start, idle and smoke on acceleration"
+    ]
+  },
+  "mahindra/be-6": {
+    "intro": "The BE 6 is Mahindra's electric SUV on the INGLO platform, with 59, 70 or 79 kWh LFP batteries and a single-speed electric drive. It has a lot of software and screens.",
+    "focus": [
+      "State of charge: Battery level and range shown at handover, and no EV warnings",
+      "Battery size: Battery pack on the car matches the invoice",
+      "Charging: Charging port, flap and cable, and that charging starts",
+      "Screens: The large screens and software features on the variant booked"
+    ]
+  },
+  "mahindra/xev-9e": {
+    "intro": "The XEV 9e is Mahindra's electric coupe-SUV with a 59 or 79 kWh LFP battery and a single-speed electric drive, with a triple-screen dashboard on most variants.",
+    "focus": [
+      "State of charge: Battery level and range shown at handover, and no EV warnings",
+      "Battery size: Battery pack on the car matches the invoice",
+      "Triple screen: All three dashboard screens and their software on the variant booked",
+      "Coupe roof: Sloping tailgate gaps, glass roof and seals"
+    ]
+  },
+  "mahindra/xev-9s": {
+    "intro": "The XEV 9S is Mahindra's three-row electric SUV with 59, 70 or 79 kWh batteries and a single-speed electric drive.",
+    "focus": [
+      "Battery and range: Battery size matches the invoice, and the charge level and range shown at handover",
+      "Third row: Third-row access, seat folding and rear AC",
+      "Charging: Charging port, flap, cable and that charging starts",
+      "Screens and ADAS: Screens, software and ADAS warnings on the variant booked"
+    ]
+  },
+  "toyota/glanza": {
+    "intro": "The Glanza is a premium hatchback built with Maruti Suzuki, sold with a 1.2-litre petrol or CNG and a 5-speed manual or AMT.",
+    "focus": [
+      "On CNG versions: the cylinder in the boot, the filling valve and the fuel switch",
+      "On the AMT: creep and gear changes in traffic",
+      "Toyota warranty papers: Toyota warranty and service booklet at handover",
+      "Head-up display and camera: Head-up display and 360° camera on the variants that have them"
+    ]
+  },
+  "toyota/rumion": {
+    "intro": "The Rumion is a seven-seat MPV built with Maruti Suzuki, with a 1.5-litre petrol or CNG and a 5-speed manual or 6-speed automatic.",
+    "focus": [
+      "On CNG versions: the cylinder and filling valve, and fuel type on the invoice",
+      "Third row: Third-row seats, folding and roof AC vents",
+      "On the automatic: smooth shifts with a full load",
+      "Warranty papers: Toyota warranty and service booklet at handover"
+    ]
+  },
+  "toyota/urban-cruiser-taisor": {
+    "intro": "The Urban Cruiser Taisor is a compact SUV built with Maruti Suzuki, with a 1.0 turbo petrol, 1.2 petrol or E-CNG, and manual, AMT or 6-speed automatic gearboxes.",
+    "focus": [
+      "Engine and gearbox match: 1.0 turbo (manual or automatic) versus 1.2 (manual, AMT or CNG), checked against the invoice",
+      "On CNG versions: the cylinder in the boot and the filling valve",
+      "Camera and display: 360° camera and head-up display on the variants that have them",
+      "Cladding and bumpers: Wheel-arch cladding and bumpers for transit marks"
+    ]
+  },
+  "toyota/fortuner": {
+    "intro": "The Fortuner is a body-on-frame SUV with a 2.7 petrol or 2.8 diesel, manual or automatic gearboxes and 4x2 or 4x4 drive. It is often bought for long trips and rough roads.",
+    "focus": [
+      "On 4x4 versions: the transfer selector, 4WD engagement and no 4WD warning",
+      "Diesel engine: Cold start, idle and no DPF or engine warning",
+      "Underbody: Chassis, underbody guard and suspension for transport damage",
+      "Third row: Third-row seat folding and the rear AC"
+    ]
+  },
+  "toyota/hilux": {
+    "intro": "The Hilux is a double-cab pickup with a 2.8-litre diesel, a 6-speed manual or automatic and four-wheel drive. The load bed and 4x4 hardware need checks that a normal SUV does not.",
+    "focus": [
+      "Load bed: The load bed, liner, tailgate latch and tie-down points",
+      "4x4 system: Transfer selector, 4WD engagement and the rear differential lock where fitted",
+      "Leaf-spring rear: Rear leaf springs and underbody for transport damage",
+      "Diesel engine: Cold start, idle and no engine warning"
+    ]
+  },
+  "toyota/camry": {
+    "intro": "The Camry is a premium sedan with a 2.5-litre petrol strong hybrid and an e-CVT. The hybrid system and rear-seat comfort features are the key checks.",
+    "focus": [
+      "Hybrid system: Ready light, EV-mode start and no hybrid system warning",
+      "Rear seat: Powered rear seat recline and rear controls on the variants that have them",
+      "Cabin electronics: Head-up display, screens and premium audio",
+      "Sedan body: Long doors, boot lid and bumpers for transit marks"
+    ]
+  },
+  "kia/carens": {
+    "intro": "The Carens is a three-row MPV with a 1.5 petrol, 1.5 turbo petrol, 1.5 diesel or CNG, and manual, automatic or DCT gearboxes, in six- and seven-seat layouts.",
+    "focus": [
+      "Engine and gearbox match: Engine, fuel and gearbox checked against the invoice",
+      "Third row: Tumble-folding middle seat, third-row access and roof AC vents",
+      "On the DCT: smooth take-off in slow traffic",
+      "Sunroof and screens: Sunroof, touchscreen and digital cluster where fitted"
+    ]
+  },
+  "kia/syros": {
+    "intro": "The Syros is a tall, boxy compact SUV with a 1.0 turbo petrol or 1.5 diesel, and manual, iMT, DCT or automatic gearboxes. Rear-seat space and features are its focus.",
+    "focus": [
+      "Gearbox match: Manual, iMT, DCT or automatic as per the invoice",
+      "Rear seats: Rear seat slide and recline, and the ventilated rear seats where fitted",
+      "Dashboard screens: The wide twin-screen dashboard on the variants that have it",
+      "Glass area: Large windows and panoramic sunroof for chips and seal fit"
+    ]
+  },
+  "honda/amaze": {
+    "intro": "The Amaze is a compact sedan with a 1.2-litre i-VTEC petrol and a 5-speed manual or CVT. Many are bought as a family car with a CVT.",
+    "focus": [
+      "On the CVT: smooth, steady pick-up without shudder",
+      "Boot: Boot lid alignment, seal and the spare wheel",
+      "ADAS: Honda Sensing warnings on the variants that have ADAS",
+      "Paint: Bonnet, roof and boot lid for touch-up paint"
+    ]
+  },
+  "honda/city": {
+    "intro": "The City is a mid-size sedan with a 1.5-litre i-VTEC petrol (manual or CVT) or a 1.5 self-charging strong hybrid e:HEV with an e-CVT.",
+    "focus": [
+      "Hybrid or petrol: e:HEV hybrid or regular petrol matches the invoice",
+      "On the e:HEV: ready light, EV-mode start and no hybrid warning",
+      "On the CVT: smooth pick-up with no shudder",
+      "ADAS: Honda Sensing camera warnings on the variants that have it"
+    ]
+  },
+  "honda/elevate": {
+    "intro": "The Elevate is a mid-size SUV with a 1.5-litre i-VTEC petrol and a 6-speed manual or a CVT with 7-step paddle shifters.",
+    "focus": [
+      "On the CVT: smooth pick-up and the paddle shifters",
+      "ADAS: Honda Sensing camera warnings on the variants that have it",
+      "Sunroof: Opening, closing and seals",
+      "Body: Bumpers, cladding and roof rails for transit marks"
+    ]
+  },
+  "mg/comet-ev": {
+    "intro": "The Comet EV is a two-door micro electric car with a 17.4 kWh battery, built for city use. Its small size and charging are the main checks.",
+    "focus": [
+      "State of charge: Battery level and range shown at handover, and no EV warnings",
+      "Charging: Charging port, flap and the portable charger cable",
+      "Two-door access: Long doors, hinges and rear-seat access",
+      "Screens: The twin-screen display and connected-car features"
+    ]
+  },
+  "mg/astor": {
+    "intro": "The Astor is a compact SUV with a 1.5-litre petrol or 1.3 turbo petrol, and a 5-speed manual, CVT or 6-speed automatic.",
+    "focus": [
+      "Engine and gearbox match: 1.5 petrol (manual or CVT) versus 1.3 turbo (automatic), checked against the invoice",
+      "ADAS: ADAS camera and radar warnings on the variants that have it",
+      "Panoramic sunroof: Opening, closing and seals",
+      "Infotainment: Touchscreen and connected-car features"
+    ]
+  },
+  "mg/windsor-ev": {
+    "intro": "The Windsor EV is an electric crossover with a 38 kWh or 52.9 kWh battery and a single-speed drive, with reclining rear seats and a large glass roof.",
+    "focus": [
+      "Battery size: Battery pack matches the invoice (38 kWh or 52.9 kWh Pro)",
+      "State of charge: Charge level and range shown at handover, and no EV warnings",
+      "Rear seats: Rear seat recline and the rear armrest",
+      "Glass roof: The fixed glass roof for chips and seal fit"
+    ]
+  },
+  "mg/hector": {
+    "intro": "The Hector is a large five-seat SUV (with the Hector Plus as a three-row version) with a 1.5 turbo petrol or 2.0 diesel, and manual or CVT gearboxes.",
+    "focus": [
+      "Engine and gearbox match: Turbo petrol (manual or CVT) or diesel (manual), checked against the invoice",
+      "Large touchscreen: The portrait touchscreen and connected-car features",
+      "Panoramic sunroof: Opening, closing and seals",
+      "Body: Wide bonnet, front bumper and roof for transit marks"
+    ]
+  },
+  "mg/gloster": {
+    "intro": "The Gloster is a large body-on-frame SUV with a 2.0 twin-turbo diesel, an 8-speed automatic and 2WD or 4WD versions.",
+    "focus": [
+      "On 4WD versions: the terrain mode selector and no 4WD warning",
+      "Diesel engine: Cold start, idle and no DPF or engine warning",
+      "Third row: Third-row access, seats and rear AC",
+      "ADAS: ADAS and parking sensor warnings"
+    ]
+  },
+  "mg/zs-ev": {
+    "intro": "The ZS EV is an electric SUV with a 50.3 kWh battery and a single-speed electric drive.",
+    "focus": [
+      "State of charge: Charge level and range shown at handover, and no EV warnings",
+      "Charging: Charging port, flap and cable, and that charging starts",
+      "Battery pack: The underbody battery casing for scrapes from transport",
+      "Sunroof and screens: Panoramic sunroof and screens where fitted"
+    ]
+  },
+  "skoda/slavia": {
+    "intro": "The Slavia is a mid-size sedan with 1.0 TSI or 1.5 TSI turbo petrol engines, and a 6-speed manual, torque-converter automatic or 7-speed DSG depending on the engine.",
+    "focus": [
+      "Engine and gearbox match: 1.0 TSI (manual or automatic) versus 1.5 TSI (manual or DSG), checked against the invoice",
+      "On the 1.5 TSI DSG: smooth take-off and low-speed shifts with no judder",
+      "Sedan boot: Boot lid gaps, boot seal and spare wheel",
+      "Turbo engine: Smooth pick-up with no hesitation or turbo hiss"
+    ]
+  },
+  "skoda/kushaq": {
+    "intro": "The Kushaq is a compact SUV with 1.0 TSI or 1.5 TSI turbo petrol engines and a 6-speed manual, torque-converter automatic or 7-speed DSG.",
+    "focus": [
+      "Engine and gearbox match: 1.0 TSI or 1.5 TSI, and which gearbox, checked against the invoice",
+      "On the 1.5 TSI DSG: smooth take-off with no judder in slow traffic",
+      "SUV body: Cladding, roof rails and tailgate gaps for transit marks",
+      "Sunroof: Opening, closing and seals where fitted"
+    ]
+  },
+  "skoda/kylaq": {
+    "intro": "The Kylaq is Skoda's sub-4-metre SUV with a 1.0 TSI turbo petrol and a 6-speed manual or 6-speed torque-converter automatic.",
+    "focus": [
+      "Turbo engine: Smooth pick-up with no hesitation or turbo hiss",
+      "On the automatic: smooth shifts from standstill and on a slope",
+      "Compact body: Front and rear bumpers and the short tailgate for transit marks",
+      "Variant features: Screens, sunroof and ventilated seats where fitted"
+    ]
+  },
+  "skoda/kodiaq": {
+    "intro": "The Kodiaq is a premium seven-seat SUV with a 2.0 TSI turbo petrol, a 7-speed DSG and all-wheel drive.",
+    "focus": [
+      "DSG and AWD: Smooth DSG take-off and no AWD or gearbox warning",
+      "Third row: Third-row seats, folding and boot floor",
+      "Premium electrics: Powered seats, powered tailgate and virtual cockpit",
+      "Body: Large panels and roof for transit marks"
+    ]
+  },
+  "volkswagen/virtus": {
+    "intro": "The Virtus is a mid-size sedan with a 1.0 TSI or 1.5 TSI Evo turbo petrol, and a 6-speed manual, 6-speed automatic or 7-speed DSG.",
+    "focus": [
+      "Engine and gearbox match: 1.0 TSI (manual or automatic) versus 1.5 TSI (manual or DSG), checked against the invoice",
+      "On the 1.5 TSI: the cylinder deactivation (ACT) runs smoothly at cruise",
+      "Sedan boot: Boot lid gaps, boot seal and the spare wheel",
+      "Long doors: Rear door gaps, seals and the rear bumper for transit marks"
+    ]
+  },
+  "volkswagen/taigun": {
+    "intro": "The Taigun is a compact SUV with a 1.0 TSI or 1.5 TSI Evo turbo petrol, and a 6-speed manual, automatic or 7-speed DSG depending on the engine.",
+    "focus": [
+      "Engine and gearbox match: Engine and gearbox checked against the invoice",
+      "On the DSG: smooth take-off with no judder in slow traffic",
+      "SUV body: Wheel-arch cladding, roof rails and the tailgate for transit marks",
+      "Ground clearance area: Underbody and bumper lower edges for scrapes from loading"
+    ]
+  },
+  "volkswagen/tiguan": {
+    "intro": "The Tiguan is a premium SUV with a 2.0 TSI turbo petrol, a 7-speed DSG and 4MOTION all-wheel drive.",
+    "focus": [
+      "4MOTION: Drive mode selector and no AWD warning",
+      "On the DSG: smooth take-off and low-speed shifts",
+      "Premium electrics: Digital cockpit, powered tailgate and panoramic roof",
+      "Body: Large panels and the roof for transit marks"
+    ]
+  },
+  "renault/kwid": {
+    "intro": "The Kwid is an entry hatchback with an SUV-style look, a 1.0-litre petrol and a 5-speed manual or AMT.",
+    "focus": [
+      "On the AMT: the rotary gear selector and smooth take-off",
+      "Ground clearance: Underbody and bumpers for scrapes from transport",
+      "Touchscreen: Touchscreen and reversing camera on the variants that have them",
+      "Paint: Roof, bonnet and doors for touch-up paint"
+    ]
+  },
+  "renault/triber": {
+    "intro": "The Triber is a sub-4-metre seven-seat MPV with a 1.0-litre petrol and a 5-speed manual or AMT. The removable third-row seats are unusual.",
+    "focus": [
+      "Third row: Removable third-row seats, their fixing points and the boot",
+      "Middle row: Middle-row slide, recline and fold",
+      "On the AMT: smooth take-off with a full load",
+      "Roof AC vents: Second- and third-row AC vents"
+    ]
+  },
+  "renault/kiger": {
+    "intro": "The Kiger is a sub-4-metre SUV with a 1.0-litre petrol or 1.0 turbo petrol, and a 5-speed manual, AMT or CVT depending on the engine.",
+    "focus": [
+      "Engine and gearbox match: 1.0 petrol (manual or AMT) versus 1.0 turbo (manual or CVT), checked against the invoice",
+      "On the CVT: smooth, steady pick-up without shudder",
+      "Turbo engine: Pick-up without hesitation and no turbo hiss",
+      "Body: Bumpers and cladding for transit marks"
+    ]
+  },
+  "nissan/magnite": {
+    "intro": "The Magnite is a sub-4-metre SUV with a 1.0-litre petrol or 1.0 turbo petrol, and a manual, EZ-Shift AMT or X-Tronic CVT depending on the engine.",
+    "focus": [
+      "Engine and gearbox match: 1.0 petrol (manual or AMT) versus turbo (manual or CVT), checked against the invoice",
+      "On the CVT: smooth pick-up without shudder",
+      "360° camera: Around-view camera on the variants that have it",
+      "Body: Bumpers and cladding for transit marks"
+    ]
+  },
+  "citroen/c3": {
+    "intro": "The C3 is a compact hatchback with a raised, crossover look. Petrol engines and gearboxes differ by model year, so the exact configuration is confirmed first.",
+    "focus": [
+      "Model year and engine: Engine, gearbox and model year checked against the RC and invoice",
+      "Service history: Service records and the odometer against the records",
+      "Body cladding: Wheel-arch cladding and bumpers for scrapes and repaint",
+      "Electrics: Touchscreen, power windows and central locking"
+    ]
+  },
+  "citroen/c3-aircross": {
+    "intro": "The C3 Aircross is a compact SUV with five- and seven-seat (5+2) layouts. Petrol engine and gearbox options differ by model year.",
+    "focus": [
+      "Seat layout: Five or 5+2 seating, and the removable third-row seats where fitted",
+      "Model year and engine: Engine, gearbox and model year checked against the RC",
+      "Roof AC: Roof-mounted rear AC vents on the variants that have them",
+      "Service history: Service records and odometer"
+    ]
+  },
+  "citroen/basalt": {
+    "intro": "The Basalt is a coupe-style SUV with petrol engines and manual or automatic gearboxes.",
+    "focus": [
+      "Engine and gearbox match: Engine and gearbox checked against the invoice",
+      "Sloping roof: Tailgate gaps, rear glass and the sloping roofline for transit marks",
+      "Rear seat: The adjustable rear thigh support",
+      "Screens: Touchscreen and digital cluster"
+    ]
+  },
+  "citroen/ec3": {
+    "intro": "The eC3 is an electric hatchback with a 29.2 kWh battery and a single-speed electric drive.",
+    "focus": [
+      "State of charge: Charge level and range shown at handover, and no EV warnings",
+      "Charging: Charging port, flap and cable, and that charging starts",
+      "Battery pack: The underbody battery casing for scrapes from transport",
+      "Electrics: Touchscreen, power windows and AC"
+    ]
+  },
+  "jeep/compass": {
+    "intro": "The Compass is a premium mid-size SUV with a 2.0 Multijet II turbo diesel and a 9-speed automatic, with 4x2 and 4x4 versions.",
+    "focus": [
+      "On 4x4 versions: the Selec-Terrain selector and no 4WD warning",
+      "Diesel engine: Cold start, idle and no DPF or engine warning",
+      "9-speed automatic: Smooth shifts at low speed",
+      "Interior: Leather seats, powered seat and sunroof where fitted"
+    ]
+  },
+  "jeep/meridian": {
+    "intro": "The Meridian is Jeep's three-row SUV with a 2.0 Multijet II turbo diesel and a 9-speed automatic, in 4x2 and 4x4 versions.",
+    "focus": [
+      "Third row: Third-row access, folding and the boot floor",
+      "On 4x4 versions: the terrain selector and no 4WD warning",
+      "Diesel engine: Cold start and no DPF or engine warning",
+      "ADAS: ADAS warnings on the variants that have it"
+    ]
+  },
+  "isuzu/d-max": {
+    "intro": "The D-Max is a pickup sold in commercial and lifestyle (V-Cross) forms with diesel engines, manual or automatic gearboxes and 4x2 or 4x4 drive.",
+    "focus": [
+      "Load bed: Load bed, tailgate latch and tie-down points",
+      "On 4x4 versions: shift-on-the-fly 4WD selector and engagement",
+      "Rear suspension: Leaf springs and underbody for damage",
+      "Variant check: Commercial or lifestyle variant matches the invoice"
+    ]
+  },
+  "isuzu/mu-x": {
+    "intro": "The MU-X is a body-on-frame seven-seat SUV with a 3.0-litre diesel and a 6-speed automatic, in 4x2 and 4x4 versions.",
+    "focus": [
+      "On 4x4 versions: the 4WD selector and engagement",
+      "Third row: Third-row seats and roof AC vents",
+      "Diesel engine: Cold start and no engine warning",
+      "Underbody: Chassis and underbody for transport damage"
+    ]
+  },
+  "byd/atto-3": {
+    "intro": "The Atto 3 is an electric SUV with a 49.92 or 60.48 kWh Blade battery and a single-speed drive.",
+    "focus": [
+      "Battery size: Battery pack matches the invoice",
+      "State of charge: Charge level and range shown at handover, and no EV warnings",
+      "Rotating screen: The rotating touchscreen and its software",
+      "Charging: Charging port, flap and cable"
+    ]
+  },
+  "byd/seal": {
+    "intro": "The Seal is an electric sports sedan with a 61.44 or 82.56 kWh battery, in rear-wheel-drive and dual-motor AWD versions.",
+    "focus": [
+      "Battery and drive: Battery size and RWD or AWD version match the invoice",
+      "State of charge: Charge level and range shown at handover, and no EV warnings",
+      "Glass roof: Fixed glass roof for chips and seal fit",
+      "Low body: Front bumper lower edge and underbody for scrapes"
+    ]
+  },
+  "byd/e6": {
+    "intro": "The e6 is an electric MPV with a 71.7 kWh battery, often used by fleets. Most buyers now look at used examples.",
+    "focus": [
+      "Battery health: Range shown at full charge and any battery warnings",
+      "Usage history: Fleet or private use, and odometer against the records",
+      "Charging: Charging port and that charging starts",
+      "Interior wear: Seats and trim wear for its kilometres"
+    ]
+  },
+  "vinfast/vf-6": {
+    "intro": "The VF 6 is VinFast's electric SUV with a 59.6 kWh battery and a single-speed electric drive.",
+    "focus": [
+      "State of charge: Charge level and range shown at handover, and no EV warnings",
+      "Charging: Charging port, flap, cable and that charging starts",
+      "Screens and software: Central touchscreen and software features",
+      "New-brand paperwork: Warranty, service and roadside assistance documents at handover"
+    ]
+  },
+  "vinfast/vf-7": {
+    "intro": "The VF 7 is VinFast's larger electric SUV with a 59.6 or 70 kWh battery and single- or dual-motor versions.",
+    "focus": [
+      "Battery and drive: Battery size and motor version match the invoice",
+      "State of charge: Charge level and range shown at handover, and no EV warnings",
+      "Glass roof: Glass roof for chips and seal fit",
+      "New-brand paperwork: Warranty, service and roadside assistance documents at handover"
+    ]
+  },
+  "bmw/3-series": {
+    "intro": "The 3 Series is a rear-wheel-drive-based sports sedan sold in India in long-wheelbase and M340i forms, with 2.0 turbo petrol, 2.0 turbo diesel or 3.0 turbo petrol engines and an 8-speed automatic.",
+    "focus": [
+      "Engine and body match: Long-wheelbase 330Li/320Ld or M340i xDrive, checked against the invoice",
+      "iDrive and cluster: Curved display, iDrive controller and no Check Control messages",
+      "Run-flat tyres: Run-flat tyres, their dates and the tyre-pressure warning",
+      "Paint: Bonnet, roof and boot lid with paint-gauge readings"
+    ]
+  },
+  "bmw/5-series": {
+    "intro": "The 5 Series is BMW's executive sedan, sold in India in long-wheelbase form with a 2.0 turbo petrol and an 8-speed Steptronic automatic. Rear-seat comfort is central to it.",
+    "focus": [
+      "Rear seat: Rear seat comfort features, sunblinds and rear controls on the variant booked",
+      "Screens: Curved display and no Check Control messages",
+      "Driver assistance: Parking sensors, cameras and driver-assist warnings",
+      "Long body: Long rear doors and the boot lid for gaps and transit marks"
+    ]
+  },
+  "bmw/7-series": {
+    "intro": "The 7 Series is BMW's flagship sedan with a 3.0 turbo petrol 48V mild hybrid and an 8-speed automatic. The rear-seat technology is a large part of the car.",
+    "focus": [
+      "Rear theatre screen: The rear roof-mounted screen and rear door touch controls where fitted",
+      "Automatic doors: Powered door opening and closing where fitted",
+      "Mild hybrid: No 48V system or Check Control warnings",
+      "Paint and trim: Large panels, chrome and interior trim for marks"
+    ]
+  },
+  "bmw/x1": {
+    "intro": "The X1 is BMW's entry SUV, sold in India in long-wheelbase form with a 1.5 turbo petrol and 7-speed dual-clutch automatic, with diesel on some model years.",
+    "focus": [
+      "Engine and model year: Engine and gearbox checked against the invoice and model year",
+      "Dual-clutch gearbox: Smooth take-off with no judder",
+      "Curved display: Screens and no Check Control messages",
+      "SUV body: Bumpers, cladding and tailgate for transit marks"
+    ]
+  },
+  "bmw/x3": {
+    "intro": "The X3 is BMW's mid-size SUV with 2.0 turbo petrol or diesel 48V mild hybrid engines, an 8-speed automatic and xDrive all-wheel drive.",
+    "focus": [
+      "xDrive: No AWD or Check Control warnings",
+      "Mild hybrid: Start-stop behaviour and no 48V warnings",
+      "Screens: Curved display and head-up display where fitted",
+      "Tailgate and roof: Powered tailgate and panoramic roof"
+    ]
+  },
+  "bmw/x5": {
+    "intro": "The X5 is BMW's large five-seat SUV with 3.0 six-cylinder turbo petrol or diesel 48V mild hybrid engines, xDrive and an 8-speed automatic.",
+    "focus": [
+      "Six-cylinder engine: Smooth idle and no Check Control or 48V warnings",
+      "Air suspension: Ride-height adjustment and no suspension warning where fitted",
+      "Five-seat cabin: Rear seats, rear climate and the split tailgate",
+      "Paint: Large panels and roof with paint-gauge readings"
+    ]
+  },
+  "bmw/x7": {
+    "intro": "The X7 is BMW's three-row flagship SUV with 3.0 turbo petrol or diesel 48V mild hybrid engines, xDrive and air suspension.",
+    "focus": [
+      "Third row: Powered third-row seats, access and rear climate",
+      "Air suspension: Ride-height adjustment and no suspension warning",
+      "Panoramic roof: The large glass roof, blind and seals",
+      "Six-cylinder engine: Smooth idle and no Check Control warnings"
+    ]
+  },
+  "mercedes-benz/a-class": {
+    "intro": "The A-Class Limousine is a compact luxury sedan with petrol engines and an automatic or dual-clutch gearbox depending on the model year. Most buyers look at used examples.",
+    "focus": [
+      "Model year and engine: Engine, gearbox and model year checked against the RC",
+      "Service history: Mercedes service records and the odometer",
+      "MBUX screens: Twin screens and voice control",
+      "Low body: Front bumper lower edge and underbody for scrapes"
+    ]
+  },
+  "mercedes-benz/c-class": {
+    "intro": "The C-Class is Mercedes-Benz's compact executive sedan with petrol and diesel mild hybrid engines and a 9-speed automatic.",
+    "focus": [
+      "Mild hybrid: Start-stop and no EQ Boost or 48V warnings",
+      "MBUX: Portrait touchscreen, digital cluster and voice control",
+      "Rear seat: Rear legroom features and rear AC",
+      "Paint: Bonnet, roof and boot lid with paint-gauge readings"
+    ]
+  },
+  "mercedes-benz/e-class": {
+    "intro": "The E-Class is a long-wheelbase executive sedan in India with petrol and diesel mild hybrid engines and a 9-speed automatic. Rear comfort is central to it.",
+    "focus": [
+      "Rear seat: Reclining rear seats and rear controls on the variant booked",
+      "Screens: The dashboard screens and no warning messages",
+      "Mild hybrid: No 48V or engine warnings",
+      "Long body: Long rear doors, chrome and boot lid for marks"
+    ]
+  },
+  "mercedes-benz/s-class": {
+    "intro": "The S-Class is Mercedes-Benz's flagship sedan with petrol mild hybrid and, depending on the generation, plug-in hybrid versions. Its comfort systems need a full check.",
+    "focus": [
+      "Rear comfort: Executive rear seats, massage and rear screens where fitted",
+      "Air suspension: Ride-height and no suspension warnings",
+      "Plug-in hybrid: Charging port and battery warnings on hybrid versions",
+      "Paint and chrome: Large panels and chrome trim for marks"
+    ]
+  },
+  "mercedes-benz/gla": {
+    "intro": "The GLA is Mercedes-Benz's compact luxury SUV with a 1.3 turbo petrol or 2.0 turbo diesel and a 7-speed dual-clutch automatic.",
+    "focus": [
+      "Engine match: Petrol or diesel checked against the invoice",
+      "Dual-clutch gearbox: Smooth take-off with no judder",
+      "MBUX: Twin screens and voice control",
+      "SUV body: Cladding and bumpers for transit marks"
+    ]
+  },
+  "mercedes-benz/glc": {
+    "intro": "The GLC is Mercedes-Benz's mid-size luxury SUV with petrol and diesel mild hybrid engines, a 9-speed automatic and 4MATIC all-wheel drive.",
+    "focus": [
+      "4MATIC: No AWD or warning messages",
+      "MBUX: Portrait touchscreen and digital cluster",
+      "Mild hybrid: Start-stop and no 48V warnings",
+      "Panoramic roof: Opening, blind and seals"
+    ]
+  },
+  "mercedes-benz/gle": {
+    "intro": "The GLE is a large luxury SUV with petrol and diesel mild hybrid six-cylinder engines, 4MATIC and a 9-speed automatic.",
+    "focus": [
+      "Air suspension: Ride-height adjustment and no suspension warning where fitted",
+      "4MATIC: No AWD warnings",
+      "Rear seats: Powered rear seat functions and rear climate",
+      "Paint: Large panels and roof with paint-gauge readings"
+    ]
+  },
+  "mercedes-benz/gls": {
+    "intro": "The GLS is Mercedes-Benz's three-row flagship SUV with petrol and diesel mild hybrid engines, air suspension and 4MATIC.",
+    "focus": [
+      "Third row: Powered third-row seats and access",
+      "Air suspension: Ride-height and no suspension warnings",
+      "Rear screens: Rear entertainment and rear tablet where fitted",
+      "Body: Large doors, roof and tailgate for marks"
+    ]
+  },
+  "audi/a4": {
+    "intro": "The A4 is Audi's compact luxury sedan with a 2.0 TFSI petrol 12V mild hybrid and a 7-speed S tronic dual-clutch gearbox.",
+    "focus": [
+      "S tronic: Smooth take-off and low-speed shifts with no judder",
+      "Virtual cockpit: Digital cluster, MMI and no warnings",
+      "Sedan body: Boot lid gaps and seals",
+      "Paint: Bonnet and roof with paint-gauge readings"
+    ]
+  },
+  "audi/a6": {
+    "intro": "The A6 is Audi's executive sedan with a 2.0 TFSI petrol and a 7-speed S tronic, with twin touchscreens in the current generation.",
+    "focus": [
+      "Twin touchscreens: Both MMI touchscreens and haptic feedback",
+      "S tronic: Smooth low-speed shifts",
+      "Rear seat: Rear comfort and rear AC",
+      "Long body: Rear doors and boot lid for marks"
+    ]
+  },
+  "audi/a8": {
+    "intro": "The A8 L is Audi's flagship sedan with a 3.0 TFSI petrol and an 8-speed tiptronic. Most buyers look at used examples, so history matters.",
+    "focus": [
+      "Service history: Audi service records and the odometer",
+      "Rear comfort: Rear seat functions and the rear tablet where fitted",
+      "Air suspension: Ride-height and no suspension warnings",
+      "Electrics: All screens and no warning messages"
+    ]
+  },
+  "audi/q3": {
+    "intro": "The Q3 is Audi's compact luxury SUV with a 2.0 TFSI petrol, a 7-speed S tronic and quattro all-wheel drive. A Sportback (coupe roof) version is also sold.",
+    "focus": [
+      "Body style: Q3 or Q3 Sportback checked against the invoice",
+      "S tronic and quattro: Smooth take-off and no AWD warnings",
+      "Virtual cockpit: Digital cluster and MMI",
+      "SUV body: Bumpers and tailgate for transit marks"
+    ]
+  },
+  "audi/q5": {
+    "intro": "The Q5 is Audi's mid-size luxury SUV with a 2.0 TFSI petrol, a 7-speed S tronic and quattro all-wheel drive.",
+    "focus": [
+      "quattro: No AWD warnings and smooth take-off",
+      "Panoramic roof: Opening, blind and seals",
+      "Powered tailgate: Opening, closing and the hands-free kick sensor where fitted",
+      "Paint: Large panels with paint-gauge readings"
+    ]
+  },
+  "audi/q7": {
+    "intro": "The Q7 is Audi's three-row luxury SUV with a 3.0 TFSI petrol 48V mild hybrid, an 8-speed tiptronic and quattro.",
+    "focus": [
+      "Third row: Third-row seats and access",
+      "Air suspension: Ride-height and no suspension warnings where fitted",
+      "Mild hybrid: Start-stop and no 48V warnings",
+      "Twin screens: MMI touchscreens and virtual cockpit"
+    ]
+  },
+  "audi/q8": {
+    "intro": "The Q8 is Audi's coupe-style flagship SUV with a 3.0 TFSI petrol 48V mild hybrid, an 8-speed tiptronic and quattro.",
+    "focus": [
+      "Frameless doors: Frameless door glass alignment and seals",
+      "Air suspension: Ride-height and no suspension warnings",
+      "Sloping roof: Tailgate gaps and rear glass",
+      "Screens: Twin MMI touchscreens and virtual cockpit"
+    ]
+  },
+  "volvo/xc40": {
+    "intro": "The XC40 is Volvo's compact SUV, sold in India as a petrol mild hybrid with an 8-speed automatic and, in 2021–2024, as the XC40 Recharge electric. Most buyers now look at used examples.",
+    "focus": [
+      "Petrol or electric: Petrol mild hybrid or Recharge EV checked against the RC",
+      "On the Recharge: battery range at full charge and charging",
+      "Service history: Volvo service records and software updates",
+      "Safety systems: Driver-assist and camera warnings"
+    ]
+  },
+  "volvo/xc60": {
+    "intro": "The XC60 is Volvo's mid-size SUV, sold in India as a B5 petrol mild hybrid with an automatic gearbox and all-wheel drive; older cars had diesel engines.",
+    "focus": [
+      "Engine and model year: Petrol or older diesel checked against the RC and invoice",
+      "Safety systems: Pilot Assist, cameras and sensor warnings",
+      "Google-based infotainment: The portrait touchscreen and connected services",
+      "Panoramic roof: Opening, blind and seals"
+    ]
+  },
+  "volvo/xc90": {
+    "intro": "The XC90 is Volvo's three-row flagship SUV, sold as a B5 petrol mild hybrid with an automatic gearbox and all-wheel drive.",
+    "focus": [
+      "Third row: Third-row seats and access",
+      "Air suspension: Ride-height and no warnings where fitted",
+      "Safety systems: Driver-assist, cameras and sensors",
+      "Premium audio: Speakers across the cabin"
+    ]
+  },
+  "lexus/es": {
+    "intro": "The ES is Lexus's executive sedan with a 2.5-litre petrol hybrid and an e-CVT. Rear-seat comfort is central to it.",
+    "focus": [
+      "Hybrid system: Ready light, EV-mode start and no hybrid warning",
+      "Rear seat: Powered rear recline and rear controls where fitted",
+      "Cabin: Premium audio and screens",
+      "Sedan body: Long doors and boot lid for marks"
+    ]
+  },
+  "lexus/nx": {
+    "intro": "The NX is Lexus's mid-size luxury SUV, sold in India as the NX 350h petrol hybrid with an e-CVT and all-wheel drive.",
+    "focus": [
+      "Hybrid system: Ready light, EV-mode start and no hybrid warning",
+      "AWD: All-wheel-drive operation and no AWD warning on versions that have it",
+      "Touchscreen: The large touchscreen and connected services",
+      "Body: Spindle grille, bumpers and tailgate for marks"
+    ]
+  },
+  "lexus/rx": {
+    "intro": "The RX is Lexus's large luxury SUV with the RX 350h hybrid (e-CVT) or the RX 500h turbo hybrid with a 6-speed automatic.",
+    "focus": [
+      "Version match: RX 350h or RX 500h checked against the invoice",
+      "Hybrid system: Ready light and no hybrid warning",
+      "Driver assistance: Cameras and Lexus Safety System warnings",
+      "Panoramic roof: Opening and seals where fitted"
+    ]
+  },
+  "lexus/lx": {
+    "intro": "The LX is Lexus's flagship body-on-frame SUV, sold in India as the LX 500d with a 3.3 twin-turbo diesel V6 and a 10-speed automatic.",
+    "focus": [
+      "Four-wheel drive: Terrain modes and no 4WD warnings",
+      "Diesel V6: Cold start, idle and no DPF or engine warnings",
+      "Suspension: Adaptive suspension and ride-height settings",
+      "Rear comfort: Rear seats and rear entertainment where fitted"
+    ]
+  },
+  "jaguar/f-pace": {
+    "intro": "The F-Pace is Jaguar's performance SUV with petrol and diesel engines (some mild hybrid) and an 8-speed automatic. Most buyers look at used examples.",
+    "focus": [
+      "Engine and model year: Engine checked against the RC and model year",
+      "Service history: Jaguar service records and software updates",
+      "Electrics: Touchscreen, cluster and no warning messages",
+      "Aluminium body: Panel gaps and repair signs on the aluminium panels"
+    ]
+  },
+  "jaguar/i-pace": {
+    "intro": "The I-Pace is Jaguar's electric SUV with a 90 kWh battery and dual-motor all-wheel drive. Buyers now look at used examples, so battery health matters most.",
+    "focus": [
+      "Battery health: Range shown at full charge and battery warnings",
+      "Charging: Charging port and that AC and DC charging start",
+      "Software: Infotainment updates and no warning messages",
+      "Air suspension: Ride-height and no suspension warnings where fitted"
+    ]
+  },
+  "jaguar/f-type": {
+    "intro": "The F-Type is Jaguar's two-seat sports car, in coupe and convertible forms, with petrol engines and an 8-speed automatic. Used examples need careful history checks.",
+    "focus": [
+      "Coupe or convertible: Convertible roof operation and seals on convertibles",
+      "Service history: Jaguar service records and odometer",
+      "Low body: Front splitter and underbody for scrapes",
+      "Tyres: Staggered tyre sizes and dates"
+    ]
+  },
+  "land-rover/range-rover-evoque": {
+    "intro": "The Range Rover Evoque is a compact luxury SUV with 2.0 petrol or diesel engines and a 9-speed automatic with all-wheel drive.",
+    "focus": [
+      "Engine match: Petrol or diesel checked against the invoice",
+      "Terrain Response: Mode selector and no AWD warnings",
+      "Touch Pro screens: Upper and lower touchscreens",
+      "Body: Flush door handles and tailgate gaps"
+    ]
+  },
+  "land-rover/range-rover-velar": {
+    "intro": "The Range Rover Velar is a mid-size luxury SUV with 2.0 petrol or diesel engines (3.0 diesel on older cars) and an 8-speed automatic.",
+    "focus": [
+      "Engine and model year: Engine checked against the invoice and model year",
+      "Pivi Pro screen: Touchscreen and software updates",
+      "Air suspension: Ride-height and no warnings where fitted",
+      "Flush handles: Deploying door handles and seals"
+    ]
+  },
+  "land-rover/range-rover-sport": {
+    "intro": "The Range Rover Sport is a large luxury performance SUV with 3.0 petrol and diesel six-cylinder engines, and V8 versions depending on generation, with an 8-speed automatic.",
+    "focus": [
+      "Air suspension: Ride-height adjustment and no suspension warnings",
+      "Terrain Response: Modes and no 4WD warnings",
+      "Engine match: Petrol, diesel or V8 checked against the invoice",
+      "Paint: Large panels and roof with paint-gauge readings"
+    ]
+  },
+  "land-rover/defender": {
+    "intro": "The Defender is Land Rover's off-roader in 90, 110 and 130 body lengths, with petrol, diesel and V8 engines, an 8-speed automatic and four-wheel drive.",
+    "focus": [
+      "Body length: 90, 110 or 130 checked against the invoice",
+      "Air suspension and 4WD: Ride-height, Terrain Response and no warnings",
+      "Side-hinged tailgate: Tailgate and the external spare wheel mount",
+      "Underbody: Underbody protection for transport damage"
+    ]
+  },
+  "land-rover/discovery": {
+    "intro": "The Discovery is Land Rover's seven-seat family SUV with 3.0 six-cylinder diesel or petrol engines and an 8-speed automatic.",
+    "focus": [
+      "Third row: Powered third-row seats and access",
+      "Air suspension: Ride-height and no warnings",
+      "Terrain Response: Modes and no 4WD warnings",
+      "Asymmetric tailgate: Tailgate, offset number plate and seals"
+    ]
+  },
+  "porsche/macan": {
+    "intro": "The Macan is Porsche's compact SUV, sold with turbo petrol engines and PDK on earlier generations and as the battery-electric Macan Electric now.",
+    "focus": [
+      "Petrol or electric: Petrol PDK or Macan Electric checked against the invoice",
+      "On the Macan Electric: charge level, range and charging",
+      "On petrol PDK cars: smooth low-speed shifts",
+      "Paint: Panels with paint-gauge readings, and option equipment against the build sheet"
+    ]
+  },
+  "porsche/cayenne": {
+    "intro": "The Cayenne is Porsche's large SUV with turbo petrol, plug-in hybrid and V8 versions and an 8-speed Tiptronic S.",
+    "focus": [
+      "Version match: Petrol, E-Hybrid or V8 checked against the invoice",
+      "On E-Hybrid: charging port and hybrid warnings",
+      "Air suspension: Ride-height and no warnings where fitted",
+      "Option equipment: Fitted options against the build sheet"
+    ]
+  },
+  "porsche/911": {
+    "intro": "The 911 is Porsche's rear-engine sports car with turbocharged flat-six engines (hybrid-assisted on some current versions), and PDK or a manual depending on the variant.",
+    "focus": [
+      "Variant match: Carrera, Turbo or GT variant and gearbox checked against the invoice",
+      "Low nose: Front lip and underbody for scrapes, and the nose lift where fitted",
+      "Tyres: Staggered tyre sizes and dates",
+      "Option equipment: Fitted options against the build sheet"
+    ]
+  },
+  "porsche/taycan": {
+    "intro": "The Taycan is Porsche's electric sports saloon with single- or dual-motor drive and a two-speed rear transmission.",
+    "focus": [
+      "State of charge: Charge level and range at handover, and no EV warnings",
+      "Charging: Both charging ports and that charging starts",
+      "Variant match: Motor and battery version checked against the invoice",
+      "Low body: Front lip and underbody for scrapes"
+    ]
+  },
+  "mini/cooper": {
+    "intro": "The Mini Cooper is a premium small hatchback sold with petrol engines and an automatic, and in electric form depending on the generation.",
+    "focus": [
+      "Petrol or electric: Petrol or electric version checked against the invoice",
+      "Round screen: The central round display and toggle switches",
+      "Small body: Bumpers and wheel arches for parking marks",
+      "Run-flat tyres: Tyres, dates and pressure warning"
+    ]
+  },
+  "force-motors/gurkha": {
+    "intro": "The Gurkha is Force Motors' body-on-frame off-roader with a diesel engine, a manual gearbox and four-wheel drive, in three- and five-door versions.",
+    "focus": [
+      "4x4 system: Transfer case, 4WD engagement and the differential locks",
+      "Snorkel and seals: Snorkel fitment, door seals and roof for leaks",
+      "Underbody: Chassis and axles for transport damage",
+      "Body version: Three- or five-door version checked against the invoice"
+    ]
+  },
+  "force-motors/trax-cruiser": {
+    "intro": "The Trax Cruiser is a diesel multi-seat utility vehicle with a manual gearbox, used for families, tours and fleets.",
+    "focus": [
+      "Seating: Side-facing or rear seats, belts and seat fixings",
+      "Diesel engine: Cold start, idle and smoke",
+      "Clutch and gearbox: Clutch bite and gear changes",
+      "Body and chassis: Body panels and chassis for damage"
+    ]
+  },
+  "ford/ecosport": {
+    "intro": "The EcoSport is a compact SUV, now bought only as a used car, with 1.5 petrol or 1.5 TDCi diesel engines and manual or automatic gearboxes.",
+    "focus": [
+      "Service history: Ford or independent service records, and odometer",
+      "Side-hinged tailgate: Tailgate hinge, the spare wheel mount and seals",
+      "Engine match: Petrol or diesel checked against the RC",
+      "Spare parts: Ask about parts and service support near you"
+    ]
+  },
+  "ford/endeavour": {
+    "intro": "The Endeavour is a body-on-frame SUV, now bought only as a used car, with 2.0 EcoBlue or older 3.2 TDCi diesel engines and 4x2 or 4x4 drive.",
+    "focus": [
+      "Engine and gearbox: 2.0 EcoBlue (10-speed) or older 3.2 TDCi (6-speed) checked against the RC",
+      "On 4x4 versions: Terrain Management and 4WD engagement",
+      "Underbody: Chassis and suspension for off-road wear",
+      "Service history: Service records and odometer"
+    ]
+  },
+  "ford/figo": {
+    "intro": "The Figo is a hatchback, now bought only as a used car, with petrol or 1.5 TDCi diesel engines and manual or automatic gearboxes depending on the year.",
+    "focus": [
+      "Engine match: Petrol or diesel and gearbox checked against the RC",
+      "Service history: Service records and odometer",
+      "Clutch: Clutch bite and gear changes",
+      "Body: Repaint and accident repair signs"
+    ]
+  },
+  "ford/aspire": {
+    "intro": "The Aspire is a compact sedan, now bought only as a used car, with petrol or 1.5 TDCi diesel engines, often used as a taxi.",
+    "focus": [
+      "Usage history: Private or commercial (yellow plate) use checked against the RC",
+      "Odometer: Odometer against service records",
+      "Engine match: Petrol or diesel checked against the RC",
+      "Boot and body: Boot lid and body for repair signs"
+    ]
+  },
+  "ford/freestyle": {
+    "intro": "The Freestyle is a crossover-style hatchback, now bought only as a used car, with a 1.2 petrol or 1.5 TDCi diesel and a 5-speed manual.",
+    "focus": [
+      "Engine match: Petrol or diesel checked against the RC",
+      "Service history: Service records and odometer",
+      "Raised body: Cladding, roof rails and underbody for scrapes",
+      "Clutch: Clutch bite and gear changes"
     ]
   }
 }
