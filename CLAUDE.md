@@ -4,6 +4,7 @@ Read this first. It replaces re-exploring the repo at the start of a session.
 
 ## Owner and how to work
 - Owner writes Hinglish; reply in Hinglish, short and plain.
+- Owner does not want long manual setups (cloud consoles, keys, env vars). Do not propose new tools or integrations that need such steps; prefer what is already connected (Windsor, Zapier, Metricool, Gmail). If a manual step is truly unavoidable, keep it to one or two clicks and say why first.
 - Standing approval: if a change is clearly valuable, make it, open a PR, merge it and let it deploy. Don't ask again each time.
 - Goal: rank #1 for car PDI searches in Delhi NCR, a premium professional site, more bookings.
 - Work in small shippable steps (branch → PR → merge → deploy → verify live), so a usage limit never leaves work half-done.
