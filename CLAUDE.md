@@ -33,6 +33,7 @@ Read this first. It replaces re-exploring the repo at the start of a session.
 - "Sync All 99 NCR Locations" (2026-12-08) writes 74 Delhi areas (`nC`) plus Gurugram 14, Noida 7, Greater Noida, Ghaziabad 2 and Faridabad (`nCX`). Existing docs keep their status, so paused or removed areas stay that way. Add a city's areas to `nCX` when new locality pages go live.
 
 ## Prices (GST included)
+- GST (owner, 2026-12-12): Car PDI Masters itself is not GST-registered (turnover under ₹20 lakh), but customer billing is done through Car Parakh, which invoices with GST, so "GST included" on the site is correct. Do not remove it or flag it again unless billing moves to Car PDI Masters.
 - Standard PDI ₹1,999 (book ₹499, balance ₹1,500).
 - Comprehensive 360° PDI ₹2,499 (book ₹499, balance ₹2,000).
 - EV Car PDI ₹2,999 (book ₹499, balance ₹2,500).
