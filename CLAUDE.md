@@ -96,6 +96,7 @@ Known harmless results:
   5. `/services/pre-purchase-inspection.html` now 301s to Used Car PDI.
 - Google Business Profile review link: https://g.page/r/CRtXvRV6PV_9EBM/review (in the footer via `unify-layout.js`; the profile URL without `/review` is in the home page `sameAs`).
 - LinkedIn company page: https://www.linkedin.com/company/car-pdi-masters/ (in the home page `sameAs`).
+- Social profiles are listed once, in the home page Organization `sameAs` (FB, IG, YouTube, LinkedIn, GBP, Justdial); the AutomotiveBusiness block keeps only GBP and Justdial. Do not add them to a second block (owner: no duplicates). Reddit was removed from `sameAs` on 2026-12-12 (account broken, server error); add it back only once the account works and has activity. Add Bing Places only once the listing is live.
 - The backlinks and citations pack was sent to the owner and is deliberately not in this public repo.
 - Done 2026-12-07 (evening):
   1. llms.txt rewritten (facts, prices, booking steps, quick answers) and robots.txt allows all major search and AI bots (PR 274).
