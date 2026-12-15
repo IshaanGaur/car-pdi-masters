@@ -1194,8 +1194,9 @@
       <label class="full booking-lead-consent"><span><input id="bookingLeadConsent" type="checkbox" required> <b>I agree to be contacted by phone or WhatsApp about this inspection.</b></span></label>
       <p class="form-msg full" id="bookingLeadMsg" aria-live="polite"></p>
       <label><span>Inspection Type *</span><select id="type" required><option value="">Select inspection type</option><option>New Car PDI</option><option>New Car Inspection</option><option>Used Car PDI</option><option>Used Car Inspection</option><option>Pre-Purchase Car Inspection</option><option>Luxury Car PDI</option><option>EV Car PDI</option></select></label>
-      <label><span>Inspection Location *</span><select id="location" required><option value="">Loading active locations…</option></select></label>
-      <p class="form-msg full" id="locationMsg">Loading active locations…</p>
+      <label><span>City *</span><select id="city" required><option value="">Loading cities…</option></select></label>
+      <label class="full"><span>Area / Locality *</span><input id="location" list="areaList" autocomplete="off" placeholder="Type your area, e.g. Bhajanpura" required><datalist id="areaList"></datalist></label>
+      <p class="form-msg full" id="locationMsg">Choose your city, then type your area. Any area in the city can be booked.</p>
       <label class="full"><span>Inspection Place *</span><select id="placeType" required><option value="">Where will the car be inspected?</option><option>Car showroom</option><option>Dealer stockyard</option><option>Doorstep (home or office)</option><option>Used car dealer or seller</option><option>Other place</option></select></label>
       <label class="full"><span>Car Make *</span><select id="carMake" required><option value="">Select car make</option><option>Maruti Suzuki</option><option>Hyundai</option><option>Tata</option><option>Mahindra</option><option>Toyota</option><option>Kia</option><option>Honda</option><option>MG</option><option>Skoda</option><option>Volkswagen</option><option>Renault</option><option>Nissan</option><option>Citroën</option><option>Jeep</option><option>Isuzu</option><option>BYD</option><option>BMW</option><option>Mercedes-Benz</option><option>Audi</option><option>Volvo</option><option>Lexus</option><option>Jaguar</option><option>Land Rover</option><option>Porsche</option><option>MINI</option><option>Force Motors</option><option>Other</option></select></label>
       <label id="otherMakeWrap" class="full hidden-field"><span>Other Make</span><input id="otherMake" placeholder="Enter car make"></label>
@@ -1214,6 +1215,9 @@
       </fieldset>
       <p class="form-msg full car-package-note" id="carPackageNote" hidden></p>
       <label class="full"><span>Inspection Address (Optional)</span><input id="address" placeholder="Showroom / stockyard name or full address"></label>
+      <label><span>PIN Code (Optional)</span><input id="pincode" inputmode="numeric" maxlength="6" placeholder="6-digit PIN code"></label>
+      <label><span>Google Maps Link (Optional)</span><input id="mapsUrl" inputmode="url" placeholder="Paste a Google Maps link"></label>
+      <p class="form-msg full"><button type="button" class="btn btn-outline" id="useMyLocation">📍 Use my current location</button> <span id="mapsMsg" aria-live="polite"></span></p>
       <label class="date-field">
   <span>Preferred Date *</span>
   <input id="date" type="date" required aria-label="Preferred date">
