@@ -7078,3 +7078,12 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .service-hero a.hero-rating{color:
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .hero-rating .hero-rating-stars{color:#fbbf24 !important}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .hero-quickfacts li > span{color:#9fc0da !important}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .hero-quickfacts strong span{color:#fff !important}
+
+/* New Car PDI page (19 Dec 2026): one primary hero button, the rest as quiet links; dealer script box. */
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .service-hero .hero-alt-links{margin:12px 0 4px;font-size:15px;line-height:1.6;color:#c9d4ea !important}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .service-hero .hero-alt-links a{color:#ffffff !important;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .glance .glance-faq p + p{margin-top:12px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .glance .glance-faq .dealer-script-label{font-weight:600}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .glance .glance-faq .dealer-script{margin:8px 0 12px;padding:12px 14px;border-left:3px solid #4d8dff;border-radius:8px;background:rgba(255,255,255,.06);font-style:italic;line-height:1.55;color:#e8eefc !important}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .glance .glance-faq .dealer-checklist{margin:0;padding-left:20px;line-height:1.6}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .glance .glance-faq .dealer-checklist li{margin:4px 0}
