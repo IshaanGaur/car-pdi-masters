@@ -152,9 +152,13 @@
   function carCategory(){
     const make=document.getElementById('carMake')?.value||'', model=document.getElementById('carModel')?.value||'';
     const cars=window.CPM_CARS;
-    if(!cars||!make||make==='Other') return null;
-    if(cars.luxuryMakes[make]) return 'luxury';
-    if(!model||model==='Other') return null;
+    if(!cars) return null;
+    if(make&&cars.luxuryMakes[make]) return 'luxury';
+    // A customer may type "EV" / "electric" in the Other model or Other variant box (19 Dec: XUV 3XO typed as "Ev car" came in as Standard PDI).
+    const v=id=>document.getElementById(id)?.value||'', variantSel=v('variant');
+    const typed=[make==='Other'?v('otherMake'):'',model==='Other'?v('otherModel'):'',variantSel==='Other'?v('otherVariant'):variantSel].join(' ');
+    if(/(^|[^a-z])(ev|bev|electric)([^a-z]|$)/i.test(typed)) return 'ev';
+    if(!make||make==='Other'||!model||model==='Other') return null;
     return cars.category(make,model)||'regular';
   }
   function allowedPackage(value){
@@ -337,6 +341,8 @@
       else{const sc=document.createElement('script');sc.src='/assets/car-data.js?v=20261203c';sc.async=true;sc.onload=useCarData;document.head.appendChild(sc)}
       document.getElementById('otherModel')?.addEventListener('input',updateVariant);
       variant.addEventListener('change',()=>otherVariantWrap?.classList.toggle('hidden-field',variant.value!=='Other'));
+      ['otherMake','otherModel','otherVariant'].forEach(id=>document.getElementById(id)?.addEventListener('input',()=>enforceCarPackage()));
+      variant.addEventListener('change',()=>enforceCarPackage());
       type?.addEventListener('change',()=>{
         const needs=['Used Car PDI','Used Car Inspection','Pre-Purchase Car Inspection'].includes(type.value);
         regWrap?.classList.toggle('hidden-field',!needs);
