@@ -809,7 +809,8 @@
     picker.querySelectorAll('[data-plan-option]').forEach(el=>{el.hidden=false});
     const ev=picker.querySelector('input[value="ev-car-pdi"]'); if(ev) ev.checked=isEv;
     const lux=picker.querySelector('input[value="luxury-car-pdi"]'); if(lux) lux.checked=isLuxury;
-    const summary=document.querySelector('[data-plan-name]');
+    // Only the plan line of this booking form; the payment page's own plan line (above the form) shows the booking's saved plan.
+    const summary=(picker.closest('#booking')||picker.closest('form')?.parentElement||picker).querySelector('[data-plan-name]');
     if(summary) summary.textContent=isEv?'EV Car PDI':isLuxury?'Luxury Car PDI':(document.querySelector('input[name="plan"]:checked')?.value==='comprehensive-360-pdi'?'Comprehensive 360° PDI':'Standard PDI');
   }
   window.CPM_SYNC_LUXURY_PACKAGE_UI=setLuxuryPackageUI;
