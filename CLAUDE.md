@@ -73,6 +73,8 @@ The source of truth is Firestore `pricing/current`, edited in the admin panel (c
 - The form is injected by `site.js`.
 - Car make, model and variant come from `assets/car-data.js` (luxury makes and models with flag 2 → Luxury plan; EV models with flag 1 → EV plan).
 - `enforceCarPackage()` locks the plan to suit the chosen car.
+- Fuel Type dropdown (19 Dec 2026, PRs 364–365): "Electric (EV)", or EV/electric typed in an Other box, locks EV Car PDI; electric models fill it themselves. Saved as `fuelType` and in `additionalInformation`. Reason: an electric XUV 3XO booked as Standard ₹1,999.
+- Payment page (PR 366): `setLuxuryPackageUI()` must only touch the plan line inside its own booking section; before, /payment showed "Standard PDI" for a Comprehensive booking.
 
 ## Design
 - One navy theme on every page. The theme, spacing and grid layers are at the end of `style.css`, scoped with `html body:not(#cpm-a):not(#cpm-b)` so they win over older rules.
