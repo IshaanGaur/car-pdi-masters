@@ -1,6 +1,17 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # Car PDI Masters website — notes for Claude
 
 Read this first. It replaces re-exploring the repo at the start of a session.
+
+## Commands
+- No root `package.json`: the site is plain HTML/CSS/JS, and the build is the Node scripts in `scripts/` (chain below). Never run the build scripts in the repo itself: they rewrite pages in place.
+- Full local check (builds a temp copy exactly like the deploy, serves it on localhost:8770, audits every page with Playwright): `bash scripts/audit/run.sh [outdir]`. Exit 0 plus only the known harmless results = OK.
+- Read-only checks that are safe in the repo: `node scripts/check-website.js` (required strings, links, prices; never edit it just to pass) and `cd functions && npm run check` (syntax check of the Cloud Functions).
+- Firestore rules tests (`scripts/firestore-rules-test.mjs`) run in the emulator through `.github/workflows/deploy-firestore-rules.yml`, which deploys the rules only if every test passes.
+- Post-deploy live audits: `.github/workflows/live-brand-model-audit.yml` and `live-model-pages-audit.yml`.
 
 ## Owner and how to work
 - Owner writes Hinglish; reply in Hinglish, short and plain.
@@ -13,6 +24,8 @@ Read this first. It replaces re-exploring the repo at the start of a session.
 - Experience claim: "5,000+ cars inspected" and "inspecting cars since 2018". Never write "10+ years".
 - **Never risk a penalty or spam (owner, 2026-12-08, standing rule).** No fake/paid/incentivised or family reviews, no paid or spam backlinks, no hidden text or keyword stuffing, no doorway or copy-paste pages, no cloaking, no fake stats or claims, no bulk or unsolicited messages to customers, nothing that breaks Google, Google Cloud or Indian IT Rules. If a request would risk a penalty, say so plainly and offer a safe way.
 - Google Cloud emails: the quarterly "[Legal Update] … Terms and Policies" reminder is general and needs no action. Essential Contacts on My First Project (project-8b3a3275-…) is set (All = owner's Gmail). Billing account verification (2026-12-09): identity accepted, proof of address still needed. A downloaded e-EPIC PDF is not accepted (billing support confirmed); it needs a photo of the physical card (front and back) or a phone/utility bill under 60 days old in the owner's name. The owner has ordered a replacement PVC voter card (Form 8) and will upload it when it arrives. Never ask for or handle the documents; the owner uploads them only on the console verify page. Payment functions run on this billing account.
+- Inspection reports are made and sent by the CarParakh inspection app, which works fine. Don't touch it and don't build report auto-send (owner, 19 Dec 2026).
+- Booking confirmation email (live 19 Dec 2026): a private Zapier workflow, "CPM Booking Confirmation Email" (https://zapier.com/workflow/01a28de1-a35c-7cf3-9304-0de686edcbde). Trigger: a new Firestore `bookings` doc (read-only). It polls the doc until `bookingPaymentStatus == PAID` (about 24 h max), then sends from admin@carmasters.co.in over SMTP (smtpout.secureserver.net:465, GoDaddy Professional Email) with a BCC to admin@. It skips bookings older than 12 h. The site and payment code are not involved. Change the email text in that workflow, not in this repo.
 - Phone is always 99711 16411. "Book" buttons go to `/#booking`. See `DEPLOY-WEBSITE.md`. Never edit `scripts/check-website.js` just to make it pass.
 
 ## Site and deploy
@@ -47,6 +60,7 @@ The source of truth is Firestore `pricing/current`, edited in the admin panel (c
 
 ## Payment functions (8 Dec 2026)
 - CI deploys `cpmCreateBookingRazorpayOrderV1` and `cpmConfirmBookingRazorpayPaymentV1` from `functions/index.js`. A paid booking moves NEW/PAYMENT_PENDING → CONFIRMED (same rule as the Admin panel; inspector assignment needs CONFIRMED + PAID). Balance payment is separate (`balancePaymentStatus`).
+- `payment.js` prefills the Razorpay checkout with the booking's name, email and phone. `cpmCreateBookingRazorpayOrderV1` and `getExistingOrder` return `customerEmail` (PR 357). Without the email, Razorpay used void@razorpay.com and the customer got no receipt.
 - `cpmRazorpayPaymentWebhookV1` is NOT deployed by CI. The live webhook (deployed 18 Oct) uses secret `LiveWebhookSecret` and returns 404 for unknown orders; the repo uses `RAZORPAY_LIVE_WEBHOOK_SECRET` and returns 200. Check which secret matches the Razorpay dashboard before ever deploying it.
 
 ## Firestore rules
@@ -134,6 +148,7 @@ Known harmless results:
 - Inspection photos (owner, 2026-12-10): before any photo goes on the site or social, blur the number plate and put "Car PDI Masters" text over the plate area; also hide VINs, faces and any customer details. Use only photos the customer agreed to.
 - Google reviews (owner, 2026-12-09): show the 5.0 rating only, never the review count (a small count makes us look new). index.html, locations/delhi.html and locations/gurugram.html say "rated 5.0 out of 5 on Google"; the home hero says "Rated 5.0 on Google" (`.hero-rating`).
 - Google Business Profile is connected through Zapier (app `GoogleMyBusinessCLIAPI`, CPM location `locations/10469447181560292991`; the other location, Agrika Tour & Travels, is a separate business — never touch it). Reviews, replies and posts work; the Performance API (calls, website clicks, Maps/Search impressions, search keywords) works through the "Make API GET Request" action, one metric per call. Reply signature is "— Team Car PDI Masters". Windsor's free plan allows one account, used by Search Console.
+- GBP photos (owner, 19 Dec 2026): the AI ad images already on GBP stay; don't delete them. The cover must be company branding, not a car (cars go in posts). The current cover is the navy branded image `social/cpm-gbp-cover.jpg` on the `social-assets` branch.
 - Search Console API: dropped (2026-12-10). A service account (`gsc-reader`) could not be added in Search Console ("Failed to add user: email not found" on both the Domain and the URL-prefix property, with Restricted and Full; the legacy "Add an owner" page is not available). The owner deleted the account and its key, and the `GSC_SERVICE_ACCOUNT_JSON` env var was removed. Do not retry unless the owner asks. GSC data keeps coming from Windsor.
 - Weekly report: every Monday 9:13 IST a scheduled task runs in the owner's session (GSC + GBP numbers, review reply drafts, 1–3 actions). Baseline 8 Nov–7 Dec: 38 GBP call clicks, 32 website clicks, ~1,425 mobile Search vs 27 mobile Maps impressions.
 - Home on phones (2026-12-08, owner approved): service and checkpoint cards two to a row, tighter "How it works" steps, decorative hero report card hidden, brand tiles dark with white logos (`filter: brightness(0) invert(1)`). Phone page height went from ~33,700px to ~28,000px. Then locations (area chips in one swipe row per city) and pricing (checklist in two columns) made shorter: ~26,900px.
