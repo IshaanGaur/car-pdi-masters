@@ -108,6 +108,7 @@ async function getExistingOrder(orderId, bookingRef, booking) {
     bookingId: booking.bookingId,
     customerName: booking.customerName,
     customerPhone: booking.customerPhone,
+    customerEmail: booking.customerEmail || '',
     description: booking.inspectionType || 'Car inspection booking'
   };
 }
@@ -185,6 +186,7 @@ exports.cpmCreateBookingRazorpayOrderV1 = onCall({ region: REGION, secrets: orde
       bookingId: bookingCode,
       customerName: reservation.booking.customerName,
       customerPhone: reservation.booking.customerPhone,
+      customerEmail: reservation.booking.customerEmail || '',
       description: reservation.booking.inspectionType || 'Car inspection booking'
     };
   } catch (error) {

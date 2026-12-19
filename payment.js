@@ -97,7 +97,7 @@
         currency: order.currency || 'INR',
         name: 'Car PDI Masters',
         description: order.description || 'Car inspection booking payment',
-        prefill: { name: order.customerName || '', contact: order.customerPhone || customerPhone },
+        prefill: { name: order.customerName || '', email: order.customerEmail || matchingLocalBooking?.email || '', contact: order.customerPhone || customerPhone },
         notes: { bookingId, purpose: 'Booking amount', terms_accepted: `yes (version ${TERMS_VERSION})` },
         theme: { color: '#1264ff' },
         handler: async (response) => {
