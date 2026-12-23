@@ -1,6 +1,6 @@
 # Car PDI Masters
 
-> Car PDI Masters is an independent car inspection company in Delhi NCR, India. It inspects new cars at the dealership before delivery (new car PDI) and used cars before purchase (pre-purchase inspection), including EVs and luxury cars. It has been inspecting cars since 2018, with 5,000+ cars inspected, using a structured framework of 300+ checkpoints and a photo-supported digital report.
+> Car PDI Masters is an independent car inspection company in Delhi NCR, India, and also serves Jalandhar, Punjab (from 28 Dec 2026). It inspects new cars at the dealership before delivery (new car PDI) and used cars before purchase (pre-purchase inspection), including EVs and luxury cars. It has been inspecting cars since 2018, with 5,000+ cars inspected, using a structured framework of 300+ checkpoints and a photo-supported digital report.
 
 Official website: https://www.carmasters.co.in/
 Phone and WhatsApp: +91 99711 16411 (https://wa.me/919971116411)
@@ -94,6 +94,7 @@ Coverage: Delhi, Gurugram (Gurgaon), Noida, Greater Noida, Ghaziabad and Faridab
 - [Car PDI in Greater Noida](https://www.carmasters.co.in/locations/greater-noida.html)
 - [Car PDI in Ghaziabad](https://www.carmasters.co.in/locations/ghaziabad.html)
 - [Car PDI in Faridabad](https://www.carmasters.co.in/locations/faridabad.html)
+- [Car PDI in Jalandhar, Punjab](https://www.carmasters.co.in/locations/jalandhar.html): same prices and packages as Delhi NCR; inspections from 28 Dec 2026
 - [All locality pages](https://www.carmasters.co.in/site-map.html)
 
 ## Car brands and models
