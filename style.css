@@ -7141,3 +7141,8 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .key-facts .section-head p{max-wid
   html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .key-facts-list{grid-template-columns:1fr 1fr;gap:14px}
   html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .key-facts-list li:last-child{grid-column:1 / -1}
 }
+
+/* Home hero: keep the "Inspection Coverage" card near the top on desktop instead of centred on the long text column (owner, 25 Dec) */
+@media (min-width:1101px){
+  html body.home-page:not(#cpm-a):not(#cpm-b):not(#cpm-c) .hero-grid > .hero-visual{align-self:start;align-items:flex-start;padding-top:72px}
+}
