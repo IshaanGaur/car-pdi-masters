@@ -60,6 +60,10 @@ jobs:
       - name: Deploy booking payment confirm Cloud Function
         run: firebase deploy --config firebase.website.json --only functions:payments:cpmConfirmBookingRazorpayPaymentV1 --project car-pdi-masters --non-interactive
 
+      - name: Deploy paid-booking auto-confirm Cloud Function
+        continue-on-error: true
+        run: firebase deploy --config firebase.website.json --only functions:payments:cpmAutoConfirmPaidBookingV1 --project car-pdi-masters --non-interactive
+
       - name: Verify DLF Phase 1 on deployed hosts
         run: |
           set -euo pipefail

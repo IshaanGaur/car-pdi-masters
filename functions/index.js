@@ -3,6 +3,7 @@ const { initializeApp } = require('firebase-admin/app');
 const { getFirestore, FieldValue } = require('firebase-admin/firestore');
 const { onCall, onRequest, HttpsError } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
+const { onDocumentWritten } = require('firebase-functions/v2/firestore');
 const { checkAgainstAdminPricing } = require('./pricing-guard');
 
 initializeApp();
@@ -467,4 +468,19 @@ exports.cpmSubmitWebsiteEnquiryV1 = onRequest({
     console.error('Website enquiry could not be saved:', error.message);
     return res.status(500).json({ success: false, message: 'We could not save your enquiry right now. Please call 99711 16411 or WhatsApp us.' });
   }
+});
+
+// Safety net (25 Dec 2026): the live Razorpay webhook (deployed 18 Oct, not by
+// CI) marks the booking payment PAID but does not move the booking to
+// CONFIRMED. If the customer closes the page before the checkout confirm call
+// runs, the booking stays PAYMENT_PENDING and is missing from Admin Bookings.
+// This trigger applies the same Admin rule whenever a booking doc is written.
+// Firestore is in asia-south2, so the trigger runs there.
+exports.cpmAutoConfirmPaidBookingV1 = onDocumentWritten({ document: 'bookings/{bookingDocId}', region: 'asia-south2', maxInstances: 5 }, async (event) => {
+  const after = event.data?.after?.data();
+  if (!after) return;
+  if (!['PAID', 'APPROVED'].includes(after.bookingPaymentStatus)) return;
+  if (!['NEW', 'PAYMENT_PENDING'].includes(after.bookingStatus)) return;
+  await confirmPaidBooking(event.params.bookingDocId);
+  console.log('Paid booking moved to CONFIRMED:', event.params.bookingDocId);
 });
