@@ -7133,3 +7133,11 @@ html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .jal-proof-links b{font-size:14px}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .jal-model-chips{gap:8px}
 html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .jal-model-chips .city-chip{padding:8px 12px;font-size:13px}
 }
+
+/* Home "at a glance": use the full container width on desktop (owner, 25 Dec) */
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .key-facts .container.narrow{max-width:1160px}
+html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .key-facts .section-head p{max-width:none}
+@media (min-width:900px){
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .key-facts-list{grid-template-columns:1fr 1fr;gap:14px}
+  html body:not(#cpm-a):not(#cpm-b):not(#cpm-c) .key-facts-list li:last-child{grid-column:1 / -1}
+}
